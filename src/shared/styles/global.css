@@ -1,0 +1,23 @@
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    @apply mx-auto max-w-md min-w-xs;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@utility title {
+  @apply text-primary text-center text-4xl leading-[1.05] font-black uppercase;
+}

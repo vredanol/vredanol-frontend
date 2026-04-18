@@ -1,0 +1,17 @@
+//  @ts-check
+
+/** @type {import('prettier').Config} */
+const config = {
+  singleQuote: true,
+  printWidth: 80,
+  bracketSameLine: true,
+  bracketSpacing: true,
+  tabWidth: 2,
+  semi: true,
+  endOfLine: 'lf',
+  arrowParens: 'always',
+  trailingComma: 'es5',
+  plugins: ['prettier-plugin-css-order', 'prettier-plugin-tailwindcss'],
+};
+
+export default config;
