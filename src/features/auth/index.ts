@@ -35,6 +35,7 @@ export {
   RegisterForm,
   LogoutButton,
   OauthLinks,
+  AuthFooter,
 } from './ui';
 
 export { authMockHandlers } from './mock';

@@ -5,6 +5,7 @@ import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import { devtools } from '@tanstack/devtools-vite';
 import tailwindcss from '@tailwindcss/vite';
 import svgr from 'vite-plugin-svgr';
+import path from 'node:path';
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -21,5 +22,9 @@ export default defineConfig({
     svgr(),
     babel({ presets: [reactCompilerPreset()] }),
   ],
-  resolve: { tsconfigPaths: true },
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src'),
+    },
+  },
 });

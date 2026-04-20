@@ -5,7 +5,6 @@ import type { User } from '@/entities/user/types';
 export const loginSchema = z.object({
   email: z.string().email('Неверный формат электронной почты'),
   password: passwordSchema,
-  rememberMe: z.boolean().optional(),
 });
 
 // For forms, LoginSchema = LoginInput (usually input is what we deal with in rhf)

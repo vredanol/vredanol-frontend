@@ -71,7 +71,7 @@ export const apiClient = async <T>(
   const result = (await response.json()) as ApiResponse<T>;
 
   const hasError = 'error' in result;
-  if (!response.ok || hasError) {
+  if (hasError || !response.ok) {
     throw new Error(hasError ? result.error : 'Ошибка при входе');
   }
 

@@ -1,4 +1,4 @@
-import { type LoginSchema } from './login.dto';
+import { type LoginRequest } from './login.dto';
 import { useMutation } from '@tanstack/react-query';
 import { type User, useUserStore } from '@/entities/user';
 import { API_ENDPOINTS, apiClient } from '@/shared/api';
@@ -9,7 +9,7 @@ export const useLoginMutation = () => {
   const navigate = useNavigate();
 
   return useMutation({
-    mutationFn: async (data: LoginSchema) => {
+    mutationFn: async (data: LoginRequest) => {
       const user = await apiClient<User>(API_ENDPOINTS.AUTH.LOGIN, {
         method: 'POST',
         body: JSON.stringify(data),
@@ -17,6 +17,7 @@ export const useLoginMutation = () => {
 
       return user;
     },
+
     onSuccess: (user) => {
       navigate({ to: '/profile' });
       setUser(user);

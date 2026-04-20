@@ -16,7 +16,7 @@ export const LogoutButton = ({ className, ...props }: LogoutButtonProps) => {
         className
       )}
       onClick={() => logout()}
-      disabled={isPending}
+      loading={isPending}
       {...props}>
       <LogOut className="size-4" />
       Выйти

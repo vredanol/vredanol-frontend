@@ -9,14 +9,14 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root';
-import { Route as AboutRouteImport } from './routes/about';
+import { Route as LoginRouteImport } from './routes/login';
 import { Route as ProtectedRouteImport } from './routes/_protected';
 import { Route as IndexRouteImport } from './routes/index';
 import { Route as ProtectedProfileRouteImport } from './routes/_protected.profile';
 
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any);
 const ProtectedRoute = ProtectedRouteImport.update({
@@ -36,42 +36,42 @@ const ProtectedProfileRoute = ProtectedProfileRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute;
-  '/about': typeof AboutRoute;
+  '/login': typeof LoginRoute;
   '/profile': typeof ProtectedProfileRoute;
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute;
-  '/about': typeof AboutRoute;
+  '/login': typeof LoginRoute;
   '/profile': typeof ProtectedProfileRoute;
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   '/': typeof IndexRoute;
   '/_protected': typeof ProtectedRouteWithChildren;
-  '/about': typeof AboutRoute;
+  '/login': typeof LoginRoute;
   '/_protected/profile': typeof ProtectedProfileRoute;
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: '/' | '/about' | '/profile';
+  fullPaths: '/' | '/login' | '/profile';
   fileRoutesByTo: FileRoutesByTo;
-  to: '/' | '/about' | '/profile';
-  id: '__root__' | '/' | '/_protected' | '/about' | '/_protected/profile';
+  to: '/' | '/login' | '/profile';
+  id: '__root__' | '/' | '/_protected' | '/login' | '/_protected/profile';
   fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute;
   ProtectedRoute: typeof ProtectedRouteWithChildren;
-  AboutRoute: typeof AboutRoute;
+  LoginRoute: typeof LoginRoute;
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/about': {
-      id: '/about';
-      path: '/about';
-      fullPath: '/about';
-      preLoaderRoute: typeof AboutRouteImport;
+    '/login': {
+      id: '/login';
+      path: '/login';
+      fullPath: '/login';
+      preLoaderRoute: typeof LoginRouteImport;
       parentRoute: typeof rootRouteImport;
     };
     '/_protected': {
@@ -113,7 +113,7 @@ const ProtectedRouteWithChildren = ProtectedRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ProtectedRoute: ProtectedRouteWithChildren,
-  AboutRoute: AboutRoute,
+  LoginRoute: LoginRoute,
 };
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

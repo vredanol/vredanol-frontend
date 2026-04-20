@@ -1,47 +1,61 @@
-import { http, HttpResponse } from 'msw';
-import { delay } from '@/shared/lib/utils';
-import { API_ENDPOINTS } from '@/shared/api';
+import { API_ENDPOINTS, createMockRoute } from '@/shared/api';
 import { createMockMessage } from '@/shared/lib/utils/mock';
 import { createMockUser } from '@/entities/user';
 
 export const authMockHandlers = [
-  http.post(API_ENDPOINTS.AUTH.LOGIN, async () => {
-    await delay(1000);
-    return HttpResponse.json(createMockUser());
+  createMockRoute({
+    method: 'post',
+    endpoint: API_ENDPOINTS.AUTH.LOGIN,
+    dataFactory: () => createMockUser(),
+    forceError: false,
   }),
 
-  http.post(API_ENDPOINTS.AUTH.REGISTER, async () => {
-    await delay(1000);
-    return HttpResponse.json(createMockMessage('Registered'));
+  createMockRoute({
+    method: 'post',
+    endpoint: API_ENDPOINTS.AUTH.REGISTER,
+    dataFactory: () => createMockMessage('Registered'),
+    forceError: false,
   }),
 
-  http.post(API_ENDPOINTS.AUTH.CONFIRM_EMAIL, async () => {
-    await delay(1000);
-    return HttpResponse.json(createMockUser());
+  createMockRoute({
+    method: 'post',
+    endpoint: API_ENDPOINTS.AUTH.CONFIRM_EMAIL,
+    dataFactory: () => createMockUser(),
+    forceError: false,
   }),
 
-  http.post(API_ENDPOINTS.AUTH.LOGOUT, async () => {
-    await delay(1000);
-    return HttpResponse.json(createMockMessage('Logged out'));
+  createMockRoute({
+    method: 'post',
+    endpoint: API_ENDPOINTS.AUTH.LOGOUT,
+    dataFactory: () => createMockMessage('Logged out'),
+    forceError: false,
   }),
 
-  http.post(API_ENDPOINTS.AUTH.REFRESH, async () => {
-    await delay(1000);
-    return HttpResponse.json(createMockUser());
+  createMockRoute({
+    method: 'post',
+    endpoint: API_ENDPOINTS.AUTH.REFRESH,
+    dataFactory: () => createMockUser(),
+    forceError: false,
   }),
 
-  http.post(API_ENDPOINTS.PASSWORD.FORGOT, async () => {
-    await delay(1000);
-    return HttpResponse.json(createMockMessage('Password reset email sent'));
+  createMockRoute({
+    method: 'post',
+    endpoint: API_ENDPOINTS.PASSWORD.FORGOT,
+    dataFactory: () => createMockMessage('Password reset email sent'),
+    forceError: false,
   }),
 
-  http.post(API_ENDPOINTS.PASSWORD.VERIFY_CODE, async () => {
-    await delay(1000);
-    return HttpResponse.json(createMockUser());
+  createMockRoute({
+    method: 'post',
+    endpoint: API_ENDPOINTS.PASSWORD.VERIFY_CODE,
+    dataFactory: () => createMockUser(),
+    forceError: false,
   }),
 
-  http.post(API_ENDPOINTS.PASSWORD.RESET, async () => {
-    await delay(1000);
-    return HttpResponse.json(createMockUser());
+  createMockRoute({
+    method: 'post',
+    endpoint: API_ENDPOINTS.PASSWORD.RESET,
+    dataFactory: () => createMockUser(),
+    forceError: false,
   }),
 ];

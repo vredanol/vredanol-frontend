@@ -10,12 +10,12 @@ export const Home = () => {
       footer={
         <div className="flex flex-col">
           <Button asChild variant="primary">
-            <Link to="/">Зарегистрироваться</Link>
+            <Link to="/register">Зарегистрироваться</Link>
           </Button>
           <Button asChild variant="outline" className="mt-5">
-            <Link to="/">Войти</Link>
+            <Link to="/login">Войти</Link>
           </Button>
-          <OauthLinks className="mt-3" />
+          <OauthLinks className="mt-3" inverseTextColor />
         </div>
       }
       className="bg-[url('/images/bg.webp')] bg-cover bg-center bg-no-repeat">

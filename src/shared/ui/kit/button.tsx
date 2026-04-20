@@ -2,14 +2,22 @@ import * as React from 'react';
 import { type VariantProps } from 'class-variance-authority';
 import { Slot } from 'radix-ui';
 import { motion } from 'motion/react';
-import { cn } from '@/shared/lib/utils';
+import { cn } from '../../lib/utils';
 import { buttonVariants } from './button-variants';
+import { Loader2 } from 'lucide-react';
 
-interface Ripple {
+type Ripple = {
   x: number;
   y: number;
   id: number;
-}
+};
+
+export type ButtonProps = React.ComponentProps<'button'> &
+  VariantProps<typeof buttonVariants> & {
+    asChild?: boolean;
+    rippleColor?: string;
+    loading?: boolean;
+  };
 
 function Button({
   className,
@@ -19,14 +27,11 @@ function Button({
   rippleColor,
   children,
   onClick,
+  loading,
   ...props
-}: React.ComponentProps<'button'> &
-  VariantProps<typeof buttonVariants> & {
-    asChild?: boolean;
-    rippleColor?: string;
-  }) {
+}: ButtonProps) {
   const [ripples, setRipples] = React.useState<Ripple[]>([]);
-  const isRippleEnabled = variant !== 'link';
+  const isRippleEnabled = variant !== 'ghost';
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     onClick?.(e);
@@ -72,25 +77,9 @@ function Button({
       />
     ));
 
-  if (asChild) {
-    return (
-      <Slot.Root
-        data-slot="button"
-        data-variant={variant}
-        data-size={size}
-        className={cn(
-          buttonVariants({ variant, size, className }),
-          isRippleEnabled && 'relative overflow-hidden'
-        )}
-        onClick={handleClick as any}
-        {...props}>
-        <Slot.Slottable>{children}</Slot.Slottable>
-        {ripplesNode}
-      </Slot.Root>
-    );
-  }
-
-  const Comp = isRippleEnabled ? motion.button : 'button';
+  const Comp = (
+    asChild ? Slot.Root : isRippleEnabled ? motion.button : 'button'
+  ) as React.ElementType;
 
   return (
     <Comp
@@ -101,9 +90,17 @@ function Button({
         buttonVariants({ variant, size, className }),
         isRippleEnabled && 'relative overflow-hidden'
       )}
-      onClick={handleClick as any}
-      {...(props as any)}>
-      {children}
+      onClick={handleClick}
+      disabled={loading || props.disabled}
+      {...props}>
+      {loading ? (
+        <Loader2 className="size-6 animate-spin" />
+      ) : asChild ? (
+        <Slot.Slottable>{children}</Slot.Slottable>
+      ) : (
+        children
+      )}
+
       {ripplesNode}
     </Comp>
   );

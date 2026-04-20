@@ -16,8 +16,17 @@
   [role='button']:not(:disabled) {
     @apply cursor-pointer;
   }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    transition: background-color 9999s ease-in-out 0s !important;
+    -webkit-text-fill-color: hsl(var(--foreground)) !important;
+  }
 }
 
 @utility title {
-  @apply text-primary text-center text-4xl leading-[1.05] font-black uppercase;
+  @apply text-primary text-center text-4xl leading-[1.05] font-black tracking-widest uppercase;
+  @apply mt-4 mb-7;
 }

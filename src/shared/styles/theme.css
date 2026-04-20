@@ -19,6 +19,7 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-mistake: var(--mistake);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -59,6 +60,7 @@
   --accent: #8d8d8d;
   --accent-foreground: #f4f6f6;
   --destructive: #b22424;
+  --mistake: #ed8712;
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
@@ -67,7 +69,7 @@
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.45rem;
+  --radius: 0.5rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: #24b23e;
@@ -76,4 +78,20 @@
   --sidebar-accent-foreground: #f4f6f6;
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  --grad-green: linear-gradient(
+    to right,
+    #24b23e 7%,
+    #88e66b 46%,
+    #c1e169 100%
+  );
+  --grad-red: linear-gradient(to right, #b22424 7%, #e66b6b 46%, #e7e18b 100%);
+}
+
+@layer utilities {
+  .border-grad-green {
+    --current-border-gradient: var(--gradient-green) !important;
+  }
+  .border-grad-red {
+    --current-border-gradient: var(--gradient-red) !important;
+  }
 }
