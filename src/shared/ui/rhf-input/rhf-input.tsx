@@ -9,8 +9,10 @@ import styles from './rhf-input.module.css';
 export const RHFInput = <T extends FieldValues>({
   name,
   label,
+  degree,
   type,
   disabled,
+  onlyNumbers,
   ...props
 }: RHFInputProps<T>) => {
   const { control } = useFormContext();
@@ -35,10 +37,22 @@ export const RHFInput = <T extends FieldValues>({
             {...field}
             type={currentType}
             aria-invalid={Boolean(fieldState.error)}
+            inputMode={onlyNumbers ? 'numeric' : undefined}
+            pattern={onlyNumbers ? '[0-9]*' : undefined}
+            onChange={(event) => {
+              if (onlyNumbers) {
+                const cleanValue = event.target.value.replace(/\D/g, '');
+                const numberValue = cleanValue === '' ? '' : Number(cleanValue);
+                field.onChange(numberValue);
+              } else {
+                field.onChange(event);
+              }
+            }}
             value={field.value ?? ''}
             className={cn(isPasswordType && styles.inputPassword)}
             {...props}
           />
+          {degree && <span className={styles.degree}>{degree}</span>}
           {isPasswordType && (
             <button
               type="button"

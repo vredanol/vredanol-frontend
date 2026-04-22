@@ -5,15 +5,19 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: 'bg-primary text-primary-foreground',
-        white: 'bg-background text-foreground',
-        black: 'bg-black text-background',
+        primary: 'bg-primary text-primary-foreground border-primary',
+        white: 'bg-background text-foreground border-background',
+        black: 'bg-black text-background border-black',
         outline:
           'border-border text-background aria-expanded:bg-muted aria-expanded:text-foreground',
+        'primary-outline':
+          'border-primary text-primary aria-expanded:bg-muted aria-expanded:text-foreground',
         ghost:
-          'border-none bg-none text-primary font-normal rounded-none [text-decoration-skip-ink:auto] underline-offset-3',
+          'border-none bg-none text-primary font-normal rounded-none [text-decoration-skip-ink:auto] underline-offset-3 rounded-full',
         destructive:
           'bg-destructive text-background focus-visible:border-destructive/40 focus-visible:ring-destructive/20',
+        'white-primary':
+          'hover:opacity-100! shadow-sm bg-background hover:bg-primary text-primary hover:text-background rounded-full border-none',
       },
       size: {
         default:
@@ -27,7 +31,7 @@ export const buttonVariants = cva(
           "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
         'icon-sm':
           'size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg',
-        'icon-lg': 'size-9',
+        'icon-lg': 'size-10',
       },
     },
     defaultVariants: {

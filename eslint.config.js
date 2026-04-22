@@ -88,6 +88,7 @@ const eslintConfig = [
       '@conarti/feature-sliced/absolute-relative': 'off',
       '@conarti/feature-sliced/public-api': 'off',
       'check-file/filename-naming-convention': 'off',
+      'check-file/folder-naming-convention': 'off',
     },
   },
 

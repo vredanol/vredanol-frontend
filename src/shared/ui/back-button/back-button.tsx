@@ -3,11 +3,15 @@ import { ChevronLeft } from 'lucide-react';
 import { useRouter } from '@tanstack/react-router';
 import { Button } from '../kit';
 
-export const BackButton = ({ ...props }: BackButtonProps) => {
+export const BackButton = ({ onClick, ...props }: BackButtonProps) => {
   const router = useRouter();
 
   const handleBack = () => {
-    router.history.back();
+    if (onClick) {
+      onClick();
+    } else {
+      router.history.back();
+    }
   };
 
   return (
@@ -15,9 +19,9 @@ export const BackButton = ({ ...props }: BackButtonProps) => {
       variant="ghost"
       size="icon"
       onClick={handleBack}
-      className="absolute top-4 left-4"
+      className="absolute top-9 left-4"
       {...props}>
-      <ChevronLeft />
+      <ChevronLeft className="size-7" />
     </Button>
   );
 };

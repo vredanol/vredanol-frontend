@@ -1,8 +1,8 @@
-import type {
-  RequestHandler,
+import {
   delay,
   http,
   HttpResponse,
+  type RequestHandler,
   type JsonBodyType,
 } from 'msw';
 import { API_URL } from './const';
@@ -45,7 +45,7 @@ const withMockResponse = async <T>(
     );
   }
 
-  return HttpResponse.json(dataFactory() as JsonBodyType, { status });
+  return HttpResponse.json({ data: dataFactory() as JsonBodyType, status });
 };
 
 export const createMockRoute = <T>({

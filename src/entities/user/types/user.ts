@@ -3,7 +3,8 @@ export type User = {
   nickname: string;
   email: string;
   birthdate: string;
-  diseases: string[];
+  diseases: number[];
+  excludedProducts: { id: string; reason: number }[];
   height: number;
   weight: number;
   caloriesNorm: number;

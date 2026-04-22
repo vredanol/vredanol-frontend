@@ -12,23 +12,27 @@ const API_SEGMENTS = {
   AUTH: 'auth',
   PASSWORD: 'auth/password',
   USER: 'user',
+  PRODUCTS: 'products',
 } as const;
 
 export const API_ENDPOINTS = {
   AUTH: {
     LOGIN: joinPaths(API_SEGMENTS.AUTH, 'login'),
     REGISTER: joinPaths(API_SEGMENTS.AUTH, 'register'),
-    CONFIRM_EMAIL: joinPaths(API_SEGMENTS.AUTH, 'confirm-email'),
     LOGOUT: joinPaths(API_SEGMENTS.AUTH, 'logout'),
     REFRESH: joinPaths(API_SEGMENTS.AUTH, 'refresh'),
   },
   PASSWORD: {
     FORGOT: joinPaths(API_SEGMENTS.PASSWORD, 'forgot'),
     VERIFY_CODE: joinPaths(API_SEGMENTS.PASSWORD, 'verify-code'),
+    RESEND_CODE: joinPaths(API_SEGMENTS.PASSWORD, 'verify-code/resend'),
     RESET: joinPaths(API_SEGMENTS.PASSWORD, 'reset'),
   },
   USER: {
     ME: joinPaths(API_SEGMENTS.USER, 'me'),
     CHANGE_INFO: joinPaths(API_SEGMENTS.USER, 'change-info'),
+  },
+  PRODUCTS: {
+    CATALOG: joinPaths(API_SEGMENTS.PRODUCTS, 'catalog'),
   },
 } as const;

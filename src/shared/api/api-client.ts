@@ -13,9 +13,31 @@ const processQueue = (error?: Error) => {
 
 export const apiClient = async <T>(
   endpoint: string,
-  options: RequestInit & { method: HTTPMethod }
+  {
+    params,
+    ...options
+  }: RequestInit & { method: HTTPMethod; params?: Record<string, string> }
 ): Promise<T> => {
-  const url = joinPaths(API_URL, endpoint);
+  let url = joinPaths(API_URL, endpoint);
+
+  if (params) {
+    const searchParams = new URLSearchParams();
+
+    Object.entries(params).forEach(([key, value]) => {
+      if (value) {
+        if (Array.isArray(value)) {
+          value.forEach((val) => searchParams.append(key, String(val)));
+        } else {
+          searchParams.append(key, String(value));
+        }
+      }
+    });
+
+    const queryString = searchParams.toString();
+    if (queryString) {
+      url += (url.includes('?') ? '&' : '?') + queryString;
+    }
+  }
 
   const targetFetch = async () =>
     fetch(url, {

@@ -32,11 +32,7 @@ export const LoginForm = () => {
     try {
       await mutateAsync(data);
     } catch (error) {
-      if (error instanceof Error) {
-        toast.error(error.message);
-      } else {
-        toast.error('Ошибка при входе');
-      }
+      toast.error(error instanceof Error ? error.message : 'Ошибка при входе');
     }
   };
 
@@ -67,7 +63,7 @@ export const LoginForm = () => {
                 variant="ghost"
                 size="link"
                 className="text-muted mt-2 underline">
-                <Link to="/forgot-password">Забыли пароль?</Link>
+                <Link to="/login/forgot-password">Забыли пароль?</Link>
               </Button>
             </div>
           </div>

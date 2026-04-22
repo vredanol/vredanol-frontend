@@ -6,8 +6,13 @@ export const createMockUser = (overrides?: Partial<User>): User => ({
   nickname: faker.internet.username(),
   email: faker.internet.email(),
   birthdate: faker.date.birthdate().toISOString(),
-  diseases: Array.from({ length: faker.number.int({ min: 0, max: 3 }) }, () =>
-    faker.lorem.word()
+  diseases: Array.from(
+    { length: faker.number.int({ min: 0, max: 3 }) },
+    (_, index) => index
+  ),
+  excludedProducts: Array.from(
+    { length: faker.number.int({ min: 0, max: 3 }) },
+    (_, index) => ({ id: faker.string.uuid(), reason: index })
   ),
   height: faker.number.int({ min: 150, max: 200 }),
   weight: faker.number.int({ min: 50, max: 120 }),

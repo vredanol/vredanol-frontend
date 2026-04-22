@@ -8,113 +8,236 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root';
-import { Route as LoginRouteImport } from './routes/login';
-import { Route as ProtectedRouteImport } from './routes/_protected';
-import { Route as IndexRouteImport } from './routes/index';
-import { Route as ProtectedProfileRouteImport } from './routes/_protected.profile';
+import { Route as rootRouteImport } from './routes/__root'
+import { Route as ProtectedRouteRouteImport } from './routes/_protected/route'
+import { Route as AuthRouteRouteImport } from './routes/_auth/route'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRegisterRouteImport } from './routes/_auth/register'
+import { Route as ProtectedProfileIndexRouteImport } from './routes/_protected/profile/index'
+import { Route as AuthLoginIndexRouteImport } from './routes/_auth/login/index'
+import { Route as ProtectedProfileExcludedProductsRouteImport } from './routes/_protected/profile/excluded-products'
+import { Route as ProtectedProfileChangePasswordRouteImport } from './routes/_protected/profile/change-password'
+import { Route as AuthLoginForgotPasswordRouteImport } from './routes/_auth/login/forgot-password'
 
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any);
-const ProtectedRoute = ProtectedRouteImport.update({
+const ProtectedRouteRoute = ProtectedRouteRouteImport.update({
   id: '/_protected',
   getParentRoute: () => rootRouteImport,
-} as any);
+} as any)
+const AuthRouteRoute = AuthRouteRouteImport.update({
+  id: '/_auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
-} as any);
-const ProtectedProfileRoute = ProtectedProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => ProtectedRoute,
-} as any);
+} as any)
+const AuthRegisterRoute = AuthRegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => AuthRouteRoute,
+} as any)
+const ProtectedProfileIndexRoute = ProtectedProfileIndexRouteImport.update({
+  id: '/profile/',
+  path: '/profile/',
+  getParentRoute: () => ProtectedRouteRoute,
+} as any)
+const AuthLoginIndexRoute = AuthLoginIndexRouteImport.update({
+  id: '/login/',
+  path: '/login/',
+  getParentRoute: () => AuthRouteRoute,
+} as any)
+const ProtectedProfileExcludedProductsRoute =
+  ProtectedProfileExcludedProductsRouteImport.update({
+    id: '/profile/excluded-products',
+    path: '/profile/excluded-products',
+    getParentRoute: () => ProtectedRouteRoute,
+  } as any)
+const ProtectedProfileChangePasswordRoute =
+  ProtectedProfileChangePasswordRouteImport.update({
+    id: '/profile/change-password',
+    path: '/profile/change-password',
+    getParentRoute: () => ProtectedRouteRoute,
+  } as any)
+const AuthLoginForgotPasswordRoute = AuthLoginForgotPasswordRouteImport.update({
+  id: '/login/forgot-password',
+  path: '/login/forgot-password',
+  getParentRoute: () => AuthRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute;
-  '/login': typeof LoginRoute;
-  '/profile': typeof ProtectedProfileRoute;
+  '/': typeof IndexRoute
+  '/register': typeof AuthRegisterRoute
+  '/login/forgot-password': typeof AuthLoginForgotPasswordRoute
+  '/profile/change-password': typeof ProtectedProfileChangePasswordRoute
+  '/profile/excluded-products': typeof ProtectedProfileExcludedProductsRoute
+  '/login/': typeof AuthLoginIndexRoute
+  '/profile/': typeof ProtectedProfileIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute;
-  '/login': typeof LoginRoute;
-  '/profile': typeof ProtectedProfileRoute;
+  '/': typeof IndexRoute
+  '/register': typeof AuthRegisterRoute
+  '/login/forgot-password': typeof AuthLoginForgotPasswordRoute
+  '/profile/change-password': typeof ProtectedProfileChangePasswordRoute
+  '/profile/excluded-products': typeof ProtectedProfileExcludedProductsRoute
+  '/login': typeof AuthLoginIndexRoute
+  '/profile': typeof ProtectedProfileIndexRoute
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport;
-  '/': typeof IndexRoute;
-  '/_protected': typeof ProtectedRouteWithChildren;
-  '/login': typeof LoginRoute;
-  '/_protected/profile': typeof ProtectedProfileRoute;
+  __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
+  '/_auth': typeof AuthRouteRouteWithChildren
+  '/_protected': typeof ProtectedRouteRouteWithChildren
+  '/_auth/register': typeof AuthRegisterRoute
+  '/_auth/login/forgot-password': typeof AuthLoginForgotPasswordRoute
+  '/_protected/profile/change-password': typeof ProtectedProfileChangePasswordRoute
+  '/_protected/profile/excluded-products': typeof ProtectedProfileExcludedProductsRoute
+  '/_auth/login/': typeof AuthLoginIndexRoute
+  '/_protected/profile/': typeof ProtectedProfileIndexRoute
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath;
-  fullPaths: '/' | '/login' | '/profile';
-  fileRoutesByTo: FileRoutesByTo;
-  to: '/' | '/login' | '/profile';
-  id: '__root__' | '/' | '/_protected' | '/login' | '/_protected/profile';
-  fileRoutesById: FileRoutesById;
+  fileRoutesByFullPath: FileRoutesByFullPath
+  fullPaths:
+    | '/'
+    | '/register'
+    | '/login/forgot-password'
+    | '/profile/change-password'
+    | '/profile/excluded-products'
+    | '/login/'
+    | '/profile/'
+  fileRoutesByTo: FileRoutesByTo
+  to:
+    | '/'
+    | '/register'
+    | '/login/forgot-password'
+    | '/profile/change-password'
+    | '/profile/excluded-products'
+    | '/login'
+    | '/profile'
+  id:
+    | '__root__'
+    | '/'
+    | '/_auth'
+    | '/_protected'
+    | '/_auth/register'
+    | '/_auth/login/forgot-password'
+    | '/_protected/profile/change-password'
+    | '/_protected/profile/excluded-products'
+    | '/_auth/login/'
+    | '/_protected/profile/'
+  fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute;
-  ProtectedRoute: typeof ProtectedRouteWithChildren;
-  LoginRoute: typeof LoginRoute;
+  IndexRoute: typeof IndexRoute
+  AuthRouteRoute: typeof AuthRouteRouteWithChildren
+  ProtectedRouteRoute: typeof ProtectedRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/login': {
-      id: '/login';
-      path: '/login';
-      fullPath: '/login';
-      preLoaderRoute: typeof LoginRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
     '/_protected': {
-      id: '/_protected';
-      path: '';
-      fullPath: '/';
-      preLoaderRoute: typeof ProtectedRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
+      id: '/_protected'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof ProtectedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_auth': {
+      id: '/_auth'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
-      id: '/';
-      path: '/';
-      fullPath: '/';
-      preLoaderRoute: typeof IndexRouteImport;
-      parentRoute: typeof rootRouteImport;
-    };
-    '/_protected/profile': {
-      id: '/_protected/profile';
-      path: '/profile';
-      fullPath: '/profile';
-      preLoaderRoute: typeof ProtectedProfileRouteImport;
-      parentRoute: typeof ProtectedRoute;
-    };
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_auth/register': {
+      id: '/_auth/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof AuthRegisterRouteImport
+      parentRoute: typeof AuthRouteRoute
+    }
+    '/_protected/profile/': {
+      id: '/_protected/profile/'
+      path: '/profile'
+      fullPath: '/profile/'
+      preLoaderRoute: typeof ProtectedProfileIndexRouteImport
+      parentRoute: typeof ProtectedRouteRoute
+    }
+    '/_auth/login/': {
+      id: '/_auth/login/'
+      path: '/login'
+      fullPath: '/login/'
+      preLoaderRoute: typeof AuthLoginIndexRouteImport
+      parentRoute: typeof AuthRouteRoute
+    }
+    '/_protected/profile/excluded-products': {
+      id: '/_protected/profile/excluded-products'
+      path: '/profile/excluded-products'
+      fullPath: '/profile/excluded-products'
+      preLoaderRoute: typeof ProtectedProfileExcludedProductsRouteImport
+      parentRoute: typeof ProtectedRouteRoute
+    }
+    '/_protected/profile/change-password': {
+      id: '/_protected/profile/change-password'
+      path: '/profile/change-password'
+      fullPath: '/profile/change-password'
+      preLoaderRoute: typeof ProtectedProfileChangePasswordRouteImport
+      parentRoute: typeof ProtectedRouteRoute
+    }
+    '/_auth/login/forgot-password': {
+      id: '/_auth/login/forgot-password'
+      path: '/login/forgot-password'
+      fullPath: '/login/forgot-password'
+      preLoaderRoute: typeof AuthLoginForgotPasswordRouteImport
+      parentRoute: typeof AuthRouteRoute
+    }
   }
 }
 
-interface ProtectedRouteChildren {
-  ProtectedProfileRoute: typeof ProtectedProfileRoute;
+interface AuthRouteRouteChildren {
+  AuthRegisterRoute: typeof AuthRegisterRoute
+  AuthLoginForgotPasswordRoute: typeof AuthLoginForgotPasswordRoute
+  AuthLoginIndexRoute: typeof AuthLoginIndexRoute
 }
 
-const ProtectedRouteChildren: ProtectedRouteChildren = {
-  ProtectedProfileRoute: ProtectedProfileRoute,
-};
+const AuthRouteRouteChildren: AuthRouteRouteChildren = {
+  AuthRegisterRoute: AuthRegisterRoute,
+  AuthLoginForgotPasswordRoute: AuthLoginForgotPasswordRoute,
+  AuthLoginIndexRoute: AuthLoginIndexRoute,
+}
 
-const ProtectedRouteWithChildren = ProtectedRoute._addFileChildren(
-  ProtectedRouteChildren
-);
+const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(
+  AuthRouteRouteChildren,
+)
+
+interface ProtectedRouteRouteChildren {
+  ProtectedProfileChangePasswordRoute: typeof ProtectedProfileChangePasswordRoute
+  ProtectedProfileExcludedProductsRoute: typeof ProtectedProfileExcludedProductsRoute
+  ProtectedProfileIndexRoute: typeof ProtectedProfileIndexRoute
+}
+
+const ProtectedRouteRouteChildren: ProtectedRouteRouteChildren = {
+  ProtectedProfileChangePasswordRoute: ProtectedProfileChangePasswordRoute,
+  ProtectedProfileExcludedProductsRoute: ProtectedProfileExcludedProductsRoute,
+  ProtectedProfileIndexRoute: ProtectedProfileIndexRoute,
+}
+
+const ProtectedRouteRouteWithChildren = ProtectedRouteRoute._addFileChildren(
+  ProtectedRouteRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ProtectedRoute: ProtectedRouteWithChildren,
-  LoginRoute: LoginRoute,
-};
+  AuthRouteRoute: AuthRouteRouteWithChildren,
+  ProtectedRouteRoute: ProtectedRouteRouteWithChildren,
+}
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>();
+  ._addFileTypes<FileRouteTypes>()
