@@ -4,5 +4,5 @@ export const USER_QUERY_KEYS = {
 };
 
 export const USER_STALE_TIME = {
-  ME: Infinity,
+  ME: 30 * 60 * 1000, // 30 минут
 };

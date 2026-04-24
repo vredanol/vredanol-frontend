@@ -1,4 +1,4 @@
-export { productMockHandlers } from './mock';
+export { productMockHandlers, createMockProduct } from './mock';
 export type { Product } from './types';
 export {
   type GetProductsCatalogParams,

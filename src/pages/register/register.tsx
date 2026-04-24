@@ -1,11 +1,10 @@
 import { BackButton, GeneralLayout, SearchInput } from '@/shared/ui';
+import { useRegister } from '@/features/auth';
 import {
-  REGISTER_STEPS,
-  useRegister,
   RegisterActivityStep,
   RegisterExcludedProductsStep,
   RegisterMainStep,
-} from '@/features/auth';
+} from '@/widgets/auth';
 import { FormProvider } from 'react-hook-form';
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/shared/ui/kit';
@@ -66,11 +65,7 @@ export const Register = () => {
                 Зарегистрироваться
               </Button>
             )}
-            {!isLastStep && (
-              <Button type="button" onClick={nextStep}>
-                Продолжить
-              </Button>
-            )}
+            {!isLastStep && <Button onClick={nextStep}>Продолжить</Button>}
             {step.order === 0 && (
               <Button asChild variant="black">
                 <Link to="/login">У меня есть аккаунт</Link>

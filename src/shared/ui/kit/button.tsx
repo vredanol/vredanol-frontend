@@ -21,6 +21,7 @@ export type ButtonProps = React.ComponentProps<'button'> &
 
 function Button({
   className,
+  type = 'button',
   variant = 'primary',
   size = 'default',
   asChild = false,
@@ -83,6 +84,7 @@ function Button({
 
   return (
     <Comp
+      type={type}
       data-slot="button"
       data-variant={variant}
       data-size={size}

@@ -15,8 +15,8 @@ export const RegisterMainStep = () => {
       <div className="mt-7 flex flex-col gap-4.5">
         <RHFInput<RegisterInput>
           name="nickname"
-          label="Никнейм"
-          placeholder="Введите никнейм"
+          label="Имя"
+          placeholder="Введите ваше имя или никнейм"
         />
         <RHFInput<RegisterInput>
           name="email"

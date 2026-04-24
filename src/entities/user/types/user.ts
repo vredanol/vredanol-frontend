@@ -3,12 +3,17 @@ export type User = {
   nickname: string;
   email: string;
   birthdate: string;
+  avatar: number;
   diseases: number[];
-  excludedProducts: { id: string; reason: number }[];
   height: number;
   weight: number;
   caloriesNorm: number;
   gender: 'male' | 'female';
   activityLevel: number;
-  achievements: number[];
+  achievements: UserAchievement[];
+};
+
+export type UserAchievement = {
+  id: number;
+  recieveDate: string;
 };

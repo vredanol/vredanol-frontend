@@ -16,7 +16,6 @@ const GenderPicker = ({ value, onChange, ...props }: GenderPickerProps) => {
         {GENDERS.map((gender) => (
           <Button
             key={gender}
-            type="button"
             variant={value === gender ? 'primary' : 'primary-outline'}
             onClick={() => onChange(gender)}
             className={cn(value === gender && 'hover:bg-primary!')}>

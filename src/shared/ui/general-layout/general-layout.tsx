@@ -21,7 +21,7 @@ export const GeneralLayout = <T extends ElementType = 'div'>({
         )}
         {...props}>
         {header && <header className="shrink-0">{header}</header>}
-        <main className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+        <main className="flex min-h-0 flex-1 flex-col overflow-y-auto pb-2">
           {children}
         </main>
         {footer && <footer className="shrink-0">{footer}</footer>}

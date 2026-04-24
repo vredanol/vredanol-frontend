@@ -11,7 +11,8 @@ export const API_URL = joinPaths(SITE_URL, API_ROOT_PATH);
 const API_SEGMENTS = {
   AUTH: 'auth',
   PASSWORD: 'auth/password',
-  USER: 'user',
+  USERS: 'users',
+  ME: 'users/me',
   PRODUCTS: 'products',
 } as const;
 
@@ -28,9 +29,10 @@ export const API_ENDPOINTS = {
     RESEND_CODE: joinPaths(API_SEGMENTS.PASSWORD, 'verify-code/resend'),
     RESET: joinPaths(API_SEGMENTS.PASSWORD, 'reset'),
   },
-  USER: {
-    ME: joinPaths(API_SEGMENTS.USER, 'me'),
-    CHANGE_INFO: joinPaths(API_SEGMENTS.USER, 'change-info'),
+  ME: {
+    INDEX: API_SEGMENTS.ME,
+    CHANGE_INFO: joinPaths(API_SEGMENTS.ME, 'change-info'),
+    EXCLUDED_PRODUCTS: joinPaths(API_SEGMENTS.ME, 'exclued-products'),
   },
   PRODUCTS: {
     CATALOG: joinPaths(API_SEGMENTS.PRODUCTS, 'catalog'),

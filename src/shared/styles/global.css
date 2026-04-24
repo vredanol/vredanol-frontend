@@ -4,7 +4,7 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-accent-background text-foreground;
     @apply mx-auto max-w-md min-w-xs;
   }
 

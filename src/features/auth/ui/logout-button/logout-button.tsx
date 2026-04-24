@@ -9,7 +9,6 @@ export const LogoutButton = ({ className, ...props }: LogoutButtonProps) => {
 
   return (
     <Button
-      type="button"
       variant="outline"
       className={cn(
         'group hover:text-destructive/80! hover:border-destructive/80!',

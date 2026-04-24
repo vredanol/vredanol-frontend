@@ -12,18 +12,13 @@ import {
 } from '../kit';
 import { cn } from '../../lib/utils';
 import { Controller, useFormContext, type FieldValues } from 'react-hook-form';
+import { AvatarWithFallback } from '../avatar-with-fallback';
 
 const AvatarPicker = ({ value, onChange }: AvatarPickerProps) => {
   return (
     <Popover>
       <PopoverTrigger>
-        <Avatar className="mb-1 size-30">
-          <AvatarImage
-            src={`/images/avatars/image-${value}.png`}
-            alt={`Аватар ${value}`}
-          />
-          <AvatarFallback>ВН</AvatarFallback>
-        </Avatar>
+        <AvatarWithFallback className="mb-1 size-30" index={value} />
         Выбрать аватар
       </PopoverTrigger>
       <PopoverContent className="w-fit">
@@ -35,17 +30,13 @@ const AvatarPicker = ({ value, onChange }: AvatarPickerProps) => {
                 className="size-full"
                 aria-label={`Выбрать аватар ${index}`}
                 onClick={() => onChange(index)}>
-                <Avatar className="size-full">
-                  <AvatarImage
-                    src={`/images/avatars/image-${index}.png`}
-                    alt={`Аватар ${index}`}
-                    className={cn(
-                      'border-3 border-transparent transition-colors',
-                      index === value && 'border-primary'
-                    )}
-                  />
-                  <AvatarFallback>ВН</AvatarFallback>
-                </Avatar>
+                <AvatarWithFallback
+                  className={cn(
+                    'size-full border-3 border-transparent transition-colors',
+                    index === value && 'border-primary'
+                  )}
+                  index={index}
+                />
               </button>
             </li>
           ))}

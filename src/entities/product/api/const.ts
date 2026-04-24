@@ -4,5 +4,5 @@ export const PRODUCTS_KEYS = {
 };
 
 export const PRODUCTS_STALE_TIME = {
-  CATALOG: Infinity,
+  CATALOG: 10 * 60 * 1000, // 10 минут
 };

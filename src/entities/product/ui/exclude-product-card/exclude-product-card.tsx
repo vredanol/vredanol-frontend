@@ -50,7 +50,11 @@ export const ExcludeProductCard = ({
             size="icon-lg"
             variant="white-primary"
             className="shadow-md"
-            onClick={selected ? onDelete : () => setIsOpen((prev) => !prev)}>
+            onClick={
+              selected
+                ? () => onDelete(product)
+                : () => setIsOpen((prev) => !prev)
+            }>
             <Plus
               className={cn('size-6 transition-transform', {
                 'rotate-45': selected,
@@ -63,16 +67,22 @@ export const ExcludeProductCard = ({
           align="end">
           <ul className="flex flex-col">
             {PRODUCT_EXCLUDE_REASONS.map((reason, index) => (
-              <li key={index}>
-                <button
-                  className="border-[rgba(141, 141, 141, 0.1)] w-full border-b py-2 text-left text-base last:mb-0 last:border-b-0"
+              <li
+                key={index}
+                className="last:[&>button]:mb-0 last:[&>button]:border-b-0">
+                <Button
+                  variant="white"
+                  className="border-[rgba(141, 141, 141, 0.1)] block h-auto w-full rounded-none border-x-0 border-t-0 border-b px-0 py-2 text-left text-base font-normal whitespace-normal"
                   type="button"
                   onClick={() => {
-                    onAdd(index);
+                    onAdd({
+                      ...product,
+                      reason: index,
+                    });
                     setIsOpen(false);
                   }}>
                   {reason}
-                </button>
+                </Button>
               </li>
             ))}
           </ul>

@@ -7,3 +7,4 @@ export { RHFCheckbox } from './rhf-checkbox';
 export { SearchInput } from './search-input';
 export { NoData } from './no-data';
 export { RHFInputOTP } from './rhf-input-otp';
+export { AvatarWithFallback } from './avatar-with-fallback';

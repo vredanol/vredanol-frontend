@@ -1,9 +1,4 @@
 import type { RegisterSchema } from '../api';
-import {
-  RegisterActivityStep,
-  RegisterExcludedProductsStep,
-  RegisterMainStep,
-} from '../ui/register-steps';
 
 type Step = {
   key: 'MAIN' | 'ACTIVITY' | 'EXCLUDE_PRODUCTS';

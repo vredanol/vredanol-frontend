@@ -10,7 +10,7 @@ import type { NoDataProps } from './no-data.types';
 
 export const NoData = ({
   title,
-  description = 'Нет данных',
+  description,
   className,
   ...props
 }: NoDataProps) => {
@@ -20,7 +20,7 @@ export const NoData = ({
         <EmptyMedia>
           <Inbox className="text-muted" />
         </EmptyMedia>
-        <EmptyTitle className="text-muted">{title}</EmptyTitle>
+        {title && <EmptyTitle className="text-muted">{title}</EmptyTitle>}
         {description && <EmptyDescription>{description}</EmptyDescription>}
       </EmptyHeader>
     </Empty>

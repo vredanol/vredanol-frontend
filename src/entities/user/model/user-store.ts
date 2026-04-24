@@ -22,7 +22,7 @@ export const useUserStore = create<UserState>((set, get) => ({
     if (isInit) return false;
 
     try {
-      const user = await apiClient<MeResponse>(API_ENDPOINTS.USER.ME, {
+      const user = await apiClient<MeResponse>(API_ENDPOINTS.ME.INDEX, {
         method: 'GET',
       });
       set({ user, isAuth: true, isInit: true });
