@@ -10,6 +10,7 @@ export {
   PopoverHeader,
   PopoverTitle,
   PopoverDescription,
+  PopoverList,
 } from './popover';
 export {
   Avatar,
@@ -36,3 +37,30 @@ export {
   InputOTPSeparator,
   InputOTPSlot,
 } from './input-otp';
+export { Textarea } from './textarea';
+export {
+  Combobox,
+  ComboboxChip,
+  ComboboxContent,
+  ComboboxGroup,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxSeparator,
+  ComboboxTrigger,
+  ComboboxValue,
+  ComboboxChips,
+  ComboboxChipsInput,
+  ComboboxCollection,
+  ComboboxEmpty,
+  ComboboxLabel,
+  ComboboxList,
+  useComboboxAnchor,
+} from './combobox';
+export {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+  InputGroupTextarea,
+} from './input-group';

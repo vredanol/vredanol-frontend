@@ -32,9 +32,9 @@ export const AddExcludedProducts = () => {
     name: debouncedSearchValue,
   });
 
-  const handleDelete = async (productId: string) => {
+  const handleDelete = async (id: string) => {
     try {
-      await mutateAsyncDelete(productId);
+      await mutateAsyncDelete({ id });
     } catch {
       toast.error('Ошибка удаления продукта');
     }

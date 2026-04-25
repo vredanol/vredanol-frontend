@@ -2,24 +2,30 @@ import type {
   RHFAvatarPickerProps,
   AvatarPickerProps,
 } from './rhf-avatar-picker.types';
-import {
-  PopoverContent,
-  Popover,
-  PopoverTrigger,
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from '../kit';
+import { PopoverContent, Popover, PopoverTrigger } from '../kit';
 import { cn } from '../../lib/utils';
 import { Controller, useFormContext, type FieldValues } from 'react-hook-form';
 import { AvatarWithFallback } from '../avatar-with-fallback';
 
-const AvatarPicker = ({ value, onChange }: AvatarPickerProps) => {
+const AvatarPicker = ({
+  className,
+  value,
+  onChange,
+  disabled,
+  label,
+}: AvatarPickerProps) => {
   return (
     <Popover>
-      <PopoverTrigger>
-        <AvatarWithFallback className="mb-1 size-30" index={value} />
-        Выбрать аватар
+      <PopoverTrigger disabled={disabled}>
+        <AvatarWithFallback
+          className={cn(
+            'mb-1 size-full',
+            { 'opacity-50': disabled },
+            className
+          )}
+          index={value}
+        />
+        {label}
       </PopoverTrigger>
       <PopoverContent className="w-fit">
         <ul className="grid grid-cols-4 gap-3">

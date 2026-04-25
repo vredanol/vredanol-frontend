@@ -4,7 +4,10 @@ import { Button, toast } from '@/shared/ui/kit';
 import { OTP_RESEND_FREQUENCY } from '../../const';
 import { cn } from '@/shared/lib/utils';
 
-export const OTPTimer = ({ resendMutation }: OTPTimerProps) => {
+export const OTPTimer = ({
+  resendMutation,
+  withoutCooldown,
+}: OTPTimerProps) => {
   const [timer, setTimer] = useState(OTP_RESEND_FREQUENCY);
   const [isResendDisabled, setIsResendDisabled] = useState(true);
 
@@ -32,16 +35,18 @@ export const OTPTimer = ({ resendMutation }: OTPTimerProps) => {
     }
   };
 
+  const isDisabled = isResendDisabled && !withoutCooldown;
+
   return (
     <Button
       variant="ghost"
       size="link"
       className={cn('text-base font-medium', {
-        'text-foreground': isResendDisabled,
+        'text-foreground': isDisabled,
       })}
       onClick={handleResend}
-      disabled={isResendDisabled}>
-      {isResendDisabled
+      disabled={isDisabled}>
+      {isDisabled
         ? `Отправить код повторно через ${timer} сек`
         : 'Отправить код повторно'}
     </Button>

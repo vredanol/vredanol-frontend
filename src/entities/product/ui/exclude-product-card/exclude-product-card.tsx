@@ -4,6 +4,7 @@ import {
   Button,
   Popover,
   PopoverContent,
+  PopoverList,
   PopoverTrigger,
 } from '@/shared/ui/kit';
 import { Plus } from 'lucide-react';
@@ -62,30 +63,17 @@ export const ExcludeProductCard = ({
             />
           </Button>
         </PopoverTrigger>
-        <PopoverContent
-          className="shadows-md mt-3 w-full max-w-[320px] px-4 py-2"
-          align="end">
-          <ul className="flex flex-col">
-            {PRODUCT_EXCLUDE_REASONS.map((reason, index) => (
-              <li
-                key={index}
-                className="last:[&>button]:mb-0 last:[&>button]:border-b-0">
-                <Button
-                  variant="white"
-                  className="border-[rgba(141, 141, 141, 0.1)] block h-auto w-full rounded-none border-x-0 border-t-0 border-b px-0 py-2 text-left text-base font-normal whitespace-normal"
-                  type="button"
-                  onClick={() => {
-                    onAdd({
-                      ...product,
-                      reason: index,
-                    });
-                    setIsOpen(false);
-                  }}>
-                  {reason}
-                </Button>
-              </li>
-            ))}
-          </ul>
+        <PopoverContent align="end">
+          <PopoverList
+            items={PRODUCT_EXCLUDE_REASONS}
+            onItemSelect={(_, index) => {
+              onAdd({
+                ...product,
+                reason: index,
+              });
+              setIsOpen(false);
+            }}
+          />
         </PopoverContent>
       </Popover>
     </div>

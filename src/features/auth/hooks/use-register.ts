@@ -22,7 +22,7 @@ export const useRegister = () => {
       excludedProducts: [],
       password: 'sdadasdsdsaasdsad',
       activityLevel: 1,
-      gender: 'male',
+      gender: 0,
       avatar: 0,
     },
     resolver: zodResolver(registerSchema),

@@ -1,8 +1,8 @@
-import type { Gender, RHFElementProps } from '../../types';
+import type { RHFElementProps } from '../../types';
 
 export type GenderPickerProps = {
-  value: Gender;
-  onChange: (value: Gender) => void;
+  value: number;
+  onChange: (value: number) => void;
   className?: string;
 };
 

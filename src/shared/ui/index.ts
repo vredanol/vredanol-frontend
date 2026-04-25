@@ -8,3 +8,5 @@ export { SearchInput } from './search-input';
 export { NoData } from './no-data';
 export { RHFInputOTP } from './rhf-input-otp';
 export { AvatarWithFallback } from './avatar-with-fallback';
+export { RHFSelectPopover } from './rhf-select-popover';
+export { RHFDesesasesPicker } from './rhf-desesases-picker';

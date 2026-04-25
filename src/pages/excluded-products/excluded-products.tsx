@@ -17,9 +17,9 @@ export const ExcludedProducts = () => {
 
   const [searchValue, setSearchValue] = useState<string>('');
 
-  const onDelete = async (productId: string) => {
+  const onDelete = async (id: string) => {
     try {
-      await mutateAsyncDelete(productId);
+      await mutateAsyncDelete({ id });
     } catch {
       toast.error('Ошибка удаления продукта');
     }

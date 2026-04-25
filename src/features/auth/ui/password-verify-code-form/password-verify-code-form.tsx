@@ -11,12 +11,17 @@ import {
 import { OTPTimer } from '../otp-timer';
 import { OTP_LENGTH } from '../../const';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useUserStore } from '@/entities/user';
 
 export const PasswordVerifyCodeForm = ({
   onSubmit,
+  isSendCodeError,
+  onResend,
 }: PasswordVerifyCodeFormProps) => {
   const { mutateAsync: resendAsyncMutation } =
     usePasswordResendVerifyCodeMutation();
+
+  const user = useUserStore((state) => state.user);
 
   const methods = useForm<PasswordVerifyCodeRequest>({
     resolver: zodResolver(passwordVerifyCodeSchema),
@@ -51,15 +56,27 @@ export const PasswordVerifyCodeForm = ({
     toast.error(errorMessages[0] || 'Ошибка валидации формы');
   };
 
+  const handleResend = async () => {
+    onResend?.();
+    await resendAsyncMutation();
+  };
+
   return (
     <FormProvider {...methods}>
       <form onSubmit={handleSubmit(onFormSubmit, onError)}>
+        <p className="text-muted mb-3 text-center font-semibold">
+          Код подтверждения был отправлен
+          <br /> на Вашу почту {user?.email}
+        </p>
         <RHFInputOTP<PasswordVerifyCodeRequest>
           name="otp"
           maxLength={OTP_LENGTH}
         />
         <div className="mt-3 flex justify-center">
-          <OTPTimer resendMutation={resendAsyncMutation} />
+          <OTPTimer
+            resendMutation={handleResend}
+            withoutCooldown={isSendCodeError}
+          />
         </div>
         <Button
           variant="black"

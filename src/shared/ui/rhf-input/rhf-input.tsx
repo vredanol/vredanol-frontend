@@ -30,12 +30,13 @@ export const RHFInput = <T extends FieldValues>({
       control={control}
       render={({ field, fieldState }) => (
         <label
-          className={styles.wrapper}
+          className={cn(styles.wrapper, disabled && styles.disabled)}
           aria-invalid={Boolean(fieldState.error)}>
           {label && <span className={styles.eraserLabel}>{label}</span>}
           <Input
             {...field}
             type={currentType}
+            disabled={disabled}
             aria-invalid={Boolean(fieldState.error)}
             inputMode={onlyNumbers ? 'numeric' : undefined}
             pattern={onlyNumbers ? '[0-9]*' : undefined}

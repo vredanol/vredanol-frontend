@@ -15,8 +15,8 @@ export const createMockUser = (overrides?: Partial<User>): User => ({
   height: faker.number.int({ min: 150, max: 200 }),
   weight: faker.number.int({ min: 50, max: 120 }),
   caloriesNorm: faker.number.int({ min: 1500, max: 3500 }),
-  gender: faker.helpers.arrayElement(['male', 'female']),
-  activityLevel: faker.number.int({ min: 1, max: 5 }),
+  gender: faker.number.int({ min: 0, max: 1 }),
+  activityLevel: faker.number.int({ min: 0, max: 3 }),
   achievements: Array.from(
     { length: faker.number.int({ min: 0, max: 3 }) },
     () => ({

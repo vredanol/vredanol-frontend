@@ -1,6 +1,6 @@
-import type { RegisterInput } from '../../../api';
+import type { RegisterInput } from '@/features/auth';
 import { Controller, useFormContext, useWatch } from 'react-hook-form';
-import { ACTIVITY_LABELS } from './register-activity-step.const';
+import { ACTIVITY_LABELS } from '@/shared/const';
 import { Slider } from '@/shared/ui/kit';
 
 export const RegisterActivityStep = () => {
@@ -15,7 +15,7 @@ export const RegisterActivityStep = () => {
     <>
       <figure className="flex flex-col items-center">
         <img
-          src={`/images/activity-levels/activity-${gender}-${activityLevel}.png`}
+          src={`/images/activity-levels/activity-${gender === 0 ? 'male' : 'female'}-${activityLevel}.png`}
           alt={`${title} физическая активность`}
           className="h-[258px] w-fit"
         />

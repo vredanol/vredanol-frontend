@@ -15,11 +15,12 @@ export const Profile = () => {
 
   return (
     <GeneralLayout
+      contentCn="px-0"
       footer={
-        <div className="px-4">
+        <>
           <ExcludedProductsLink />
           <NavBar className="my-4" />
-        </div>
+        </>
       }
       className="p-0">
       <img

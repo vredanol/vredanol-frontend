@@ -1,4 +1,10 @@
-export { useMeQuery } from './me/use-me-query';
-export type { MeResponse, ChangeInfoRequest, ChangeInfoResponse } from './me';
+export {
+  useMeQuery,
+  useMeChangeInfoQuery,
+  meChangeInfoSchema,
+  type MeResponse,
+  type MeChangeInfoRequest,
+  type MeChangeInfoResponse,
+} from './me';
 
 export { USER_QUERY_KEYS } from './const';

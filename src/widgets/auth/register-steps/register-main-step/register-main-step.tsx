@@ -1,16 +1,17 @@
-import type { RegisterInput } from '../../../api';
+import type { RegisterInput } from '@/features/auth';
 import {
   RHFAvatarPicker,
   RHFInput,
   RHFGenderPicker,
   RHFCheckbox,
+  RHFDesesasesPicker,
 } from '@/shared/ui';
 
 export const RegisterMainStep = () => {
   return (
     <>
       <div className="flex justify-center">
-        <RHFAvatarPicker<RegisterInput> name="avatar" />
+        <RHFAvatarPicker<RegisterInput> name="avatar" label="Выбрать аватар" />
       </div>
       <div className="mt-7 flex flex-col gap-4.5">
         <RHFInput<RegisterInput>
@@ -35,11 +36,6 @@ export const RegisterMainStep = () => {
           type="date"
         />
         <RHFInput<RegisterInput>
-          name="diseases"
-          label="Заболевания"
-          placeholder="Укажите ваши заболевания"
-        />
-        <RHFInput<RegisterInput>
           name="height"
           label="Рост"
           placeholder="Введите ваш рост"
@@ -53,6 +49,10 @@ export const RegisterMainStep = () => {
           degree="кг"
           onlyNumbers
         />
+        <div>
+          <div className="mb-2 text-xl font-semibold">Список заболеваний</div>
+          <RHFDesesasesPicker<RegisterInput> name="diseases" />
+        </div>
       </div>
       <RHFGenderPicker<RegisterInput> name="gender" className="mt-10" />
       <label className="mt-4 flex items-center gap-2.5">

@@ -4,7 +4,7 @@ export const DISEASES = [
   'Сахарный диабет',
   'Онкологические заболевания',
   'ВИЧ-инфекция',
-  'Заболевания передающиеся половым путем',
+  'ЗППП',
   'Герпес',
   'Заболевания ЖКТ',
   'Язвенная болезнь',
@@ -29,3 +29,8 @@ export const DISEASES = [
   'Аллергия и непереносимость',
   'Дерматология',
 ] as const;
+
+export const DESEASES_FOR_SELECT = DISEASES.map((item, index) => ({
+  label: item,
+  value: index,
+}));

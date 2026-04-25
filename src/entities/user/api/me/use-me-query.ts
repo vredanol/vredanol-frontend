@@ -8,7 +8,7 @@ export const useMeQuery = () => {
   const setUser = useUserStore((state) => state.setUser);
 
   return useQuery({
-    queryKey: [USER_QUERY_KEYS.me()],
+    queryKey: USER_QUERY_KEYS.me(),
     queryFn: async () => {
       try {
         const user = await apiClient<MeResponse>(API_ENDPOINTS.ME.INDEX, {

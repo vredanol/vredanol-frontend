@@ -10,5 +10,7 @@ export type AddExcludedProductRequest = {
 };
 export type AddExcludedProductResponse = MessageResponse;
 
-export type DeleteExcludedProductsRequest = string;
+export type DeleteExcludedProductsRequest = {
+  id: string;
+};
 export type DeleteExcludedProductsResponse = MessageResponse;

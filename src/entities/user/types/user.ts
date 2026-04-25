@@ -1,19 +1,6 @@
-export type User = {
-  id: number;
-  nickname: string;
-  email: string;
-  birthdate: string;
-  avatar: number;
-  diseases: number[];
-  height: number;
-  weight: number;
-  caloriesNorm: number;
-  gender: 'male' | 'female';
-  activityLevel: number;
-  achievements: UserAchievement[];
-};
+import { z } from 'zod';
+import type { achievementSchema, userSchema } from '../model';
 
-export type UserAchievement = {
-  id: number;
-  recieveDate: string;
-};
+export type UserAchievement = z.infer<typeof achievementSchema>;
+
+export type User = z.infer<typeof userSchema>;

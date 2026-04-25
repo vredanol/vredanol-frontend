@@ -1,5 +1,5 @@
 import { Controller, useFormContext } from 'react-hook-form';
-import type { RegisterInput } from '../../../api';
+import type { RegisterInput } from '@/features/auth';
 import { ExcludedProductsList } from '@/features/excluded-products';
 import type { RegisterExcludedProductsStepProps } from './register-excluded-products-step.types';
 

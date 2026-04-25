@@ -11,17 +11,17 @@ export const useDeleteExcludedProductMutation = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (targetProductId: DeleteExcludedProductsRequest) => {
+    mutationFn: async (request: DeleteExcludedProductsRequest) => {
       const response = await apiClient<DeleteExcludedProductsResponse>(
         API_ENDPOINTS.ME.EXCLUDED_PRODUCTS,
         {
           method: 'DELETE',
-          body: JSON.stringify(targetProductId),
+          body: JSON.stringify(request.id),
         }
       );
       return response;
     },
-    onMutate: async (targetProductId) => {
+    onMutate: async (request) => {
       await queryClient.cancelQueries({
         queryKey: EXCLUDED_PRODUCTS_KEYS.ME(),
       });
@@ -33,7 +33,7 @@ export const useDeleteExcludedProductMutation = () => {
       queryClient.setQueryData(
         EXCLUDED_PRODUCTS_KEYS.ME(),
         (draft: GetExcludedProductsResponse = []) =>
-          draft.filter((product) => product.id !== targetProductId)
+          draft.filter((product) => product.id !== request.id)
       );
 
       return { previousExcludedProducts };

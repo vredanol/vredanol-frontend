@@ -2,9 +2,13 @@
 
 @layer components {
   .wrapper {
-    @apply relative mt-3 block w-full disabled:opacity-50;
+    @apply relative mt-3 block w-full;
 
     --current-border-gradient: var(--foreground);
+
+    &.disabled {
+      @apply opacity-50;
+    }
   }
 
   .wrapper:focus-within {

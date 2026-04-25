@@ -5,6 +5,7 @@ import type { GeneralLayoutProps } from './general-layout.types';
 export const GeneralLayout = <T extends ElementType = 'div'>({
   as,
   className,
+  contentCn,
   children,
   header,
   footer,
@@ -16,15 +17,21 @@ export const GeneralLayout = <T extends ElementType = 'div'>({
     <>
       <Component
         className={cn(
-          'border-muted-foreground/15 relative flex h-dvh flex-col gap-5 border-x px-4 py-5',
+          'border-muted-foreground/15 relative flex h-dvh flex-col gap-5 border-x py-5',
           className
         )}
         {...props}>
-        {header && <header className="shrink-0">{header}</header>}
-        <main className="flex min-h-0 flex-1 flex-col overflow-y-auto pb-2">
-          {children}
+        {header && <header className="shrink-0 px-4">{header}</header>}
+        <main className="flex min-h-0 flex-1 flex-col">
+          <div
+            className={cn(
+              'flex flex-1 flex-col overflow-y-auto px-4 pb-2 [overflow-clip-margin:4px]',
+              contentCn
+            )}>
+            {children}
+          </div>
         </main>
-        {footer && <footer className="shrink-0">{footer}</footer>}
+        {footer && <footer className="shrink-0 px-4">{footer}</footer>}
       </Component>
     </>
   );

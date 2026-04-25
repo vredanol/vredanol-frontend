@@ -2,6 +2,7 @@ import * as React from 'react';
 import { Popover as PopoverPrimitive } from 'radix-ui';
 
 import { cn } from '@/shared/lib/utils/index';
+import { Button } from './button';
 
 function Popover({
   ...props
@@ -28,7 +29,7 @@ function PopoverContent({
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          'bg-popover text-popover-foreground ring-foreground/10 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 z-50 flex w-72 origin-(--radix-popover-content-transform-origin) flex-col gap-2.5 rounded-lg p-2.5 text-sm shadow-md outline-hidden duration-100',
+          'shadows-md bg-popover text-popover-foreground ring-foreground/10 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 z-50 mt-3 flex w-full max-w-[320px] origin-(--radix-popover-content-transform-origin) flex-col gap-2.5 rounded-lg p-2.5 px-4 py-2 text-sm shadow-md outline-hidden duration-100',
           className
         )}
         {...props}
@@ -76,6 +77,42 @@ function PopoverDescription({
   );
 }
 
+function PopoverList({
+  items,
+  className,
+  onItemSelect,
+  selectedIndex,
+  ...props
+}: React.ComponentProps<'ul'> & {
+  items: readonly string[];
+  onItemSelect?: (item: string, index: number) => void;
+  selectedIndex?: number;
+}) {
+  return (
+    <ul
+      data-slot="popover-list"
+      className={cn('flex flex-col', className)}
+      {...props}>
+      {items.map((item, index) => (
+        <li
+          key={index}
+          className="last:[&>button]:mb-0 last:[&>button]:border-b-0">
+          <Button
+            variant="white"
+            className={cn(
+              'border-[rgba(141, 141, 141, 0.1)] block h-auto w-full rounded-xl border-x-0 border-t-0 border-b px-0 py-2 text-left text-base font-normal whitespace-normal',
+              index === selectedIndex && 'text-primary'
+            )}
+            type="button"
+            onClick={() => onItemSelect?.(item, index)}>
+            {item}
+          </Button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export {
   Popover,
   PopoverAnchor,
@@ -84,4 +121,5 @@ export {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
+  PopoverList,
 };
