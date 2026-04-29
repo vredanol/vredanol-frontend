@@ -1,1 +1,7 @@
-export { ProfileDiseases, ProfileHeader, ProfileAchievements } from './ui';
+export {
+  ProfileDiseases,
+  ProfileHeader,
+  ProfileAchievements,
+  ProfileFriends,
+  ProfileContent,
+} from './ui';

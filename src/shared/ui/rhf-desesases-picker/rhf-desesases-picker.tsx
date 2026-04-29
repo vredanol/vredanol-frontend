@@ -1,4 +1,4 @@
-import { DISEASES, DESEASES_FOR_SELECT } from '@/shared/const';
+import { DISEASES, DESEASES_FOR_SELECT } from '../../const';
 import {
   ComboboxChipsInput,
   ComboboxContent,

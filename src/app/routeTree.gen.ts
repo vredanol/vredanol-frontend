@@ -17,6 +17,7 @@ import { Route as ProtectedProfileIndexRouteImport } from './routes/_protected/p
 import { Route as AuthLoginIndexRouteImport } from './routes/_auth/login/index'
 import { Route as ProtectedProfileEditRouteImport } from './routes/_protected/profile/edit'
 import { Route as ProtectedProfileChangePasswordRouteImport } from './routes/_protected/profile/change-password'
+import { Route as ProtectedProfileUserIdRouteImport } from './routes/_protected/profile/$userId'
 import { Route as AuthLoginForgotPasswordRouteImport } from './routes/_auth/login/forgot-password'
 import { Route as ProtectedProfileExcludedProductsIndexRouteImport } from './routes/_protected/profile/excluded-products/index'
 import { Route as ProtectedProfileExcludedProductsAddRouteImport } from './routes/_protected/profile/excluded-products/add'
@@ -60,6 +61,11 @@ const ProtectedProfileChangePasswordRoute =
     path: '/profile/change-password',
     getParentRoute: () => ProtectedRouteRoute,
   } as any)
+const ProtectedProfileUserIdRoute = ProtectedProfileUserIdRouteImport.update({
+  id: '/profile/$userId',
+  path: '/profile/$userId',
+  getParentRoute: () => ProtectedRouteRoute,
+} as any)
 const AuthLoginForgotPasswordRoute = AuthLoginForgotPasswordRouteImport.update({
   id: '/login/forgot-password',
   path: '/login/forgot-password',
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/register': typeof AuthRegisterRoute
   '/login/forgot-password': typeof AuthLoginForgotPasswordRoute
+  '/profile/$userId': typeof ProtectedProfileUserIdRoute
   '/profile/change-password': typeof ProtectedProfileChangePasswordRoute
   '/profile/edit': typeof ProtectedProfileEditRoute
   '/login/': typeof AuthLoginIndexRoute
@@ -93,6 +100,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/register': typeof AuthRegisterRoute
   '/login/forgot-password': typeof AuthLoginForgotPasswordRoute
+  '/profile/$userId': typeof ProtectedProfileUserIdRoute
   '/profile/change-password': typeof ProtectedProfileChangePasswordRoute
   '/profile/edit': typeof ProtectedProfileEditRoute
   '/login': typeof AuthLoginIndexRoute
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   '/_protected': typeof ProtectedRouteRouteWithChildren
   '/_auth/register': typeof AuthRegisterRoute
   '/_auth/login/forgot-password': typeof AuthLoginForgotPasswordRoute
+  '/_protected/profile/$userId': typeof ProtectedProfileUserIdRoute
   '/_protected/profile/change-password': typeof ProtectedProfileChangePasswordRoute
   '/_protected/profile/edit': typeof ProtectedProfileEditRoute
   '/_auth/login/': typeof AuthLoginIndexRoute
@@ -120,6 +129,7 @@ export interface FileRouteTypes {
     | '/'
     | '/register'
     | '/login/forgot-password'
+    | '/profile/$userId'
     | '/profile/change-password'
     | '/profile/edit'
     | '/login/'
@@ -131,6 +141,7 @@ export interface FileRouteTypes {
     | '/'
     | '/register'
     | '/login/forgot-password'
+    | '/profile/$userId'
     | '/profile/change-password'
     | '/profile/edit'
     | '/login'
@@ -144,6 +155,7 @@ export interface FileRouteTypes {
     | '/_protected'
     | '/_auth/register'
     | '/_auth/login/forgot-password'
+    | '/_protected/profile/$userId'
     | '/_protected/profile/change-password'
     | '/_protected/profile/edit'
     | '/_auth/login/'
@@ -216,6 +228,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProtectedProfileChangePasswordRouteImport
       parentRoute: typeof ProtectedRouteRoute
     }
+    '/_protected/profile/$userId': {
+      id: '/_protected/profile/$userId'
+      path: '/profile/$userId'
+      fullPath: '/profile/$userId'
+      preLoaderRoute: typeof ProtectedProfileUserIdRouteImport
+      parentRoute: typeof ProtectedRouteRoute
+    }
     '/_auth/login/forgot-password': {
       id: '/_auth/login/forgot-password'
       path: '/login/forgot-password'
@@ -257,6 +276,7 @@ const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(
 )
 
 interface ProtectedRouteRouteChildren {
+  ProtectedProfileUserIdRoute: typeof ProtectedProfileUserIdRoute
   ProtectedProfileChangePasswordRoute: typeof ProtectedProfileChangePasswordRoute
   ProtectedProfileEditRoute: typeof ProtectedProfileEditRoute
   ProtectedProfileIndexRoute: typeof ProtectedProfileIndexRoute
@@ -265,6 +285,7 @@ interface ProtectedRouteRouteChildren {
 }
 
 const ProtectedRouteRouteChildren: ProtectedRouteRouteChildren = {
+  ProtectedProfileUserIdRoute: ProtectedProfileUserIdRoute,
   ProtectedProfileChangePasswordRoute: ProtectedProfileChangePasswordRoute,
   ProtectedProfileEditRoute: ProtectedProfileEditRoute,
   ProtectedProfileIndexRoute: ProtectedProfileIndexRoute,

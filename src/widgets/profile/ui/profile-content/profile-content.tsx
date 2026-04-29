@@ -1,28 +1,21 @@
-import { NavBar } from '@/widgets/nav-bar';
-import { GeneralLayout } from '@/shared/ui';
-import { ExcludedProductsLink } from '@/features/excluded-products';
-import { useMeQuery } from '@/entities/user';
+// import styles from './profile-content.module.css';
 import {
   ProfileDiseases,
-  ProfileHeader,
   ProfileAchievements,
-} from '@/widgets/profile';
+  ProfileFriends,
+  ProfileHeader,
+} from '..';
+import type { ProfileContentProps } from './profile-content.types';
 
-export const Profile = () => {
-  const { data: user } = useMeQuery();
-
+export const ProfileContent = ({
+  isOther,
+  user,
+  ...props
+}: ProfileContentProps) => {
   const avatarIndexBg = user?.avatar || 0;
 
   return (
-    <GeneralLayout
-      contentCn="px-0"
-      footer={
-        <>
-          <ExcludedProductsLink />
-          <NavBar className="my-4" />
-        </>
-      }
-      className="p-0">
+    <div {...props}>
       <img
         src={`/images/avatars/image-${avatarIndexBg}.png`}
         alt={`Аватар №${avatarIndexBg}`}
@@ -30,6 +23,7 @@ export const Profile = () => {
       />
       <div className="bg-accent-background relative mt-18 flex flex-1 flex-col gap-5 rounded-t-[30px] px-4 pt-8">
         <ProfileHeader
+          isOther={isOther}
           avatar={user?.avatar}
           nickname={user?.nickname}
           id={user?.id}
@@ -39,7 +33,8 @@ export const Profile = () => {
         />
         <ProfileDiseases diseases={user?.diseases} />
         <ProfileAchievements achievements={user?.achievements} />
+        {!isOther && <ProfileFriends />}
       </div>
-    </GeneralLayout>
+    </div>
   );
 };

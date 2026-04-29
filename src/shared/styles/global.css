@@ -3,13 +3,16 @@
     @apply border-border outline-ring/50;
   }
 
-  body {
-    @apply bg-accent-background text-foreground;
-    @apply mx-auto max-w-md min-w-xs;
-  }
-
   html {
     @apply font-sans;
+  }
+
+  body {
+    @apply bg-accent-background text-foreground;
+  }
+
+  #root {
+    @apply mx-auto max-w-md min-w-xs;
   }
 
   button:not(:disabled),

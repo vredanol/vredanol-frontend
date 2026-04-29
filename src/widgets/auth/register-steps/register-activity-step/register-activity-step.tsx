@@ -37,7 +37,7 @@ export const RegisterActivityStep = () => {
               withMarks
               name={field.name}
               disabled={field.disabled}
-              value={[(field.value ?? 0) as number]}
+              value={[field.value as number]}
               onValueChange={(vals) => field.onChange(vals[0])}
             />
           </div>

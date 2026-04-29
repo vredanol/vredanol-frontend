@@ -16,7 +16,7 @@ export const useDeleteExcludedProductMutation = () => {
         API_ENDPOINTS.ME.EXCLUDED_PRODUCTS,
         {
           method: 'DELETE',
-          body: JSON.stringify(request.id),
+          body: JSON.stringify(request),
         }
       );
       return response;

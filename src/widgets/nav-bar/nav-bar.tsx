@@ -30,7 +30,7 @@ export const NavBar = ({ className, ...props }: NavBarProps) => {
 
   return (
     <nav {...props} className={cn('flex h-20.5 gap-3', className)}>
-      <Button asChild variant="primary" size="icon-xl">
+      <Button asChild variant="primary" size="icon-xxl">
         <Link to="/">
           <Scan className="size-11" />
         </Link>

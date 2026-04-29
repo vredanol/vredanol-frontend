@@ -8,7 +8,7 @@ import type {
 
 export const useProductsCatalogQuery = (params: GetProductsCatalogParams) => {
   return useQuery({
-    queryKey: [...PRODUCTS_KEYS.CATALOG(), params],
+    queryKey: PRODUCTS_KEYS.CATALOG(params.name),
     queryFn: async () => {
       const response = await apiClient<GetProductsCatalogResponse>(
         API_ENDPOINTS.PRODUCTS.CATALOG,

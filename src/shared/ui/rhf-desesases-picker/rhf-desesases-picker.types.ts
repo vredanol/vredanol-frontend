@@ -1,4 +1,4 @@
-import type { RHFElementProps } from '@/shared/types';
+import type { RHFElementProps } from '../../types';
 
 export type RHFDesesasesPickerProps<T> = RHFElementProps<T> & {
   disabled?: boolean;

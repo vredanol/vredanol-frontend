@@ -64,3 +64,23 @@ export {
   InputGroupText,
   InputGroupTextarea,
 } from './input-group';
+export {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogOverlay,
+  DialogPortal,
+  DialogTitle,
+  DialogTrigger,
+} from './dialog';
+export {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  type CarouselApi,
+  CarouselMoveButton,
+  CarouselMoveButtons,
+} from './carousel';

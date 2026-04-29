@@ -1,5 +1,5 @@
 import { faker } from '@faker-js/faker';
-import type { User } from '../types';
+import type { FriendStatus, User, UserForList } from '../types';
 import { DISEASES } from '@/shared/const';
 
 export const createMockUser = (overrides?: Partial<User>): User => ({
@@ -21,8 +21,30 @@ export const createMockUser = (overrides?: Partial<User>): User => ({
     { length: faker.number.int({ min: 0, max: 3 }) },
     () => ({
       id: faker.number.int({ min: 0, max: 1 }),
-      recieveDate: faker.date.recent().toISOString(),
+      receiveDate: faker.date.recent().toISOString(),
     })
   ),
   ...overrides,
 });
+
+export const createMockFriendStatus = (): FriendStatus =>
+  faker.helpers.arrayElement([
+    'none',
+    'request-sent',
+    'request-received',
+    'friend',
+  ]);
+
+export const createMockUserForList = (
+  overrides?: Partial<UserForList>
+): UserForList => {
+  const user = createMockUser();
+  return {
+    id: user.id,
+    nickname: user.nickname,
+    avatar: user.avatar,
+    birthdate: user.birthdate,
+    friendStatus: createMockFriendStatus(),
+    ...overrides,
+  };
+};

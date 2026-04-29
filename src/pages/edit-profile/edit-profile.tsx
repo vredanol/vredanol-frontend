@@ -4,12 +4,12 @@ import {
   RHFDesesasesPicker,
   RHFInput,
   RHFSelectPopover,
+  RHFAvatarPicker,
 } from '@/shared/ui';
 import { Button, toast } from '@/shared/ui/kit';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Link } from '@tanstack/react-router';
 import { FormProvider, useForm, type FieldErrors } from 'react-hook-form';
-import { RHFAvatarPicker } from '../../shared/ui/rhf-avatar-picker/rhf-avatar-picker';
 import {
   useMeQuery,
   meChangeInfoSchema,
@@ -53,7 +53,10 @@ export const EditProfile = () => {
 
   const onSubmit = async (data: MeChangeInfoRequest) => {
     try {
-      await mutateAsync(data);
+      await mutateAsync({
+        ...data,
+        birthdate: new Date(data.birthdate).toISOString(),
+      });
       toast.success('Данные успешно изменены', {
         position: 'bottom',
       });

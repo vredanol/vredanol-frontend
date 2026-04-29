@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 export const achievementSchema = z.object({
   id: z.number(),
-  recieveDate: z.string(),
+  receiveDate: z.string(),
 });
 
 export const userSchema = z.object({

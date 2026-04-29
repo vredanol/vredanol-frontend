@@ -27,6 +27,7 @@ export const ProfileHeader = ({
   height,
   weight,
   birthdate,
+  isOther,
   className,
 }: ProfileHeaderProps) => {
   return (
@@ -43,16 +44,18 @@ export const ProfileHeader = ({
             <h1 className="truncate text-2xl font-semibold text-[#007aff]">
               {nickname}
             </h1>
-            <Button
-              asChild
-              variant="ghost"
-              size="icon"
-              aria-label="Редактировать профиль"
-              className="text-muted shrink-0">
-              <Link to="/profile/edit" params={{}}>
-                <Pencil className="size-4" />
-              </Link>
-            </Button>
+            {!isOther && (
+              <Button
+                asChild
+                variant="ghost"
+                size="icon"
+                aria-label="Редактировать профиль"
+                className="text-muted shrink-0">
+                <Link to="/profile/edit">
+                  <Pencil className="size-4" />
+                </Link>
+              </Button>
+            )}
           </div>
           <span className="text-muted">id: #{id}</span>
         </div>

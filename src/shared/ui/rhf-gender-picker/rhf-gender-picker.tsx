@@ -5,7 +5,7 @@ import type {
 } from './rhf-gender-picker.types';
 import { Button } from '../kit';
 import { cn } from '../../lib/utils';
-import { GENDERS } from '@/shared/const';
+import { GENDERS } from '../../const';
 
 const GenderPicker = ({ value, onChange, ...props }: GenderPickerProps) => {
   return (

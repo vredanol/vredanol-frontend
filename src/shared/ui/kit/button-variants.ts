@@ -27,11 +27,13 @@ export const buttonVariants = cva(
         lg: 'h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',
         link: 'text-sm',
         icon: 'size-7',
+        none: '',
         'icon-xs': 'size-4 rounded-full',
         'icon-sm':
           'size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg',
         'icon-lg': 'size-10',
-        'icon-xl': 'size-20.5 rounded-full',
+        'icon-xl': 'size-15 rounded-full',
+        'icon-xxl': 'size-20.5 rounded-full',
       },
     },
     defaultVariants: {

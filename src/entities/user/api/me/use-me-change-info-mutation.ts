@@ -11,7 +11,7 @@ export const useMeChangeInfoQuery = () => {
       const message = await apiClient<MeChangeInfoResponse>(
         API_ENDPOINTS.ME.CHANGE_INFO,
         {
-          method: 'POST',
+          method: 'PATCH',
           body: JSON.stringify(data),
         }
       );

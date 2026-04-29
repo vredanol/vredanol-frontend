@@ -75,7 +75,10 @@ export const useRegister = () => {
 
   const onSubmit = async (data: RegisterSchema) => {
     try {
-      await mutateAsync(data);
+      await mutateAsync({
+        ...data,
+        birthdate: new Date(data.birthdate).toISOString(),
+      });
     } catch (error) {
       toast.error(
         error instanceof Error ? error.message : 'Ошибка при регистрации'

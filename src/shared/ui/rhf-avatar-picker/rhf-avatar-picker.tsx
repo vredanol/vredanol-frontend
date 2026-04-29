@@ -38,7 +38,7 @@ const AvatarPicker = ({
                 onClick={() => onChange(index)}>
                 <AvatarWithFallback
                   className={cn(
-                    'size-full border-3 border-transparent transition-colors',
+                    'size-full border-3 border-transparent shadow-none transition-colors',
                     index === value && 'border-primary'
                   )}
                   index={index}
