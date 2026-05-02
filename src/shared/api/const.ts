@@ -34,6 +34,17 @@ export const API_ENDPOINTS = {
     CHANGE_INFO: joinPaths(API_SEGMENTS.ME, 'change-info'),
     EXCLUDED_PRODUCTS: joinPaths(API_SEGMENTS.ME, 'exclued-products'),
     FRIENDS: joinPaths(API_SEGMENTS.ME, 'friends'),
+    HISTORY: {
+      PRODUCTS: joinPaths(API_SEGMENTS.ME, 'history', 'products'),
+      REPLACE_PRODUCT: (id: string | number) =>
+        joinPaths(
+          API_SEGMENTS.ME,
+          'history',
+          'products',
+          String(id),
+          'replace'
+        ),
+    },
   },
   USERS: {
     SEARCH: joinPaths(API_SEGMENTS.USERS, 'search'),

@@ -12,14 +12,17 @@ export const NoData = ({
   title,
   description,
   className,
+  showIcon = true,
   ...props
 }: NoDataProps) => {
   return (
     <Empty className={className} {...props}>
       <EmptyHeader>
-        <EmptyMedia>
-          <Inbox className="text-muted" />
-        </EmptyMedia>
+        {showIcon && (
+          <EmptyMedia>
+            <Inbox className="text-muted" />
+          </EmptyMedia>
+        )}
         {title && <EmptyTitle className="text-muted">{title}</EmptyTitle>}
         {description && <EmptyDescription>{description}</EmptyDescription>}
       </EmptyHeader>

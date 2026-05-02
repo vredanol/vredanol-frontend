@@ -19,6 +19,7 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-accent-destructive: var(--accent-destructive);
   --color-mistake: var(--mistake);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
@@ -62,6 +63,7 @@
   --accent: #8d8d8d;
   --accent-foreground: #f4f6f6;
   --destructive: #b22424;
+  --accent-destructive: #e92828;
   --mistake: #ed8712;
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
@@ -95,5 +97,9 @@
   }
   .border-grad-red {
     --current-border-gradient: var(--gradient-red) !important;
+  }
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    @apply appearance-none;
   }
 }

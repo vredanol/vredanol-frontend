@@ -17,7 +17,7 @@ export const buttonVariants = cva(
         destructive:
           'bg-destructive text-background focus-visible:border-destructive/40 focus-visible:ring-destructive/20',
         'white-primary':
-          'hover:opacity-100 active:bg-primary active:text-background shadow-sm bg-background hover:bg-primary text-primary hover:text-background rounded-full border-none',
+          'hover:opacity-100 active:bg-primary active:text-background shadow-md bg-accent-background hover:bg-primary text-primary hover:text-background rounded-full border-none',
       },
       size: {
         default:
@@ -29,9 +29,9 @@ export const buttonVariants = cva(
         icon: 'size-7',
         none: '',
         'icon-xs': 'size-4 rounded-full',
-        'icon-sm':
-          'size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg',
+        'icon-sm': 'size-5 rounded-full',
         'icon-lg': 'size-10',
+        'icon-2lg': 'size-12',
         'icon-xl': 'size-15 rounded-full',
         'icon-xxl': 'size-20.5 rounded-full',
       },

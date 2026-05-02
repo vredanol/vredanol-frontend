@@ -19,7 +19,7 @@ const NAV_ITEMS = [
   {
     title: 'История',
     icon: <History />,
-    href: '/login',
+    href: '/history',
   },
 ] as const;
 

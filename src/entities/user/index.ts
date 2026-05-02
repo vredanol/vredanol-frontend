@@ -31,4 +31,4 @@ export {
 
 export { createMockUser, userMockHandlers } from './mock';
 
-export { UserCard, UsersList } from './ui';
+export { UserCard } from './ui';

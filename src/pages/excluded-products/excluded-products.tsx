@@ -65,7 +65,7 @@ export const ExcludedProducts = () => {
       }>
       <ExcludedProductsList
         products={filteredProducts}
-        selectedItems={excludedProducts}
+        excludedItems={excludedProducts}
         isLoading={isLoadingExcludedProducts}
         onDelete={(product) => onDelete(product.id)}
         emptyMessage="У вас пока нет исключенных продуктов"

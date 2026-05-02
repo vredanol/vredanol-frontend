@@ -13,7 +13,7 @@ export const MyProfile = () => {
       footer={
         <>
           <ExcludedProductsLink />
-          <NavBar className="my-4" />
+          <NavBar className="mt-4 mb-5" />
         </>
       }
       className="p-0">

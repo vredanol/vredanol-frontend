@@ -74,7 +74,7 @@ export const AddExcludedProducts = () => {
       }>
       <ExcludedProductsList
         products={catalogProducts}
-        selectedItems={excludedProducts}
+        excludedItems={excludedProducts}
         isLoading={isLoading}
         onDelete={({ id }) => handleDelete(id)}
         onAdd={(product) => handleAdd(product)}

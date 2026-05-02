@@ -1,5 +1,5 @@
 import { toast as sonnerToast } from 'sonner';
-import { CircleAlert, UtensilsCrossed, Smile } from 'lucide-react';
+import { CircleAlert, Smile } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { Toaster as Sonner, type ToasterProps } from 'sonner';
 import {
@@ -9,6 +9,7 @@ import {
   OctagonXIcon,
   Loader2Icon,
 } from 'lucide-react';
+import { Tableware } from '@/shared/assets/svg';
 
 export const Toaster = ({ ...props }: ToasterProps) => {
   return (
@@ -71,7 +72,7 @@ const CustomToastItem = ({
     },
     danger: {
       colorsCn: 'bg-destructive text-background',
-      Icon: UtensilsCrossed,
+      Icon: Tableware,
     },
   };
 

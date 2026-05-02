@@ -15,7 +15,7 @@ export const RegisterExcludedProductsStep = ({
       name="excludedProducts"
       control={control}
       render={({ field }) => {
-        const selectedItems = (field.value || []) as {
+        const excludedItems = (field.value || []) as {
           id: string;
           reason: number;
         }[];
@@ -24,17 +24,17 @@ export const RegisterExcludedProductsStep = ({
           <ExcludedProductsList
             className={className}
             products={products}
-            selectedItems={selectedItems}
+            excludedItems={excludedItems}
             isLoading={isLoading}
             onAdd={(product) => {
               field.onChange([
-                ...selectedItems,
+                ...excludedItems,
                 { id: product.id, reason: product.reason },
               ]);
             }}
             onDelete={(product) => {
               field.onChange(
-                selectedItems.filter((item) => item.id !== product.id)
+                excludedItems.filter((item) => item.id !== product.id)
               );
             }}
           />

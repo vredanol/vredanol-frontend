@@ -82,11 +82,15 @@ function PopoverList({
   className,
   onItemSelect,
   selectedIndex,
+  lastDestructive,
+  wide,
   ...props
 }: React.ComponentProps<'ul'> & {
   items: readonly string[];
   onItemSelect?: (item: string, index: number) => void;
   selectedIndex?: number;
+  lastDestructive?: boolean;
+  wide?: boolean;
 }) {
   return (
     <ul
@@ -96,12 +100,16 @@ function PopoverList({
       {items.map((item, index) => (
         <li
           key={index}
-          className="last:[&>button]:mb-0 last:[&>button]:border-b-0">
+          className={cn('last:[&>button]:mb-0 last:[&>button]:border-b-0', {
+            'last:[&>button]:text-accent-destructive': lastDestructive,
+            'first:[&>button]:pt-2 last:[&>button]:pb-2': wide,
+          })}>
           <Button
             variant="white"
             className={cn(
               'border-[rgba(141, 141, 141, 0.1)] block h-auto w-full rounded-xl border-x-0 border-t-0 border-b px-0 py-2 text-left text-base font-normal whitespace-normal',
-              index === selectedIndex && 'text-primary'
+              index === selectedIndex && 'text-primary',
+              wide && 'py-5'
             )}
             type="button"
             onClick={() => onItemSelect?.(item, index)}>

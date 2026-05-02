@@ -1,5 +1,5 @@
 import { Skeleton } from '@/shared/ui/kit';
-import { NoData } from '@/shared/ui';
+import { List, NoData } from '@/shared/ui';
 import type { ProfileAchievementsProps } from './profile-achievements.types';
 
 const ACHIEVEMENTS = [
@@ -25,34 +25,33 @@ export const ProfileAchievements = ({
       </div>
     );
   }
+
   return (
     <section className={className}>
       <h2 className="text-xl font-semibold">Список достижений</h2>
 
-      <ul className="mt-4 flex flex-col gap-4">
-        {achievements
-          ? achievements.map(({ id, receiveDate }, index) => {
-              const { title, description } = ACHIEVEMENTS[id];
-              const date = new Date(receiveDate).toLocaleDateString();
+      <List
+        className="mt-4 gap-4"
+        items={achievements}
+        skeletonCount={2}
+        renderSkeleton={() => <Skeleton className="h-16 rounded-md" />}
+        renderItem={({ id, receiveDate }) => {
+          const { title, description } = ACHIEVEMENTS[id];
+          const date = new Date(receiveDate).toLocaleDateString();
 
-              return (
-                <li
-                  key={index}
-                  className="bg-background rounded-md p-4 shadow-md">
-                  <div className="flex min-w-0 justify-between gap-2">
-                    <h3 className="truncate text-lg font-semibold whitespace-nowrap">
-                      {title}
-                    </h3>
-                    <span className="shrink-0 text-[10px]">{date}</span>
-                  </div>
-                  <p className="mt-1">{description}</p>
-                </li>
-              );
-            })
-          : Array.from({ length: 2 }).map((_, index) => (
-              <Skeleton key={index} className="h-16 rounded-md" />
-            ))}
-      </ul>
+          return (
+            <div className="bg-background rounded-md p-4 shadow-md">
+              <div className="flex min-w-0 justify-between gap-2">
+                <h3 className="truncate text-lg font-semibold whitespace-nowrap">
+                  {title}
+                </h3>
+                <span className="shrink-0 text-[10px]">{date}</span>
+              </div>
+              <p className="mt-1">{description}</p>
+            </div>
+          );
+        }}
+      />
     </section>
   );
 };

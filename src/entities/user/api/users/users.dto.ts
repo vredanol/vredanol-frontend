@@ -1,7 +1,6 @@
 import type {
   FriendshipAction,
   OtherUser,
-  User,
   UserForList,
   FriendStatus,
 } from '../../types';
@@ -16,14 +15,6 @@ export type SearchUsersResponse = UserForList[];
 export type GetUserProfileResponse = OtherUser;
 
 // POST /users/profile/:id/friendship
-export type FriendshipDataForMutation = {
-  action:
-    | 'send-request'
-    | 'cancel-request'
-    | 'accept'
-    | 'reject'
-    | 'remove-friend';
-};
 export type FriendshipRequest = {
   action: FriendshipAction;
 };

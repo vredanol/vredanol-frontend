@@ -33,7 +33,7 @@ export const ExcludeProductCard = ({
     <div
       {...props}
       className={cn(
-        'flex items-center justify-between gap-6 rounded-full px-4 py-2 shadow-md',
+        'bg-background flex items-center justify-between gap-6 rounded-full px-4 py-2 shadow-md',
         className
       )}>
       <div className="flex items-center gap-4">
@@ -50,7 +50,6 @@ export const ExcludeProductCard = ({
             type="button"
             size="icon-lg"
             variant="white-primary"
-            className="shadow-md"
             onClick={
               selected
                 ? () => onDelete(product)

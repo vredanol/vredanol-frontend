@@ -1,6 +1,6 @@
-import { UserCard, useSearchUsersQuery, UsersList } from '@/entities/user';
+import { UserCard, useSearchUsersQuery } from '@/entities/user';
 import { useDebounce } from '@/shared/hooks';
-import { SearchInput } from '@/shared/ui';
+import { List, SearchInput } from '@/shared/ui';
 import {
   Dialog,
   DialogContent,
@@ -9,6 +9,7 @@ import {
   Button,
   DialogTitle,
   DialogDescription,
+  Skeleton,
 } from '@/shared/ui/kit';
 import { Loader2, Plus } from 'lucide-react';
 import { useState } from 'react';
@@ -18,12 +19,9 @@ export const UsersSearchDialog = () => {
 
   const debouncedInput = useDebounce(input, 500);
 
-  const {
-    data: users,
-    isLoading,
-    isError,
-    isFetching,
-  } = useSearchUsersQuery({ name: debouncedInput });
+  const { data: users, isFetching } = useSearchUsersQuery({
+    name: debouncedInput,
+  });
 
   return (
     <Dialog>
@@ -57,7 +55,17 @@ export const UsersSearchDialog = () => {
           Список найденных пользователей
         </DialogDescription>
         <div className="h-[60vh] min-w-0 overflow-y-auto pr-2">
-          <UsersList users={users} className="my-3" />
+          <List
+            items={users}
+            renderItem={(user) => <UserCard user={user} />}
+            className="my-3"
+            renderSkeleton={() => (
+              <Skeleton className={'h-21.5 w-full rounded-full'} />
+            )}
+            emptyProps={{
+              description: 'Ничего не найдено',
+            }}
+          />
         </div>
       </DialogContent>
     </Dialog>

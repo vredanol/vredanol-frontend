@@ -55,7 +55,7 @@ export const RegisterMainStep = () => {
         </div>
       </div>
       <RHFGenderPicker<RegisterInput> name="gender" className="mt-10" />
-      <label className="mt-4 flex items-center gap-2.5">
+      <label className="mt-4 flex cursor-pointer items-center gap-2.5">
         <RHFCheckbox<RegisterInput> name="policy" />
         <span className="text-sm">
           Я даю согласие на обработку персональных данных
