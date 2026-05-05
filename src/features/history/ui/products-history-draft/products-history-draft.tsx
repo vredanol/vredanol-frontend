@@ -32,7 +32,7 @@ export const ProductsHistoryDraft = ({
           <HistoryProductCard
             product={{
               ...product,
-              historyId: '',
+              historyId: product.id,
               consumedAt: date,
               value: 0,
             }}

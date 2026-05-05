@@ -1,13 +1,13 @@
 import { create } from 'zustand';
 import type { HistoryProduct } from '../types';
 
-type HistoryDraftItem = Pick<HistoryProduct, 'value' | 'consumedAt'>;
+type HistoryDraftItem = Pick<HistoryProduct, 'value' | 'consumedAt' | 'scanId'>;
 
 export type HistoryDraftState = Record<string, HistoryDraftItem>;
 
 interface ProductsHistoryDraftStore {
   draft: HistoryDraftState;
-  updateDraftItem: (productId: string, item: Partial<HistoryDraftItem>) => void;
+  updateDraftItem: (productId: number, item: Partial<HistoryDraftItem>) => void;
   clearDraft: () => void;
 }
 

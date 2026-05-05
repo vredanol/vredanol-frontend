@@ -8,7 +8,7 @@ export const createMockHistoryProduct = (
   ...createMockProduct(),
   value: faker.number.int({ min: 1, max: 1000 }),
   consumedAt: faker.date.recent().toISOString(),
-  historyId: faker.string.uuid(),
+  historyId: faker.number.int(),
   ...overrides,
 });
 
@@ -16,11 +16,10 @@ export const createMockScanHistoryProduct = (
   overrides?: Partial<ScanHistoryProduct>
 ): ScanHistoryProduct => ({
   ...createMockProduct(),
-  scanId: faker.string.uuid(),
+  scanId: faker.number.int(),
   value: faker.number.int({ min: 1, max: 1000 }),
   scannedAt: faker.date.recent().toISOString(),
-  isAdded: faker.datatype.boolean(),
-  isRemoved: faker.datatype.boolean(),
+  isExcluded: faker.datatype.boolean(),
   addedAt: faker.datatype.boolean()
     ? faker.date.recent().toISOString()
     : undefined,

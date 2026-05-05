@@ -17,7 +17,7 @@ export const ExcludedProducts = () => {
 
   const [searchValue, setSearchValue] = useState<string>('');
 
-  const onDelete = async (id: string) => {
+  const onDelete = async (id: number) => {
     try {
       await mutateAsyncDelete({ id });
     } catch {

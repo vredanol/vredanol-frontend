@@ -16,7 +16,7 @@ export const RegisterExcludedProductsStep = ({
       control={control}
       render={({ field }) => {
         const excludedItems = (field.value || []) as {
-          id: string;
+          id: number;
           reason: number;
         }[];
 

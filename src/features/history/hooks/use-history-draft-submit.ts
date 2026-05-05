@@ -13,7 +13,7 @@ export const useHistoryDraftSubmit = ({
 
   const mapDraft = () =>
     Object.entries(draft).map(([productId, product]) => ({
-      productId,
+      productId: Number(productId),
       ...product,
     }));
   const { mutateAsync: addMutateAsync, isPending: isAddPending } =

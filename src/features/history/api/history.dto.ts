@@ -11,9 +11,10 @@ export type GetProductsHistoryResponse = HistoryProduct[];
 
 // POST /me/history/products
 export type AddProductsHistoryRequest = {
-  productId: string;
+  productId: number;
   value: number;
   consumedAt: string;
+  scanId?: number;
 }[];
 
 export type AddProductsHistoryResponse = MessageResponse;
@@ -21,7 +22,7 @@ export type AddProductsHistoryResponse = MessageResponse;
 // POST /me/history/products/{historyId}/replace
 export type ReplaceProductsHistoryRequest =
   | {
-      productId: string;
+      productId: number;
       value: number;
       consumedAt: string;
     }[]
@@ -29,12 +30,12 @@ export type ReplaceProductsHistoryRequest =
 export type ReplaceProductsHistoryResponse = MessageResponse;
 
 // DELETE /me/history/products
-export type DeleteProductsHistoryRequest = string[];
+export type DeleteProductsHistoryRequest = number[];
 export type DeleteProductsHistoryResponse = MessageResponse;
 
 // GET /me/history/scans
 export type GetScansHistoryResponse = ScanHistoryProduct[];
 
 // DELETE /me/history/scans
-export type DeleteScansHistoryRequest = string[];
+export type DeleteScansHistoryRequest = number[];
 export type DeleteScansHistoryResponse = MessageResponse;

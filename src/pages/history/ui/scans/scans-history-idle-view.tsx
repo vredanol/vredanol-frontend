@@ -51,7 +51,7 @@ export const ScansHistoryIdleView = () => {
 
   const { mutateAsync: deleteMutateAsync } = useDeleteScansHistoryMutation();
 
-  const deleteProduct = async (id: string) => {
+  const deleteProduct = async (id: number) => {
     try {
       await deleteMutateAsync([id]);
     } catch (error) {

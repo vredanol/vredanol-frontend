@@ -32,7 +32,7 @@ export const AddExcludedProducts = () => {
     name: debouncedSearchValue,
   });
 
-  const handleDelete = async (id: string) => {
+  const handleDelete = async (id: number) => {
     try {
       await mutateAsyncDelete({ id });
     } catch {

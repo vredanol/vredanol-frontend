@@ -1,13 +1,13 @@
 import { create } from 'zustand';
 
-interface HistorySelectionStore {
-  selectedIds: string[];
-  selectItem: (targetId: string) => void;
-  deselectItem: (targetId: string) => void;
-  toggleItem: (targetId: string) => void;
+type HistorySelectionStore = {
+  selectedIds: number[];
+  selectItem: (targetId: number) => void;
+  deselectItem: (targetId: number) => void;
+  toggleItem: (targetId: number) => void;
   clearSelection: () => void;
-  isSelected: (id: string) => boolean;
-}
+  isSelected: (id: number) => boolean;
+};
 
 export const useHistorySelectionStore = create<HistorySelectionStore>(
   (set, get) => ({

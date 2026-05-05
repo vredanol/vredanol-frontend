@@ -1,7 +1,8 @@
 import type { Product } from '@/entities/product';
 
 export type HistoryProduct = Product & {
-  historyId: string;
+  historyId: number;
   value: number;
   consumedAt: string;
+  scanId?: number;
 };

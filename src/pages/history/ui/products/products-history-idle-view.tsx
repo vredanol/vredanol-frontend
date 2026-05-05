@@ -59,7 +59,7 @@ export const ProductsHistoryIdleView = () => {
 
   const { mutateAsync: deleteMutateAsync } = useDeleteProductsHistoryMutation();
 
-  const deleteProduct = async (id: string) => {
+  const deleteProduct = async (id: number) => {
     try {
       await deleteMutateAsync([id]);
     } catch (error) {

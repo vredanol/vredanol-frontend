@@ -5,12 +5,12 @@ import type { ExcludedProduct } from '../types';
 export type GetExcludedProductsResponse = ExcludedProduct[];
 
 export type AddExcludedProductRequest = {
-  id: string;
+  id: number;
   reason: number;
 };
 export type AddExcludedProductResponse = MessageResponse;
 
 export type DeleteExcludedProductsRequest = {
-  id: string;
+  id: number;
 };
 export type DeleteExcludedProductsResponse = MessageResponse;

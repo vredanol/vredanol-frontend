@@ -18,7 +18,7 @@ export const registerSchema = userSchema
     password: passwordSchema,
     excludedProducts: z.array(
       z.object({
-        id: z.string(),
+        id: z.number(),
         reason: z.number(),
       })
     ),

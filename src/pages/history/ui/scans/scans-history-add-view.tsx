@@ -8,7 +8,6 @@ import {
   useActiveHistoryGroup,
   useHistoryDraftSubmit,
   HistoryGroupBackButton,
-  type ScanHistoryProduct,
 } from '@/features/history';
 import { BackButton, GeneralLayout, SearchInput } from '@/shared/ui';
 import { Button } from '@/shared/ui/kit';
@@ -84,7 +83,7 @@ export const ScansHistoryAddView = () => {
           </p>
         }
         filters={{ name: searchValue }}
-        renderItem={(product: ScanHistoryProduct) => (
+        renderItem={(product) => (
           <HistoryProductCard
             product={{
               ...product,
@@ -92,7 +91,9 @@ export const ScansHistoryAddView = () => {
               value: 0,
             }}
             editable
-            onEdit={(data) => updateDraftItem(product.id, data)}
+            onEdit={(data) =>
+              updateDraftItem(product.id, { ...data, scanId: product.scanId })
+            }
           />
         )}
         renderGroupActions={() => (

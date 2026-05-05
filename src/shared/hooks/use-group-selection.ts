@@ -3,7 +3,7 @@ import type { GroupedByDate } from '../lib/utils';
 
 type SelectionState<T> = {
   activeGroup: GroupedByDate<T> | null;
-  selectedIds: string[];
+  selectedIds: number[];
 };
 
 export const useGroupSelection = <T>() => {
@@ -16,7 +16,7 @@ export const useGroupSelection = <T>() => {
     setState({ activeGroup: group, selectedIds: [] });
   };
 
-  const selectItem = (targetId: string) => {
+  const selectItem = (targetId: number) => {
     setState((prev) => ({
       ...prev,
       selectedIds: prev.selectedIds.includes(targetId)
@@ -25,14 +25,14 @@ export const useGroupSelection = <T>() => {
     }));
   };
 
-  const deselectItem = (targetId: string) => {
+  const deselectItem = (targetId: number) => {
     setState((prev) => ({
       ...prev,
       selectedIds: prev.selectedIds.filter((id) => id !== targetId),
     }));
   };
 
-  const toggleItem = (targetId: string) => {
+  const toggleItem = (targetId: number) => {
     setState((prev) => {
       const isSelected = prev.selectedIds.includes(targetId);
       return {
@@ -48,7 +48,7 @@ export const useGroupSelection = <T>() => {
     setState((prev) => ({ ...prev, selectedIds: [] }));
   };
 
-  const isSelected = (id: string) => {
+  const isSelected = (id: number) => {
     return state.selectedIds.includes(id);
   };
 

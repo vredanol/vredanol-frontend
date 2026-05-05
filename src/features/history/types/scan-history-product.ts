@@ -1,10 +1,9 @@
 import type { Product } from '@/entities/product';
 
 export type ScanHistoryProduct = Product & {
-  scanId: string;
+  scanId: number;
   value: number;
   scannedAt: string; // ISOdate
-  isAdded: boolean;
-  isRemoved: boolean;
+  isExcluded: boolean;
   addedAt?: string;
 };

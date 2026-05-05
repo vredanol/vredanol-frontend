@@ -1,7 +1,7 @@
 export type ProductDegree = 'quantity' | 'gram' | 'ml';
 
 export type Product = {
-  id: string;
+  id: number;
   name: string;
   category: string;
   image: string;
