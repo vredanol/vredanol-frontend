@@ -16,7 +16,6 @@ export const Register = () => {
     methods,
     isPending,
     isLastStep,
-    prevStep,
     nextStep,
     onSubmit,
     onError,
@@ -45,7 +44,7 @@ export const Register = () => {
             {description && (
               <p className="mt-2 text-xl leading-tight">{description}</p>
             )}
-            {step.key === 'ACTIVITY' && <BackButton onClick={prevStep} />}
+            {step.key === 'ACTIVITY' && <BackButton />}
             {step.key === 'EXCLUDE_PRODUCTS' && (
               <SearchInput
                 onChange={onProductsSearch}

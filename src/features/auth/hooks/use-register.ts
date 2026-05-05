@@ -58,7 +58,6 @@ export const useRegister = () => {
       navigate({
         to: '/register',
         search: (prev) => ({ ...prev, step: newStep }),
-        replace: true,
       });
     },
   });

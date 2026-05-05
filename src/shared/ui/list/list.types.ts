@@ -8,6 +8,6 @@ export type ListProps<T> = React.HTMLAttributes<HTMLUListElement> & {
   skeletonCount?: number;
   keyExtractor?: (item: T) => string | number;
   isLoading?: boolean;
-  renderSkeleton: () => React.ReactNode;
+  renderSkeleton: (index: number) => React.ReactNode;
   liClassName?: string;
 };

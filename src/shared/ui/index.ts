@@ -14,3 +14,4 @@ export { List } from './list';
 export { Counter } from './counter';
 export { InputTime } from './input-time';
 export { ActionsPopover } from './actions-popover';
+export { TabItems } from './tab-items';

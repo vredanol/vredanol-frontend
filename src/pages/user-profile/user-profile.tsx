@@ -1,4 +1,4 @@
-import { GeneralLayout } from '@/shared/ui';
+import { GeneralLayout, BackButton } from '@/shared/ui';
 import {
   useFriendshipMutation,
   useUserProfileQuery,
@@ -8,6 +8,7 @@ import { ProfileContent } from '@/widgets/profile';
 import { useParams } from '@tanstack/react-router';
 import { Button, Skeleton, toast } from '@/shared/ui/kit';
 import { BUTTONS_CONFIG, SUCCESS_MESSAGES } from './user-profile.const';
+import { X } from 'lucide-react';
 
 export const UserProfile = () => {
   const { userId } = useParams({ strict: false });
@@ -62,6 +63,9 @@ export const UserProfile = () => {
         </>
       }
       className="p-0">
+      <BackButton className="text-muted top-6 right-4 left-auto">
+        <X className="size-7" />
+      </BackButton>
       <ProfileContent user={user} isOther />
     </GeneralLayout>
   );

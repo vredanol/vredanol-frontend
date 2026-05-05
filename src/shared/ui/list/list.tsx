@@ -37,7 +37,7 @@ export const List = <T,>({
           ))
         : Array.from({ length: skeletonCount }, (_, index) => (
             <li key={index} className={liClassName}>
-              {renderSkeleton()}
+              {renderSkeleton(index)}
             </li>
           ))}
     </ul>

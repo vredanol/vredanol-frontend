@@ -8,6 +8,9 @@ const searchSchema = z.object({
     .catch('products')
     .optional()
     .default('products'),
+  action: z.enum(['add', 'replace', 'delete']).optional(),
+  date: z.string().optional(),
+  targetId: z.string().optional(),
 });
 
 export const Route = createFileRoute('/_protected/history')({

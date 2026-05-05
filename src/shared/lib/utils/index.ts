@@ -6,3 +6,4 @@ export { delay } from './delay';
 export { createMockMessage } from './mock';
 export { calculateAge } from './calculate-age';
 export { groupByDate, type GroupedByDate } from './group-by-date';
+export { updateDateWithTime } from './date';

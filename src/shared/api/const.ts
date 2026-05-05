@@ -13,6 +13,7 @@ const API_SEGMENTS = {
   PASSWORD: 'auth/password',
   USERS: 'users',
   ME: 'me',
+  ME_HISTORY: 'me/history',
   PRODUCTS: 'products',
 } as const;
 
@@ -35,15 +36,10 @@ export const API_ENDPOINTS = {
     EXCLUDED_PRODUCTS: joinPaths(API_SEGMENTS.ME, 'exclued-products'),
     FRIENDS: joinPaths(API_SEGMENTS.ME, 'friends'),
     HISTORY: {
-      PRODUCTS: joinPaths(API_SEGMENTS.ME, 'history', 'products'),
+      PRODUCTS: joinPaths(API_SEGMENTS.ME_HISTORY, 'products'),
       REPLACE_PRODUCT: (id: string | number) =>
-        joinPaths(
-          API_SEGMENTS.ME,
-          'history',
-          'products',
-          String(id),
-          'replace'
-        ),
+        joinPaths(API_SEGMENTS.ME_HISTORY, 'products', String(id), 'replace'),
+      SCANS: joinPaths(API_SEGMENTS.ME_HISTORY, 'scans'),
     },
   },
   USERS: {

@@ -19,14 +19,13 @@ export const ChangePassword = () => {
     from: '/_protected/profile/change-password',
   });
 
-  const { nextStep, prevStep } = useSteps({
+  const { nextStep } = useSteps({
     current: step,
     max: CHANGE_PASSWORD_STEPS_COUNT,
     onChange: (newStep) => {
       navigate({
         to: '/profile/change-password',
         search: (prev) => ({ ...prev, step: newStep }),
-        replace: true,
       });
     },
   });
@@ -67,7 +66,7 @@ export const ChangePassword = () => {
             <br />
             пароля
           </h1>
-          <BackButton onClick={step !== 0 ? prevStep : undefined} />
+          <BackButton />
         </>
       }
       footer={<AuthFooter />}>

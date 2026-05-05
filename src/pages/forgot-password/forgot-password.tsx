@@ -14,14 +14,13 @@ export const ForgotPassword = () => {
 
   const navigate = useNavigate();
 
-  const { nextStep, prevStep } = useSteps({
+  const { nextStep } = useSteps({
     current: step,
     max: FORGOT_PASSWORD_STEPS.length - 1,
     onChange: (newStep) => {
       navigate({
         to: '/login/forgot-password',
         search: (prev) => ({ ...prev, step: newStep }),
-        replace: true,
       });
     },
   });
@@ -33,7 +32,7 @@ export const ForgotPassword = () => {
       header={
         <>
           <h1 className="title px-5">{title}</h1>
-          <BackButton onClick={step !== 0 ? prevStep : undefined} />
+          <BackButton />
         </>
       }
       footer={<AuthFooter />}>

@@ -6,6 +6,7 @@ import {
   RHFCheckbox,
   RHFDesesasesPicker,
 } from '@/shared/ui';
+import { Link } from '@tanstack/react-router';
 
 export const RegisterMainStep = () => {
   return (
@@ -58,7 +59,13 @@ export const RegisterMainStep = () => {
       <label className="mt-4 flex cursor-pointer items-center gap-2.5">
         <RHFCheckbox<RegisterInput> name="policy" />
         <span className="text-sm">
-          Я даю согласие на обработку персональных данных
+          Я согласен с&nbsp;условиями{' '}
+          <Link
+            to="/"
+            className="text-primary underline-offset-2 transition-colors hover:underline">
+            политики&nbsp;конфиденциальности
+          </Link>{' '}
+          и&nbsp;даю согласие на&nbsp;обрабоку персональных&nbsp;данных
         </span>
       </label>
     </>
