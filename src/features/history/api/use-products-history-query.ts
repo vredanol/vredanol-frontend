@@ -4,7 +4,10 @@ import type {
   GetProductsHistoryParams,
   GetProductsHistoryResponse,
 } from './history.dto';
-import { PRODUCTS_HISTORY_STALE_TIME, PRODUCTS_HISTORY_KEYS } from './const';
+import {
+  PRODUCTS_HISTORY_STALE_TIME,
+  PRODUCTS_HISTORY_KEYS,
+} from '@/entities/history';
 
 export const useProductsHistoryQuery = (params?: GetProductsHistoryParams) => {
   return useQuery({

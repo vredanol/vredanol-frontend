@@ -5,7 +5,7 @@ import type {
   DeleteProductsHistoryRequest,
   DeleteProductsHistoryResponse,
 } from './history.dto';
-import { PRODUCTS_HISTORY_KEYS } from './const';
+import { PRODUCTS_HISTORY_KEYS } from '@/entities/history';
 
 export const useDeleteProductsHistoryMutation = ({
   isOptimistic = true,

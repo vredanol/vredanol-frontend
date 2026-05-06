@@ -5,7 +5,7 @@ import type {
   ReplaceProductsHistoryRequest,
   ReplaceProductsHistoryResponse,
 } from './history.dto';
-import { PRODUCTS_HISTORY_KEYS } from './const';
+import { PRODUCTS_HISTORY_KEYS } from '@/entities/history';
 import type { HistoryProduct } from '../types';
 
 type ReplaceProductsMutationVars = {

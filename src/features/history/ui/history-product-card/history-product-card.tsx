@@ -25,7 +25,19 @@ export const HistoryProductCard = <T extends AnyHistoryProduct>({
   ...props
 }: HistoryProductCardProps<T>) => {
   const { image, name, calories, degree, value } = product;
-  const date = 'consumedAt' in product ? product.consumedAt : product.scannedAt;
+  const isScan = 'scannedAt' in product;
+  const date = !isScan ? product.consumedAt : product.scannedAt;
+
+  const isExcluded = isScan && product.isExcluded;
+  const addedAt = isScan && product.addedAt;
+
+  const addedDate =
+    addedAt &&
+    Intl.DateTimeFormat('ru', {
+      day: '2-digit',
+      month: '2-digit',
+      year: '2-digit',
+    }).format(new Date(addedAt));
 
   const consumeTime = Intl.DateTimeFormat('ru', {
     hour: '2-digit',
@@ -64,6 +76,19 @@ export const HistoryProductCard = <T extends AnyHistoryProduct>({
     onEdit?.({ value: editValue.value, consumedAt: newDate });
   };
 
+  let statusText = { text: '', colorCn: '' };
+  if (isExcluded) {
+    statusText = {
+      text: 'Исключен из рациона',
+      colorCn: 'text-accent-destructive',
+    };
+  } else if (addedDate) {
+    statusText = {
+      text: `Добавлен в рацион ${addedDate}`,
+      colorCn: 'text-primary',
+    };
+  }
+
   return (
     <div
       {...props}
@@ -90,6 +115,11 @@ export const HistoryProductCard = <T extends AnyHistoryProduct>({
               <div className="whitespace-nowrap">{`${value} ${degreeSettings.LABEL}`}</div>
             )}
           </div>
+          {statusText.text && !editable && (
+            <div className={cn('text-xs font-semibold', statusText.colorCn)}>
+              {statusText.text}
+            </div>
+          )}
           <div className="text-muted flex gap-2.5 text-sm">
             <div>{calories} ккал</div>
             {editable ? (

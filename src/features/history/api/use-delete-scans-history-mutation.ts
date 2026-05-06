@@ -5,7 +5,7 @@ import type {
   DeleteScansHistoryRequest,
   DeleteScansHistoryResponse,
 } from './history.dto';
-import { SCANS_HISTORY_KEYS } from './const';
+import { SCANS_HISTORY_KEYS } from '@/entities/history';
 
 export const useDeleteScansHistoryMutation = ({
   isOptimistic = true,

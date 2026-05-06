@@ -1,7 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
 import { API_ENDPOINTS, apiClient } from '@/shared/api';
 import type { GetScansHistoryResponse } from './history.dto';
-import { SCANS_HISTORY_KEYS, SCANS_HISTORY_STALE_TIME } from './const';
+import {
+  SCANS_HISTORY_KEYS,
+  SCANS_HISTORY_STALE_TIME,
+} from '@/entities/history';
 
 export const useScansHistoryQuery = () => {
   return useQuery({

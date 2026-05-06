@@ -7,6 +7,7 @@ import type {
   GetExcludedProductsResponse,
 } from './dto';
 import type { ExcludedProduct } from '../types/excluded-product';
+import { SCANS_HISTORY_KEYS } from '@/entities/history';
 
 export const useAddExcludedProductMutation = () => {
   const queryClient = useQueryClient();
@@ -54,6 +55,9 @@ export const useAddExcludedProductMutation = () => {
           context.previousExcludedProducts
         );
       }
+    },
+    onSuccess() {
+      queryClient.invalidateQueries({ queryKey: SCANS_HISTORY_KEYS.ALL });
     },
     onSettled() {
       queryClient.invalidateQueries({ queryKey: EXCLUDED_PRODUCTS_KEYS.ME() });
