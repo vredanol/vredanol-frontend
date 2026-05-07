@@ -5,13 +5,15 @@ import {
   type FriendshipAction,
 } from '@/entities/user';
 import { ProfileContent } from '@/widgets/profile';
-import { useParams } from '@tanstack/react-router';
+import { getRouteApi } from '@tanstack/react-router';
 import { Button, Skeleton, toast } from '@/shared/ui/kit';
 import { BUTTONS_CONFIG, SUCCESS_MESSAGES } from './user-profile.const';
 import { X } from 'lucide-react';
 
+const routeApi = getRouteApi('/_protected/profile/$userId');
+
 export const UserProfile = () => {
-  const { userId } = useParams({ strict: false });
+  const { userId } = routeApi.useParams();
   const { data: user } = useUserProfileQuery(Number(userId));
 
   const { mutateAsync: friendshipMutateAsync, isPending } =
@@ -63,9 +65,7 @@ export const UserProfile = () => {
         </>
       }
       className="p-0">
-      <BackButton className="text-muted top-6 right-4 left-auto">
-        <X className="size-7" />
-      </BackButton>
+      <BackButton isX />
       <ProfileContent user={user} isOther />
     </GeneralLayout>
   );

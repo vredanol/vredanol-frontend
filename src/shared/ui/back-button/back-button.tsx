@@ -1,5 +1,5 @@
 import type { BackButtonProps } from './back-button.types';
-import { ChevronLeft } from 'lucide-react';
+import { ChevronLeft, X } from 'lucide-react';
 import { useRouter } from '@tanstack/react-router';
 import { Button } from '../kit';
 import { cn } from '../../lib/utils';
@@ -7,7 +7,7 @@ import { cn } from '../../lib/utils';
 export const BackButton = ({
   onClick,
   className,
-  children,
+  isX,
   ...props
 }: BackButtonProps) => {
   const router = useRouter();
@@ -25,9 +25,15 @@ export const BackButton = ({
       variant="ghost"
       size="icon"
       onClick={handleBack}
-      className={cn('absolute top-9 left-4', className)}
+      className={cn(
+        'absolute top-9 left-4',
+        {
+          'text-muted top-6 right-4 left-auto': isX,
+        },
+        className
+      )}
       {...props}>
-      {children ?? <ChevronLeft className="size-7" />}
+      {isX ? <X className="size-7" /> : <ChevronLeft className="size-7" />}
     </Button>
   );
 };

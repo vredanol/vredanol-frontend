@@ -84,3 +84,14 @@ export {
   CarouselMoveButton,
   CarouselMoveButtons,
 } from './carousel';
+
+export {
+  Gauge,
+  GaugeCombined,
+  GaugeIndicator,
+  GaugeLabel,
+  type GaugeProps,
+  GaugeRange,
+  GaugeTrack,
+  GaugeValueText,
+} from './gauge';

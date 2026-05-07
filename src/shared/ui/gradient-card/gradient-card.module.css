@@ -1,0 +1,20 @@
+@reference "@/shared/styles/index.css";
+
+.card {
+  @apply relative flex flex-col items-center justify-center rounded-xl p-4;
+}
+
+.card::before {
+  @apply pointer-events-none absolute inset-0 rounded-[inherit] content-[''];
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  background: var(--border-gradient, var(--grad-green));
+
+  /* Use padding for border width */
+  padding: var(--border-width, 1.5px);
+}

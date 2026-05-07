@@ -30,7 +30,7 @@ const withMockResponse = async <T>(
   options?: MockResponseOptions
 ) => {
   const {
-    delayMs = 1000,
+    delayMs = 2000,
     status = 200,
     forceError = false,
     errorMessage = 'Mocked Error',

@@ -24,7 +24,7 @@ export const HistoryProductCard = <T extends AnyHistoryProduct>({
 
   ...props
 }: HistoryProductCardProps<T>) => {
-  const { image, name, calories, unit, value } = product;
+  const { id, image, name, calories, unit, value } = product;
   const isScan = 'scannedAt' in product;
   const date = !isScan ? product.consumedAt : product.scannedAt;
 
@@ -156,7 +156,11 @@ export const HistoryProductCard = <T extends AnyHistoryProduct>({
               variant="white-primary"
               className=""
               asChild>
-              <Link to="/">
+              <Link
+                to="/products/$productId"
+                params={{
+                  productId: String(id),
+                }}>
                 <ChevronRight className="size-10" />
               </Link>
             </Button>

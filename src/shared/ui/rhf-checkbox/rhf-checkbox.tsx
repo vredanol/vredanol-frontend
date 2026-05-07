@@ -1,5 +1,3 @@
-'use client';
-
 import type { FieldValues } from 'react-hook-form';
 import { Controller, useFormContext } from 'react-hook-form';
 import { Checkbox } from '../kit';

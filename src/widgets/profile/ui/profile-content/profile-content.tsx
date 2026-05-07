@@ -1,4 +1,3 @@
-// import styles from './profile-content.module.css';
 import {
   ProfileDiseases,
   ProfileAchievements,

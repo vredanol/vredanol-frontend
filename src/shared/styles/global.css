@@ -33,3 +33,8 @@
   @apply text-primary text-center text-4xl leading-[1.05] font-black tracking-widest uppercase;
   @apply mt-4 mb-7;
 }
+
+@utility card {
+  @apply bg-background rounded-xl p-4 shadow-md;
+  @apply flex flex-col gap-5;
+}

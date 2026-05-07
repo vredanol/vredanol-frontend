@@ -4,4 +4,5 @@ export type {
   ProductFilters,
   ProductScan,
   DetailedProduct,
+  Vitamin,
 } from './product';

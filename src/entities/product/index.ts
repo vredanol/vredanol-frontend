@@ -5,6 +5,7 @@ export type {
   ProductFilters,
   ProductScan,
   DetailedProduct,
+  Vitamin,
 } from './types';
 export {
   type GetProductsCatalogParams,

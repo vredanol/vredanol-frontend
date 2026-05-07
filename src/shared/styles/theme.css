@@ -88,6 +88,12 @@
     #88e66b 46%,
     #c1e169 100%
   );
+  --grad-yellow: linear-gradient(
+    to right,
+    #c1e169 7%,
+    #e1df69 46%,
+    #ffbd60 100%
+  );
   --grad-red: linear-gradient(to right, #b22424 7%, #e66b6b 46%, #e7e18b 100%);
 }
 

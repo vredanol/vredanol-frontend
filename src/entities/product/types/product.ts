@@ -23,9 +23,11 @@ export type DetailedProduct = Product & {
   proteins: number;
   fats: number;
   carbohydrates: number;
-  vitamins: { name: string; value: number }[];
+  vitamins: Vitamin[];
   description: string;
   ingridients: string[];
   benefits: { title: string; description: string }[];
   risks: string[];
 };
+
+export type Vitamin = { name: string; value: number };

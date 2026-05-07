@@ -21,7 +21,7 @@ export const createMockDetailedProduct = (
   fats: faker.number.int({ min: 1, max: 100 }),
   carbohydrates: faker.number.int({ min: 1, max: 100 }),
   vitamins: Array.from({ length: 5 }, () => ({
-    name: faker.lorem.word(),
+    name: faker.string.alpha({ length: 2 }),
     value: faker.number.int({ min: 1, max: 100 }),
   })),
   description: faker.lorem.paragraph(),
