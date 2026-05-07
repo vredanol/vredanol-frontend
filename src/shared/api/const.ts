@@ -14,6 +14,7 @@ const API_SEGMENTS = {
   USERS: 'users',
   ME: 'me',
   ME_HISTORY: 'me/history',
+  WATER: 'water',
   PRODUCTS: 'products',
 } as const;
 
@@ -35,6 +36,10 @@ export const API_ENDPOINTS = {
     CHANGE_INFO: joinPaths(API_SEGMENTS.ME, 'change-info'),
     EXCLUDED_PRODUCTS: joinPaths(API_SEGMENTS.ME, 'exclued-products'),
     FRIENDS: joinPaths(API_SEGMENTS.ME, 'friends'),
+    WATER: {
+      INDEX: joinPaths(API_SEGMENTS.ME, API_SEGMENTS.WATER),
+      ADD: joinPaths(API_SEGMENTS.ME, API_SEGMENTS.WATER, 'add'),
+    },
     HISTORY: {
       PRODUCTS: joinPaths(API_SEGMENTS.ME_HISTORY, 'products'),
       REPLACE_PRODUCT: (id: string | number) =>
