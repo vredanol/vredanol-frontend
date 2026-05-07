@@ -8,6 +8,7 @@ export type {
   Vitamin,
 } from './types';
 export {
+  PRODUCTS_KEYS,
   type GetProductsCatalogParams,
   type GetProductsCatalogResponse,
   useProductsCatalogQuery,

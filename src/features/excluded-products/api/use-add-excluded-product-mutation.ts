@@ -8,6 +8,10 @@ import type {
 } from './dto';
 import type { ExcludedProduct } from '../types/excluded-product';
 import { SCANS_HISTORY_KEYS } from '@/entities/history';
+import {
+  PRODUCTS_KEYS,
+  type GetProductsDetailsResponse,
+} from '@/entities/product';
 
 export const useAddExcludedProductMutation = () => {
   const queryClient = useQueryClient();
@@ -32,35 +36,58 @@ export const useAddExcludedProductMutation = () => {
       await queryClient.cancelQueries({
         queryKey: EXCLUDED_PRODUCTS_KEYS.ME(),
       });
-
       const previousExcludedProducts = queryClient.getQueryData(
         EXCLUDED_PRODUCTS_KEYS.ME()
       );
-
       queryClient.setQueryData(
         EXCLUDED_PRODUCTS_KEYS.ME(),
         (draft: GetExcludedProductsResponse | undefined) => {
-          if (!draft) return productToAdd;
+          if (!draft) return draft;
 
           return [productToAdd, ...draft];
         }
       );
 
-      return { previousExcludedProducts };
+      await queryClient.cancelQueries({
+        queryKey: PRODUCTS_KEYS.DETAILS(productToAdd.id),
+      });
+      const previousProductsDetails = queryClient.getQueryData(
+        PRODUCTS_KEYS.DETAILS(productToAdd.id)
+      );
+      queryClient.setQueryData(
+        PRODUCTS_KEYS.DETAILS(productToAdd.id),
+        (draft: GetProductsDetailsResponse | undefined) => {
+          if (!draft) return draft;
+
+          return { ...draft, isExcluded: true };
+        }
+      );
+
+      return { previousExcludedProducts, previousProductsDetails };
     },
-    onError: (_error, _request, context) => {
+    onError: (_error, productToAdd, context) => {
       if (context?.previousExcludedProducts) {
         queryClient.setQueryData(
           EXCLUDED_PRODUCTS_KEYS.ME(),
           context.previousExcludedProducts
         );
       }
+
+      if (context?.previousProductsDetails) {
+        queryClient.setQueryData(
+          PRODUCTS_KEYS.DETAILS(productToAdd.id),
+          context.previousProductsDetails
+        );
+      }
     },
     onSuccess() {
       queryClient.invalidateQueries({ queryKey: SCANS_HISTORY_KEYS.ALL });
     },
-    onSettled() {
+    onSettled(_response, _error, productToAdd) {
       queryClient.invalidateQueries({ queryKey: EXCLUDED_PRODUCTS_KEYS.ME() });
+      queryClient.invalidateQueries({
+        queryKey: PRODUCTS_KEYS.DETAILS(productToAdd.id),
+      });
     },
   });
 };

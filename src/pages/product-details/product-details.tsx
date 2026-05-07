@@ -1,13 +1,18 @@
 import { GeneralLayout, BackButton, ImageWithFallback } from '@/shared/ui';
 import { NavBar } from '@/widgets/nav-bar';
 import { getRouteApi } from '@tanstack/react-router';
-import { useProductDetailsQuery, PRODUCT_UNIT_SETTINGS  } from '@/entities/product';
 import {
+  useProductDetailsQuery,
+  PRODUCT_UNIT_SETTINGS,
+} from '@/entities/product';
+import {
+  ProductActions,
   ProductBenefits,
   ProductDescription,
   ProductIngridients,
   ProductRisks,
   ProductStats,
+  ProductActionsSkeletons,
 } from '@/widgets/product';
 import { Vitamins } from '@/widgets/vitamins';
 import { Skeleton } from '@/shared/ui/kit';
@@ -27,7 +32,16 @@ export const ProductDetails = () => {
     <GeneralLayout
       className="p-0"
       contentCn="px-0 pb-0"
-      footer={<NavBar className="mb-5" />}>
+      footer={
+        <>
+          {product ? (
+            <ProductActions product={product} />
+          ) : (
+            <ProductActionsSkeletons />
+          )}
+          <NavBar className="my-5" />
+        </>
+      }>
       <div>
         <div className="bg-mistake/5 sticky top-0 -mb-6 h-[40dvh] w-full">
           <ImageWithFallback

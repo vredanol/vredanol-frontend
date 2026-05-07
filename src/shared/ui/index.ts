@@ -18,3 +18,4 @@ export { TabItems } from './tab-items';
 export { GradientCard } from './gradient-card';
 export { ImageWithFallback } from './image-with-fallback';
 export { ExpandableCard } from './expandable-card';
+export { DraggableCarousel } from './draggable-carousel';

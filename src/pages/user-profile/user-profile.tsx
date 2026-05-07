@@ -9,6 +9,7 @@ import { getRouteApi } from '@tanstack/react-router';
 import { Button, Skeleton, toast } from '@/shared/ui/kit';
 import { BUTTONS_CONFIG, SUCCESS_MESSAGES } from './user-profile.const';
 import { X } from 'lucide-react';
+import { NavBar } from '@/widgets/nav-bar';
 
 const routeApi = getRouteApi('/_protected/profile/$userId');
 
@@ -49,7 +50,7 @@ export const UserProfile = () => {
       contentCn="px-0"
       footer={
         <>
-          <div className="mb-14 flex gap-4">
+          <div className="flex gap-4">
             {!user && <Skeleton className="h-12.5 w-full" />}
             {currentButtons.map(({ text, variant, action }) => (
               <Button
@@ -62,6 +63,7 @@ export const UserProfile = () => {
               </Button>
             ))}
           </div>
+          <NavBar className="my-5" />
         </>
       }
       className="p-0">

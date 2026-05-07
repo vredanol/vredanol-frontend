@@ -11,4 +11,8 @@ export {
   excludedProductsMockHandlers,
 } from './mock';
 
-export { ExcludedProductsLink, ExcludedProductsList } from './ui';
+export {
+  ExcludedProductsLink,
+  ExcludedProductsList,
+  ExcludeProductDialog,
+} from './ui';

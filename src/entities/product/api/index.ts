@@ -9,3 +9,5 @@ export {
   type GetProductsDetailsResponse,
   useProductDetailsQuery,
 } from './details';
+
+export { PRODUCTS_KEYS } from './const';

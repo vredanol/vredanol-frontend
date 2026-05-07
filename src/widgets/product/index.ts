@@ -4,4 +4,6 @@ export {
   ProductIngridients,
   ProductRisks,
   ProductStats,
+  ProductActions,
+  ProductActionsSkeletons,
 } from './ui';

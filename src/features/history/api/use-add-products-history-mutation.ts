@@ -33,7 +33,6 @@ export const useAddProductsHistoryMutation = () => {
       queryClient.setQueriesData(
         { queryKey: SCANS_HISTORY_KEYS.ALL },
         (draft: GetScansHistoryResponse | undefined) => {
-          console.log(draft, request);
           if (!draft) return draft;
 
           return draft.map((scan) =>

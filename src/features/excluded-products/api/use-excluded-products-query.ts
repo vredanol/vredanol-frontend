@@ -5,7 +5,7 @@ import type { GetExcludedProductsResponse } from './dto';
 
 export const useExcludedProductsQuery = () => {
   return useQuery({
-    queryKey: [...EXCLUDED_PRODUCTS_KEYS.ME()],
+    queryKey: EXCLUDED_PRODUCTS_KEYS.ME(),
     queryFn: async () => {
       const response = await apiClient<GetExcludedProductsResponse>(
         API_ENDPOINTS.ME.EXCLUDED_PRODUCTS,

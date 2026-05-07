@@ -41,9 +41,13 @@ export const ProfileHeader = ({
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2">
-            <h1 className="truncate text-2xl font-semibold text-[#007aff]">
-              {nickname}
-            </h1>
+            {nickname ? (
+              <h1 className="truncate text-2xl font-semibold text-[#007aff]">
+                {nickname}
+              </h1>
+            ) : (
+              <Skeleton className="h-8 w-2/3" />
+            )}
             {!isOther && (
               <Button
                 asChild
@@ -57,7 +61,9 @@ export const ProfileHeader = ({
               </Button>
             )}
           </div>
-          <span className="text-muted">id: #{id}</span>
+          <span className="text-muted">
+            {id ? `id: #${id}` : <Skeleton className="mt-1 h-4 w-1/3" />}
+          </span>
         </div>
       </header>
       <div className="bg-background mt-5 flex items-center justify-between rounded-3xl p-4 shadow-md">
