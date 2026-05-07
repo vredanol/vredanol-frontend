@@ -6,7 +6,7 @@ import type {
 } from '../api';
 import {
   createMockHistoryProduct,
-  createMockScanHistoryProduct,
+  createMockHistoryProductScan,
 } from './utils';
 
 export const productsHistoryMockHandlers = [
@@ -39,7 +39,7 @@ export const productsHistoryMockHandlers = [
     method: 'get',
     endpoint: API_ENDPOINTS.ME.HISTORY.SCANS,
     dataFactory: () =>
-      Array.from({ length: 5 }, () => createMockScanHistoryProduct()),
+      Array.from({ length: 5 }, () => createMockHistoryProductScan()),
     forceError: false,
   }),
   createMockRoute<MessageResponse>({

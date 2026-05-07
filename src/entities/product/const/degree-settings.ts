@@ -1,7 +1,7 @@
-import type { ProductDegree } from '../types';
+import type { ProductUnit } from '../types';
 
-export const PRODUCT_DEGREE_SETTINGS: Record<
-  ProductDegree,
+export const PRODUCT_UNIT_SETTINGS: Record<
+  ProductUnit,
   {
     LABEL: string;
     COUNTER_STEP: number;

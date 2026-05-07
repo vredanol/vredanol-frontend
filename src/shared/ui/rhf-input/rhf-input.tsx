@@ -9,7 +9,7 @@ import styles from './rhf-input.module.css';
 export const RHFInput = <T extends FieldValues>({
   name,
   label,
-  degree,
+  unit,
   type,
   disabled,
   onlyNumbers,
@@ -53,7 +53,7 @@ export const RHFInput = <T extends FieldValues>({
             className={cn(isPasswordType && styles.inputPassword)}
             {...props}
           />
-          {degree && <span className={styles.degree}>{degree}</span>}
+          {unit && <span className={styles.unit}>{unit}</span>}
           {isPasswordType && (
             <button
               type="button"

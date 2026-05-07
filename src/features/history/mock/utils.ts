@@ -1,6 +1,6 @@
 import { faker } from '@faker-js/faker';
 import { createMockProduct } from '@/entities/product/mock/utils';
-import type { HistoryProduct, ScanHistoryProduct } from '../types';
+import type { HistoryProduct, HistoryProductScan } from '../types';
 
 export const createMockHistoryProduct = (
   overrides?: Partial<HistoryProduct>
@@ -9,12 +9,13 @@ export const createMockHistoryProduct = (
   value: faker.number.int({ min: 1, max: 1000 }),
   consumedAt: faker.date.recent().toISOString(),
   historyId: faker.number.int(),
+  hazardRate: faker.number.int(),
   ...overrides,
 });
 
-export const createMockScanHistoryProduct = (
-  overrides?: Partial<ScanHistoryProduct>
-): ScanHistoryProduct => ({
+export const createMockHistoryProductScan = (
+  overrides?: Partial<HistoryProductScan>
+): HistoryProductScan => ({
   ...createMockProduct(),
   scanId: faker.number.int(),
   value: faker.number.int({ min: 1, max: 1000 }),

@@ -4,7 +4,7 @@ import type { HistoryProductCardProps } from './history-product-card.types';
 import type { AnyHistoryProduct } from '../../types';
 import { cn } from '@/shared/lib/utils';
 import { Button, Checkbox } from '@/shared/ui/kit';
-import { PRODUCT_DEGREE_SETTINGS } from '@/entities/product';
+import { PRODUCT_UNIT_SETTINGS } from '@/entities/product';
 import { Link } from '@tanstack/react-router';
 import { ChevronRight } from 'lucide-react';
 import { Counter, InputTime, ActionsPopover } from '@/shared/ui';
@@ -24,7 +24,7 @@ export const HistoryProductCard = <T extends AnyHistoryProduct>({
 
   ...props
 }: HistoryProductCardProps<T>) => {
-  const { image, name, calories, degree, value } = product;
+  const { image, name, calories, unit, value } = product;
   const isScan = 'scannedAt' in product;
   const date = !isScan ? product.consumedAt : product.scannedAt;
 
@@ -54,7 +54,7 @@ export const HistoryProductCard = <T extends AnyHistoryProduct>({
     consumedAt: date,
   });
 
-  const degreeSettings = PRODUCT_DEGREE_SETTINGS[degree];
+  const unitSettings = PRODUCT_UNIT_SETTINGS[unit];
 
   const handleChangeDate = (time: string) => {
     if (!time) {
@@ -112,7 +112,7 @@ export const HistoryProductCard = <T extends AnyHistoryProduct>({
           <div className="flex min-w-0 shrink gap-2">
             <h4 className="min-w-0 truncate">{name}</h4>
             {!editable && (
-              <div className="whitespace-nowrap">{`${value} ${degreeSettings.LABEL}`}</div>
+              <div className="whitespace-nowrap">{`${value} ${unitSettings.LABEL}`}</div>
             )}
           </div>
           {statusText.text && !editable && (
@@ -138,10 +138,10 @@ export const HistoryProductCard = <T extends AnyHistoryProduct>({
                 onEdit?.({ value: newValue, consumedAt: editValue.consumedAt });
                 setEditValue({ ...editValue, value: newValue });
               }}
-              step={degreeSettings.COUNTER_STEP}
-              min={degreeSettings.COUNTER_MIN}
-              max={degreeSettings.COUNTER_MAX}
-              degreeLabel={degreeSettings.LABEL}
+              step={unitSettings.COUNTER_STEP}
+              min={unitSettings.COUNTER_MIN}
+              max={unitSettings.COUNTER_MAX}
+              unitLabel={unitSettings.LABEL}
             />
           )}
         </div>

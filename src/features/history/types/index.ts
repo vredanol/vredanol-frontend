@@ -1,6 +1,6 @@
 import type { HistoryProduct } from './history-product';
-import type { ScanHistoryProduct } from './scan-history-product';
+import type { HistoryProductScan } from './scan-history-product';
 
-export type AnyHistoryProduct = HistoryProduct | ScanHistoryProduct;
+export type AnyHistoryProduct = HistoryProduct | HistoryProductScan;
 
-export type { HistoryProduct, ScanHistoryProduct };
+export type { HistoryProduct, HistoryProductScan };

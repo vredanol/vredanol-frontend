@@ -10,7 +10,7 @@ export const Counter = ({
   step = 1,
   min = 0,
   max = 10,
-  degreeLabel = '',
+  unitLabel = '',
   className,
   ...props
 }: CounterProps) => {
@@ -85,7 +85,7 @@ export const Counter = ({
             handleChange(event.target.value);
           }}
         />
-        {degreeLabel && <span>{degreeLabel}</span>}
+        {unitLabel && <span>{unitLabel}</span>}
       </label>
       <Button
         onClick={increment}

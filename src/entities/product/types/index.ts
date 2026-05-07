@@ -1,1 +1,6 @@
-export type { Product, ProductDegree, ProductFilters } from './product';
+export type {
+  Product,
+  ProductUnit,
+  ProductFilters,
+  ProductScan,
+} from './product';

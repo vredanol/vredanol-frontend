@@ -6,7 +6,7 @@ import {
   useDeleteScansHistoryMutation,
   HistoryTabItems,
   useFilteredHistoryGroups,
-  type ScanHistoryProduct,
+  type HistoryProductScan,
 } from '@/features/history';
 import {
   ActionsPopover,
@@ -28,7 +28,7 @@ export const ScansHistoryIdleView = () => {
   );
 
   const startDeleteGroupProducts = (
-    group: GroupedByDate<ScanHistoryProduct>
+    group: GroupedByDate<HistoryProductScan>
   ) => {
     navigate({
       search: (prev) => ({
@@ -64,21 +64,21 @@ export const ScansHistoryIdleView = () => {
   const productActions = [
     {
       title: 'Добавить в рацион',
-      cb: (product: ScanHistoryProduct) =>
+      cb: (product: HistoryProductScan) =>
         startAddProducts(
           new Date(product.scannedAt).toLocaleDateString('en-CA')
         ),
     },
     {
       title: 'Удалить из истории',
-      cb: (product: ScanHistoryProduct) => deleteProduct(product.scanId),
+      cb: (product: HistoryProductScan) => deleteProduct(product.scanId),
     },
   ];
 
   const groupActions = [
     {
       title: 'Добавить в рацион',
-      cb: (group: GroupedByDate<ScanHistoryProduct>) =>
+      cb: (group: GroupedByDate<HistoryProductScan>) =>
         startAddProducts(group.date),
     },
     {

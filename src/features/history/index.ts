@@ -21,7 +21,7 @@ export {
 export {
   productsHistoryMockHandlers,
   createMockHistoryProduct,
-  createMockScanHistoryProduct,
+  createMockHistoryProductScan,
 } from './mock';
 
 export {
@@ -33,7 +33,7 @@ export {
   HistoryGroupBackButton,
 } from './ui';
 
-export type { HistoryProduct, ScanHistoryProduct } from './types';
+export type { HistoryProduct, HistoryProductScan } from './types';
 
 export {
   useHistorySelectionStore,

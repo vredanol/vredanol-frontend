@@ -1,9 +1,6 @@
-import type { Product } from '@/entities/product';
+import type { ProductScan } from '@/entities/product';
 
-export type ScanHistoryProduct = Product & {
-  scanId: number;
+export type HistoryProductScan = ProductScan & {
   value: number;
-  scannedAt: string; // ISOdate
-  isExcluded: boolean;
   addedAt?: string;
 };

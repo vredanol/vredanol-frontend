@@ -4,5 +4,5 @@ export type CounterProps = React.HTMLAttributes<HTMLDivElement> & {
   step?: number;
   min?: number;
   max?: number;
-  degreeLabel?: string;
+  unitLabel?: string;
 };

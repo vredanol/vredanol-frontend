@@ -125,7 +125,7 @@ export const EditProfile = () => {
               name="height"
               label="Рост"
               placeholder="Введите ваш рост"
-              degree="см"
+              unit="см"
               onlyNumbers
               disabled={isDisabled}
             />
@@ -133,7 +133,7 @@ export const EditProfile = () => {
               name="weight"
               label="Вес"
               placeholder="Укажите ваш вес"
-              degree="кг"
+              unit="кг"
               onlyNumbers
               disabled={isDisabled}
             />

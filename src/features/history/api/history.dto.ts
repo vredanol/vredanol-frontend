@@ -1,5 +1,5 @@
 import type { MessageResponse } from '@/shared/types';
-import type { HistoryProduct, ScanHistoryProduct } from '../types';
+import type { HistoryProduct, HistoryProductScan } from '../types';
 
 // GET /me/history/products
 export type GetProductsHistoryParams = {
@@ -34,7 +34,7 @@ export type DeleteProductsHistoryRequest = number[];
 export type DeleteProductsHistoryResponse = MessageResponse;
 
 // GET /me/history/scans
-export type GetScansHistoryResponse = ScanHistoryProduct[];
+export type GetScansHistoryResponse = HistoryProductScan[];
 
 // DELETE /me/history/scans
 export type DeleteScansHistoryRequest = number[];

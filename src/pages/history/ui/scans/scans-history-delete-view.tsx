@@ -8,7 +8,7 @@ import {
   useScansHistoryQuery,
   useActiveHistoryGroup,
   HistoryGroupBackButton,
-  type ScanHistoryProduct,
+  type HistoryProductScan,
 } from '@/features/history';
 import { BackButton, GeneralLayout, SearchInput } from '@/shared/ui';
 import { Button, toast } from '@/shared/ui/kit';
@@ -102,7 +102,7 @@ export const ScansHistoryDeleteView = () => {
           </p>
         }
         filters={{ name: searchValue }}
-        renderItem={(product: ScanHistoryProduct) => (
+        renderItem={(product: HistoryProductScan) => (
           <HistoryProductCard
             product={product}
             selectable

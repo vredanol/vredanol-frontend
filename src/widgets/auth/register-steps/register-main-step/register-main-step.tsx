@@ -40,14 +40,14 @@ export const RegisterMainStep = () => {
           name="height"
           label="Рост"
           placeholder="Введите ваш рост"
-          degree="см"
+          unit="см"
           onlyNumbers
         />
         <RHFInput<RegisterInput>
           name="weight"
           label="Вес"
           placeholder="Укажите ваш вес"
-          degree="кг"
+          unit="кг"
           onlyNumbers
         />
         <div>
