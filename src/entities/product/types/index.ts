@@ -3,4 +3,5 @@ export type {
   ProductUnit,
   ProductFilters,
   ProductScan,
+  DetailedProduct,
 } from './product';

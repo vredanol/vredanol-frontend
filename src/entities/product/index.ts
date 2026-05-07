@@ -4,11 +4,15 @@ export type {
   ProductUnit,
   ProductFilters,
   ProductScan,
+  DetailedProduct,
 } from './types';
 export {
   type GetProductsCatalogParams,
   type GetProductsCatalogResponse,
   useProductsCatalogQuery,
+  type GetProductDetailsRequest,
+  type GetProductsDetailsResponse,
+  useProductDetailsQuery,
 } from './api';
 export { ExcludeProductCard } from './ui';
 export { PRODUCT_EXCLUDE_REASONS, PRODUCT_UNIT_SETTINGS } from './const';

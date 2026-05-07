@@ -51,5 +51,7 @@ export const API_ENDPOINTS = {
   },
   PRODUCTS: {
     CATALOG: joinPaths(API_SEGMENTS.PRODUCTS, 'catalog'),
+    DETAILS: (id: string | number) =>
+      joinPaths(API_SEGMENTS.PRODUCTS, 'details', String(id)),
   },
 } as const;

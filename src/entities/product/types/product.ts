@@ -16,3 +16,16 @@ export type ProductScan = Product & {
   scannedAt: string;
   isExcluded: boolean;
 };
+
+export type DetailedProduct = Product & {
+  isExcluded: boolean;
+  hazardRate: number;
+  proteins: number;
+  fats: number;
+  carbohydrates: number;
+  vitamins: { name: string; value: number }[];
+  description: string;
+  ingridients: string[];
+  benefits: { title: string; description: string }[];
+  risks: string[];
+};

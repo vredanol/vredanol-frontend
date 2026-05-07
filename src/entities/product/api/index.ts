@@ -3,3 +3,9 @@ export {
   type GetProductsCatalogResponse,
   useProductsCatalogQuery,
 } from './catalog';
+
+export {
+  type GetProductDetailsRequest,
+  type GetProductsDetailsResponse,
+  useProductDetailsQuery,
+} from './details';
