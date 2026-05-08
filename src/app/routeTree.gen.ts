@@ -8,142 +8,142 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root'
-import { Route as ProtectedRouteRouteImport } from './routes/_protected/route'
-import { Route as AuthRouteRouteImport } from './routes/_auth/route'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as ProtectedHistoryRouteImport } from './routes/_protected/history'
-import { Route as AuthRegisterRouteImport } from './routes/_auth/register'
-import { Route as ProtectedProfileIndexRouteImport } from './routes/_protected/profile/index'
-import { Route as AuthLoginIndexRouteImport } from './routes/_auth/login/index'
-import { Route as ProtectedProfileEditRouteImport } from './routes/_protected/profile/edit'
-import { Route as ProtectedProfileChangePasswordRouteImport } from './routes/_protected/profile/change-password'
-import { Route as ProtectedProfileUserIdRouteImport } from './routes/_protected/profile/$userId'
-import { Route as ProtectedProductsProductIdRouteImport } from './routes/_protected/products/$productId'
-import { Route as AuthLoginForgotPasswordRouteImport } from './routes/_auth/login/forgot-password'
-import { Route as ProtectedProfileExcludedProductsIndexRouteImport } from './routes/_protected/profile/excluded-products/index'
-import { Route as ProtectedProfileExcludedProductsAddRouteImport } from './routes/_protected/profile/excluded-products/add'
+import { Route as rootRouteImport } from './routes/__root';
+import { Route as ProtectedRouteRouteImport } from './routes/_protected/route';
+import { Route as AuthRouteRouteImport } from './routes/_auth/route';
+import { Route as IndexRouteImport } from './routes/index';
+import { Route as ProtectedHistoryRouteImport } from './routes/_protected/history';
+import { Route as AuthRegisterRouteImport } from './routes/_auth/register';
+import { Route as ProtectedProfileIndexRouteImport } from './routes/_protected/profile/index';
+import { Route as AuthLoginIndexRouteImport } from './routes/_auth/login/index';
+import { Route as ProtectedProfileEditRouteImport } from './routes/_protected/profile/edit';
+import { Route as ProtectedProfileChangePasswordRouteImport } from './routes/_protected/profile/change-password';
+import { Route as ProtectedProfileUserIdRouteImport } from './routes/_protected/profile/$userId';
+import { Route as ProtectedProductsProductIdRouteImport } from './routes/_protected/products/$productId';
+import { Route as AuthLoginForgotPasswordRouteImport } from './routes/_auth/login/forgot-password';
+import { Route as ProtectedProfileExcludedProductsIndexRouteImport } from './routes/_protected/profile/excluded-products/index';
+import { Route as ProtectedProfileExcludedProductsAddRouteImport } from './routes/_protected/profile/excluded-products/add';
 
 const ProtectedRouteRoute = ProtectedRouteRouteImport.update({
   id: '/_protected',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AuthRouteRoute = AuthRouteRouteImport.update({
   id: '/_auth',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ProtectedHistoryRoute = ProtectedHistoryRouteImport.update({
   id: '/history',
   path: '/history',
   getParentRoute: () => ProtectedRouteRoute,
-} as any)
+} as any);
 const AuthRegisterRoute = AuthRegisterRouteImport.update({
   id: '/register',
   path: '/register',
   getParentRoute: () => AuthRouteRoute,
-} as any)
+} as any);
 const ProtectedProfileIndexRoute = ProtectedProfileIndexRouteImport.update({
   id: '/profile/',
   path: '/profile/',
   getParentRoute: () => ProtectedRouteRoute,
-} as any)
+} as any);
 const AuthLoginIndexRoute = AuthLoginIndexRouteImport.update({
   id: '/login/',
   path: '/login/',
   getParentRoute: () => AuthRouteRoute,
-} as any)
+} as any);
 const ProtectedProfileEditRoute = ProtectedProfileEditRouteImport.update({
   id: '/profile/edit',
   path: '/profile/edit',
   getParentRoute: () => ProtectedRouteRoute,
-} as any)
+} as any);
 const ProtectedProfileChangePasswordRoute =
   ProtectedProfileChangePasswordRouteImport.update({
     id: '/profile/change-password',
     path: '/profile/change-password',
     getParentRoute: () => ProtectedRouteRoute,
-  } as any)
+  } as any);
 const ProtectedProfileUserIdRoute = ProtectedProfileUserIdRouteImport.update({
   id: '/profile/$userId',
   path: '/profile/$userId',
   getParentRoute: () => ProtectedRouteRoute,
-} as any)
+} as any);
 const ProtectedProductsProductIdRoute =
   ProtectedProductsProductIdRouteImport.update({
     id: '/products/$productId',
     path: '/products/$productId',
     getParentRoute: () => ProtectedRouteRoute,
-  } as any)
+  } as any);
 const AuthLoginForgotPasswordRoute = AuthLoginForgotPasswordRouteImport.update({
   id: '/login/forgot-password',
   path: '/login/forgot-password',
   getParentRoute: () => AuthRouteRoute,
-} as any)
+} as any);
 const ProtectedProfileExcludedProductsIndexRoute =
   ProtectedProfileExcludedProductsIndexRouteImport.update({
     id: '/profile/excluded-products/',
     path: '/profile/excluded-products/',
     getParentRoute: () => ProtectedRouteRoute,
-  } as any)
+  } as any);
 const ProtectedProfileExcludedProductsAddRoute =
   ProtectedProfileExcludedProductsAddRouteImport.update({
     id: '/profile/excluded-products/add',
     path: '/profile/excluded-products/add',
     getParentRoute: () => ProtectedRouteRoute,
-  } as any)
+  } as any);
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/register': typeof AuthRegisterRoute
-  '/history': typeof ProtectedHistoryRoute
-  '/login/forgot-password': typeof AuthLoginForgotPasswordRoute
-  '/products/$productId': typeof ProtectedProductsProductIdRoute
-  '/profile/$userId': typeof ProtectedProfileUserIdRoute
-  '/profile/change-password': typeof ProtectedProfileChangePasswordRoute
-  '/profile/edit': typeof ProtectedProfileEditRoute
-  '/login/': typeof AuthLoginIndexRoute
-  '/profile/': typeof ProtectedProfileIndexRoute
-  '/profile/excluded-products/add': typeof ProtectedProfileExcludedProductsAddRoute
-  '/profile/excluded-products/': typeof ProtectedProfileExcludedProductsIndexRoute
+  '/': typeof IndexRoute;
+  '/register': typeof AuthRegisterRoute;
+  '/history': typeof ProtectedHistoryRoute;
+  '/login/forgot-password': typeof AuthLoginForgotPasswordRoute;
+  '/products/$productId': typeof ProtectedProductsProductIdRoute;
+  '/profile/$userId': typeof ProtectedProfileUserIdRoute;
+  '/profile/change-password': typeof ProtectedProfileChangePasswordRoute;
+  '/profile/edit': typeof ProtectedProfileEditRoute;
+  '/login/': typeof AuthLoginIndexRoute;
+  '/profile/': typeof ProtectedProfileIndexRoute;
+  '/profile/excluded-products/add': typeof ProtectedProfileExcludedProductsAddRoute;
+  '/profile/excluded-products/': typeof ProtectedProfileExcludedProductsIndexRoute;
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/register': typeof AuthRegisterRoute
-  '/history': typeof ProtectedHistoryRoute
-  '/login/forgot-password': typeof AuthLoginForgotPasswordRoute
-  '/products/$productId': typeof ProtectedProductsProductIdRoute
-  '/profile/$userId': typeof ProtectedProfileUserIdRoute
-  '/profile/change-password': typeof ProtectedProfileChangePasswordRoute
-  '/profile/edit': typeof ProtectedProfileEditRoute
-  '/login': typeof AuthLoginIndexRoute
-  '/profile': typeof ProtectedProfileIndexRoute
-  '/profile/excluded-products/add': typeof ProtectedProfileExcludedProductsAddRoute
-  '/profile/excluded-products': typeof ProtectedProfileExcludedProductsIndexRoute
+  '/': typeof IndexRoute;
+  '/register': typeof AuthRegisterRoute;
+  '/history': typeof ProtectedHistoryRoute;
+  '/login/forgot-password': typeof AuthLoginForgotPasswordRoute;
+  '/products/$productId': typeof ProtectedProductsProductIdRoute;
+  '/profile/$userId': typeof ProtectedProfileUserIdRoute;
+  '/profile/change-password': typeof ProtectedProfileChangePasswordRoute;
+  '/profile/edit': typeof ProtectedProfileEditRoute;
+  '/login': typeof AuthLoginIndexRoute;
+  '/profile': typeof ProtectedProfileIndexRoute;
+  '/profile/excluded-products/add': typeof ProtectedProfileExcludedProductsAddRoute;
+  '/profile/excluded-products': typeof ProtectedProfileExcludedProductsIndexRoute;
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/_auth': typeof AuthRouteRouteWithChildren
-  '/_protected': typeof ProtectedRouteRouteWithChildren
-  '/_auth/register': typeof AuthRegisterRoute
-  '/_protected/history': typeof ProtectedHistoryRoute
-  '/_auth/login/forgot-password': typeof AuthLoginForgotPasswordRoute
-  '/_protected/products/$productId': typeof ProtectedProductsProductIdRoute
-  '/_protected/profile/$userId': typeof ProtectedProfileUserIdRoute
-  '/_protected/profile/change-password': typeof ProtectedProfileChangePasswordRoute
-  '/_protected/profile/edit': typeof ProtectedProfileEditRoute
-  '/_auth/login/': typeof AuthLoginIndexRoute
-  '/_protected/profile/': typeof ProtectedProfileIndexRoute
-  '/_protected/profile/excluded-products/add': typeof ProtectedProfileExcludedProductsAddRoute
-  '/_protected/profile/excluded-products/': typeof ProtectedProfileExcludedProductsIndexRoute
+  __root__: typeof rootRouteImport;
+  '/': typeof IndexRoute;
+  '/_auth': typeof AuthRouteRouteWithChildren;
+  '/_protected': typeof ProtectedRouteRouteWithChildren;
+  '/_auth/register': typeof AuthRegisterRoute;
+  '/_protected/history': typeof ProtectedHistoryRoute;
+  '/_auth/login/forgot-password': typeof AuthLoginForgotPasswordRoute;
+  '/_protected/products/$productId': typeof ProtectedProductsProductIdRoute;
+  '/_protected/profile/$userId': typeof ProtectedProfileUserIdRoute;
+  '/_protected/profile/change-password': typeof ProtectedProfileChangePasswordRoute;
+  '/_protected/profile/edit': typeof ProtectedProfileEditRoute;
+  '/_auth/login/': typeof AuthLoginIndexRoute;
+  '/_protected/profile/': typeof ProtectedProfileIndexRoute;
+  '/_protected/profile/excluded-products/add': typeof ProtectedProfileExcludedProductsAddRoute;
+  '/_protected/profile/excluded-products/': typeof ProtectedProfileExcludedProductsIndexRoute;
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath
+  fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
     | '/'
     | '/register'
@@ -156,8 +156,8 @@ export interface FileRouteTypes {
     | '/login/'
     | '/profile/'
     | '/profile/excluded-products/add'
-    | '/profile/excluded-products/'
-  fileRoutesByTo: FileRoutesByTo
+    | '/profile/excluded-products/';
+  fileRoutesByTo: FileRoutesByTo;
   to:
     | '/'
     | '/register'
@@ -170,7 +170,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/profile'
     | '/profile/excluded-products/add'
-    | '/profile/excluded-products'
+    | '/profile/excluded-products';
   id:
     | '__root__'
     | '/'
@@ -186,143 +186,143 @@ export interface FileRouteTypes {
     | '/_auth/login/'
     | '/_protected/profile/'
     | '/_protected/profile/excluded-products/add'
-    | '/_protected/profile/excluded-products/'
-  fileRoutesById: FileRoutesById
+    | '/_protected/profile/excluded-products/';
+  fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AuthRouteRoute: typeof AuthRouteRouteWithChildren
-  ProtectedRouteRoute: typeof ProtectedRouteRouteWithChildren
+  IndexRoute: typeof IndexRoute;
+  AuthRouteRoute: typeof AuthRouteRouteWithChildren;
+  ProtectedRouteRoute: typeof ProtectedRouteRouteWithChildren;
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
     '/_protected': {
-      id: '/_protected'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof ProtectedRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/_protected';
+      path: '';
+      fullPath: '/';
+      preLoaderRoute: typeof ProtectedRouteRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/_auth': {
-      id: '/_auth'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AuthRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/_auth';
+      path: '';
+      fullPath: '/';
+      preLoaderRoute: typeof AuthRouteRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+      id: '/';
+      path: '/';
+      fullPath: '/';
+      preLoaderRoute: typeof IndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/_protected/history': {
-      id: '/_protected/history'
-      path: '/history'
-      fullPath: '/history'
-      preLoaderRoute: typeof ProtectedHistoryRouteImport
-      parentRoute: typeof ProtectedRouteRoute
-    }
+      id: '/_protected/history';
+      path: '/history';
+      fullPath: '/history';
+      preLoaderRoute: typeof ProtectedHistoryRouteImport;
+      parentRoute: typeof ProtectedRouteRoute;
+    };
     '/_auth/register': {
-      id: '/_auth/register'
-      path: '/register'
-      fullPath: '/register'
-      preLoaderRoute: typeof AuthRegisterRouteImport
-      parentRoute: typeof AuthRouteRoute
-    }
+      id: '/_auth/register';
+      path: '/register';
+      fullPath: '/register';
+      preLoaderRoute: typeof AuthRegisterRouteImport;
+      parentRoute: typeof AuthRouteRoute;
+    };
     '/_protected/profile/': {
-      id: '/_protected/profile/'
-      path: '/profile'
-      fullPath: '/profile/'
-      preLoaderRoute: typeof ProtectedProfileIndexRouteImport
-      parentRoute: typeof ProtectedRouteRoute
-    }
+      id: '/_protected/profile/';
+      path: '/profile';
+      fullPath: '/profile/';
+      preLoaderRoute: typeof ProtectedProfileIndexRouteImport;
+      parentRoute: typeof ProtectedRouteRoute;
+    };
     '/_auth/login/': {
-      id: '/_auth/login/'
-      path: '/login'
-      fullPath: '/login/'
-      preLoaderRoute: typeof AuthLoginIndexRouteImport
-      parentRoute: typeof AuthRouteRoute
-    }
+      id: '/_auth/login/';
+      path: '/login';
+      fullPath: '/login/';
+      preLoaderRoute: typeof AuthLoginIndexRouteImport;
+      parentRoute: typeof AuthRouteRoute;
+    };
     '/_protected/profile/edit': {
-      id: '/_protected/profile/edit'
-      path: '/profile/edit'
-      fullPath: '/profile/edit'
-      preLoaderRoute: typeof ProtectedProfileEditRouteImport
-      parentRoute: typeof ProtectedRouteRoute
-    }
+      id: '/_protected/profile/edit';
+      path: '/profile/edit';
+      fullPath: '/profile/edit';
+      preLoaderRoute: typeof ProtectedProfileEditRouteImport;
+      parentRoute: typeof ProtectedRouteRoute;
+    };
     '/_protected/profile/change-password': {
-      id: '/_protected/profile/change-password'
-      path: '/profile/change-password'
-      fullPath: '/profile/change-password'
-      preLoaderRoute: typeof ProtectedProfileChangePasswordRouteImport
-      parentRoute: typeof ProtectedRouteRoute
-    }
+      id: '/_protected/profile/change-password';
+      path: '/profile/change-password';
+      fullPath: '/profile/change-password';
+      preLoaderRoute: typeof ProtectedProfileChangePasswordRouteImport;
+      parentRoute: typeof ProtectedRouteRoute;
+    };
     '/_protected/profile/$userId': {
-      id: '/_protected/profile/$userId'
-      path: '/profile/$userId'
-      fullPath: '/profile/$userId'
-      preLoaderRoute: typeof ProtectedProfileUserIdRouteImport
-      parentRoute: typeof ProtectedRouteRoute
-    }
+      id: '/_protected/profile/$userId';
+      path: '/profile/$userId';
+      fullPath: '/profile/$userId';
+      preLoaderRoute: typeof ProtectedProfileUserIdRouteImport;
+      parentRoute: typeof ProtectedRouteRoute;
+    };
     '/_protected/products/$productId': {
-      id: '/_protected/products/$productId'
-      path: '/products/$productId'
-      fullPath: '/products/$productId'
-      preLoaderRoute: typeof ProtectedProductsProductIdRouteImport
-      parentRoute: typeof ProtectedRouteRoute
-    }
+      id: '/_protected/products/$productId';
+      path: '/products/$productId';
+      fullPath: '/products/$productId';
+      preLoaderRoute: typeof ProtectedProductsProductIdRouteImport;
+      parentRoute: typeof ProtectedRouteRoute;
+    };
     '/_auth/login/forgot-password': {
-      id: '/_auth/login/forgot-password'
-      path: '/login/forgot-password'
-      fullPath: '/login/forgot-password'
-      preLoaderRoute: typeof AuthLoginForgotPasswordRouteImport
-      parentRoute: typeof AuthRouteRoute
-    }
+      id: '/_auth/login/forgot-password';
+      path: '/login/forgot-password';
+      fullPath: '/login/forgot-password';
+      preLoaderRoute: typeof AuthLoginForgotPasswordRouteImport;
+      parentRoute: typeof AuthRouteRoute;
+    };
     '/_protected/profile/excluded-products/': {
-      id: '/_protected/profile/excluded-products/'
-      path: '/profile/excluded-products'
-      fullPath: '/profile/excluded-products/'
-      preLoaderRoute: typeof ProtectedProfileExcludedProductsIndexRouteImport
-      parentRoute: typeof ProtectedRouteRoute
-    }
+      id: '/_protected/profile/excluded-products/';
+      path: '/profile/excluded-products';
+      fullPath: '/profile/excluded-products/';
+      preLoaderRoute: typeof ProtectedProfileExcludedProductsIndexRouteImport;
+      parentRoute: typeof ProtectedRouteRoute;
+    };
     '/_protected/profile/excluded-products/add': {
-      id: '/_protected/profile/excluded-products/add'
-      path: '/profile/excluded-products/add'
-      fullPath: '/profile/excluded-products/add'
-      preLoaderRoute: typeof ProtectedProfileExcludedProductsAddRouteImport
-      parentRoute: typeof ProtectedRouteRoute
-    }
+      id: '/_protected/profile/excluded-products/add';
+      path: '/profile/excluded-products/add';
+      fullPath: '/profile/excluded-products/add';
+      preLoaderRoute: typeof ProtectedProfileExcludedProductsAddRouteImport;
+      parentRoute: typeof ProtectedRouteRoute;
+    };
   }
 }
 
 interface AuthRouteRouteChildren {
-  AuthRegisterRoute: typeof AuthRegisterRoute
-  AuthLoginForgotPasswordRoute: typeof AuthLoginForgotPasswordRoute
-  AuthLoginIndexRoute: typeof AuthLoginIndexRoute
+  AuthRegisterRoute: typeof AuthRegisterRoute;
+  AuthLoginForgotPasswordRoute: typeof AuthLoginForgotPasswordRoute;
+  AuthLoginIndexRoute: typeof AuthLoginIndexRoute;
 }
 
 const AuthRouteRouteChildren: AuthRouteRouteChildren = {
   AuthRegisterRoute: AuthRegisterRoute,
   AuthLoginForgotPasswordRoute: AuthLoginForgotPasswordRoute,
   AuthLoginIndexRoute: AuthLoginIndexRoute,
-}
+};
 
 const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(
-  AuthRouteRouteChildren,
-)
+  AuthRouteRouteChildren
+);
 
 interface ProtectedRouteRouteChildren {
-  ProtectedHistoryRoute: typeof ProtectedHistoryRoute
-  ProtectedProductsProductIdRoute: typeof ProtectedProductsProductIdRoute
-  ProtectedProfileUserIdRoute: typeof ProtectedProfileUserIdRoute
-  ProtectedProfileChangePasswordRoute: typeof ProtectedProfileChangePasswordRoute
-  ProtectedProfileEditRoute: typeof ProtectedProfileEditRoute
-  ProtectedProfileIndexRoute: typeof ProtectedProfileIndexRoute
-  ProtectedProfileExcludedProductsAddRoute: typeof ProtectedProfileExcludedProductsAddRoute
-  ProtectedProfileExcludedProductsIndexRoute: typeof ProtectedProfileExcludedProductsIndexRoute
+  ProtectedHistoryRoute: typeof ProtectedHistoryRoute;
+  ProtectedProductsProductIdRoute: typeof ProtectedProductsProductIdRoute;
+  ProtectedProfileUserIdRoute: typeof ProtectedProfileUserIdRoute;
+  ProtectedProfileChangePasswordRoute: typeof ProtectedProfileChangePasswordRoute;
+  ProtectedProfileEditRoute: typeof ProtectedProfileEditRoute;
+  ProtectedProfileIndexRoute: typeof ProtectedProfileIndexRoute;
+  ProtectedProfileExcludedProductsAddRoute: typeof ProtectedProfileExcludedProductsAddRoute;
+  ProtectedProfileExcludedProductsIndexRoute: typeof ProtectedProfileExcludedProductsIndexRoute;
 }
 
 const ProtectedRouteRouteChildren: ProtectedRouteRouteChildren = {
@@ -336,17 +336,17 @@ const ProtectedRouteRouteChildren: ProtectedRouteRouteChildren = {
     ProtectedProfileExcludedProductsAddRoute,
   ProtectedProfileExcludedProductsIndexRoute:
     ProtectedProfileExcludedProductsIndexRoute,
-}
+};
 
 const ProtectedRouteRouteWithChildren = ProtectedRouteRoute._addFileChildren(
-  ProtectedRouteRouteChildren,
-)
+  ProtectedRouteRouteChildren
+);
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRouteRoute: AuthRouteRouteWithChildren,
   ProtectedRouteRoute: ProtectedRouteRouteWithChildren,
-}
+};
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>()
+  ._addFileTypes<FileRouteTypes>();

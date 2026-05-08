@@ -72,7 +72,7 @@ export const useRegister = () => {
     }
   };
 
-  const onSubmit = async (data: RegisterSchema) => {
+  const onSubmit = async ({ policy, ...data }: RegisterSchema) => {
     try {
       await mutateAsync({
         ...data,

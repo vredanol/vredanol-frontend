@@ -42,6 +42,7 @@ export const apiClient = async <T>(
   const targetFetch = async () =>
     fetch(url, {
       ...options,
+      credentials: 'include',
       headers: {
         'Content-Type': 'application/json',
         ...options.headers,
@@ -60,6 +61,10 @@ export const apiClient = async <T>(
           joinPaths(API_URL, API_ENDPOINTS.AUTH.REFRESH),
           {
             method: 'POST',
+            credentials: 'include',
+            headers: {
+              'Content-Type': 'application/json',
+            },
           }
         );
 
@@ -92,10 +97,11 @@ export const apiClient = async <T>(
 
   const result = (await response.json()) as ApiResponse<T>;
 
-  const hasError = 'error' in result;
+  const hasError =
+    result !== null && typeof result === 'object' && 'error' in result;
   if (hasError || !response.ok) {
-    throw new Error(hasError ? result.error : 'Ошибка при входе');
+    throw new Error(hasError ? result.error : 'Ошибка при выполнении запроса');
   }
 
-  return result.data;
+  return result;
 };

@@ -34,7 +34,7 @@ export const API_ENDPOINTS = {
   ME: {
     INDEX: API_SEGMENTS.ME,
     CHANGE_INFO: joinPaths(API_SEGMENTS.ME, 'change-info'),
-    EXCLUDED_PRODUCTS: joinPaths(API_SEGMENTS.ME, 'exclued-products'),
+    EXCLUDED_PRODUCTS: joinPaths(API_SEGMENTS.ME, 'excluded-products'),
     FRIENDS: joinPaths(API_SEGMENTS.ME, 'friends'),
     WATER: {
       INDEX: joinPaths(API_SEGMENTS.ME, API_SEGMENTS.WATER),

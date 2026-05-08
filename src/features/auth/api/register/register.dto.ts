@@ -30,5 +30,5 @@ export const registerSchema = userSchema
 export type RegisterSchema = z.infer<typeof registerSchema>;
 export type RegisterInput = z.input<typeof registerSchema>;
 
-export type RegisterRequest = z.infer<typeof registerSchema>;
+export type RegisterRequest = Omit<z.infer<typeof registerSchema>, 'policy'>;
 export type RegisterResponse = User;

@@ -45,7 +45,7 @@ const withMockResponse = async <T>(
     );
   }
 
-  return HttpResponse.json({ data: dataFactory() as JsonBodyType, status });
+  return HttpResponse.json(dataFactory() as JsonBodyType, { status });
 };
 
 export const createMockRoute = <T>({
