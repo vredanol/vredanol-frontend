@@ -5,4 +5,5 @@ export type CounterProps = React.HTMLAttributes<HTMLDivElement> & {
   min?: number;
   max?: number;
   unitLabel?: string;
+  disabled?: boolean;
 };

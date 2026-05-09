@@ -24,7 +24,7 @@ export const HistoryProductCard = <T extends AnyHistoryProduct>({
 
   ...props
 }: HistoryProductCardProps<T>) => {
-  const { id, image, name, calories, unit, value } = product;
+  const { id, image, name, calories, unit, value, scanId } = product;
   const isScan = 'scannedAt' in product;
   const date = !isScan ? product.consumedAt : product.scannedAt;
 
@@ -133,16 +133,21 @@ export const HistoryProductCard = <T extends AnyHistoryProduct>({
           </div>
           {editable && (
             <Counter
+              step={unitSettings.COUNTER_STEP}
               value={editValue.value}
               onValueChange={(newValue) => {
                 onEdit?.({ value: newValue, consumedAt: editValue.consumedAt });
                 setEditValue({ ...editValue, value: newValue });
               }}
-              step={unitSettings.COUNTER_STEP}
-              min={unitSettings.COUNTER_MIN}
               max={unitSettings.COUNTER_MAX}
-              unitLabel={unitSettings.LABEL}
-            />
+              min={unitSettings.COUNTER_MIN}>
+              <Counter.Decrement />
+              <Counter.Label>
+                <Counter.Input />
+                <div className="mr-1">{unitSettings.LABEL}</div>
+              </Counter.Label>
+              <Counter.Increment />
+            </Counter>
           )}
         </div>
       </div>
@@ -160,8 +165,11 @@ export const HistoryProductCard = <T extends AnyHistoryProduct>({
                 to="/products/$productId"
                 params={{
                   productId: String(id),
+                }}
+                search={{
+                  scanId,
                 }}>
-                <ChevronRight className="size-10" />
+                <ChevronRight className="size-10 translate-x-px" />
               </Link>
             </Button>
           )}

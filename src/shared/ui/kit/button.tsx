@@ -29,6 +29,7 @@ function Button({
   children,
   onClick,
   loading,
+  disabled,
   ...props
 }: ButtonProps) {
   const [ripples, setRipples] = React.useState<Ripple[]>([]);
@@ -93,7 +94,7 @@ function Button({
         isRippleEnabled && 'relative overflow-hidden'
       )}
       onClick={handleClick}
-      disabled={loading || props.disabled}
+      disabled={loading || disabled}
       {...props}>
       {loading ? (
         <Loader2 className="size-6 animate-spin" />
