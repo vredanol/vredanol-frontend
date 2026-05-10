@@ -30,6 +30,7 @@ export const buttonVariants = cva(
         none: '',
         'icon-xs': 'size-4 rounded-full',
         'icon-sm': 'size-5 rounded-full',
+        'icon-2sm': 'size-6 rounded-full',
         'icon-lg': 'size-10',
         'icon-2lg': 'size-12',
         'icon-xl': 'size-15 rounded-full',

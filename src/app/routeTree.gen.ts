@@ -13,6 +13,7 @@ import { Route as ProtectedRouteRouteImport } from './routes/_protected/route';
 import { Route as AuthRouteRouteImport } from './routes/_auth/route';
 import { Route as IndexRouteImport } from './routes/index';
 import { Route as ProtectedHistoryRouteImport } from './routes/_protected/history';
+import { Route as ProtectedAnalyticsRouteImport } from './routes/_protected/analytics';
 import { Route as AuthRegisterRouteImport } from './routes/_auth/register';
 import { Route as ProtectedProfileIndexRouteImport } from './routes/_protected/profile/index';
 import { Route as AuthLoginIndexRouteImport } from './routes/_auth/login/index';
@@ -40,6 +41,11 @@ const IndexRoute = IndexRouteImport.update({
 const ProtectedHistoryRoute = ProtectedHistoryRouteImport.update({
   id: '/history',
   path: '/history',
+  getParentRoute: () => ProtectedRouteRoute,
+} as any);
+const ProtectedAnalyticsRoute = ProtectedAnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
   getParentRoute: () => ProtectedRouteRoute,
 } as any);
 const AuthRegisterRoute = AuthRegisterRouteImport.update({
@@ -100,6 +106,7 @@ const ProtectedProfileExcludedProductsAddRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute;
   '/register': typeof AuthRegisterRoute;
+  '/analytics': typeof ProtectedAnalyticsRoute;
   '/history': typeof ProtectedHistoryRoute;
   '/login/forgot-password': typeof AuthLoginForgotPasswordRoute;
   '/products/$productId': typeof ProtectedProductsProductIdRoute;
@@ -114,6 +121,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute;
   '/register': typeof AuthRegisterRoute;
+  '/analytics': typeof ProtectedAnalyticsRoute;
   '/history': typeof ProtectedHistoryRoute;
   '/login/forgot-password': typeof AuthLoginForgotPasswordRoute;
   '/products/$productId': typeof ProtectedProductsProductIdRoute;
@@ -131,6 +139,7 @@ export interface FileRoutesById {
   '/_auth': typeof AuthRouteRouteWithChildren;
   '/_protected': typeof ProtectedRouteRouteWithChildren;
   '/_auth/register': typeof AuthRegisterRoute;
+  '/_protected/analytics': typeof ProtectedAnalyticsRoute;
   '/_protected/history': typeof ProtectedHistoryRoute;
   '/_auth/login/forgot-password': typeof AuthLoginForgotPasswordRoute;
   '/_protected/products/$productId': typeof ProtectedProductsProductIdRoute;
@@ -147,6 +156,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/register'
+    | '/analytics'
     | '/history'
     | '/login/forgot-password'
     | '/products/$productId'
@@ -161,6 +171,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/register'
+    | '/analytics'
     | '/history'
     | '/login/forgot-password'
     | '/products/$productId'
@@ -177,6 +188,7 @@ export interface FileRouteTypes {
     | '/_auth'
     | '/_protected'
     | '/_auth/register'
+    | '/_protected/analytics'
     | '/_protected/history'
     | '/_auth/login/forgot-password'
     | '/_protected/products/$productId'
@@ -223,6 +235,13 @@ declare module '@tanstack/react-router' {
       path: '/history';
       fullPath: '/history';
       preLoaderRoute: typeof ProtectedHistoryRouteImport;
+      parentRoute: typeof ProtectedRouteRoute;
+    };
+    '/_protected/analytics': {
+      id: '/_protected/analytics';
+      path: '/analytics';
+      fullPath: '/analytics';
+      preLoaderRoute: typeof ProtectedAnalyticsRouteImport;
       parentRoute: typeof ProtectedRouteRoute;
     };
     '/_auth/register': {
@@ -315,6 +334,7 @@ const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(
 );
 
 interface ProtectedRouteRouteChildren {
+  ProtectedAnalyticsRoute: typeof ProtectedAnalyticsRoute;
   ProtectedHistoryRoute: typeof ProtectedHistoryRoute;
   ProtectedProductsProductIdRoute: typeof ProtectedProductsProductIdRoute;
   ProtectedProfileUserIdRoute: typeof ProtectedProfileUserIdRoute;
@@ -326,6 +346,7 @@ interface ProtectedRouteRouteChildren {
 }
 
 const ProtectedRouteRouteChildren: ProtectedRouteRouteChildren = {
+  ProtectedAnalyticsRoute: ProtectedAnalyticsRoute,
   ProtectedHistoryRoute: ProtectedHistoryRoute,
   ProtectedProductsProductIdRoute: ProtectedProductsProductIdRoute,
   ProtectedProfileUserIdRoute: ProtectedProfileUserIdRoute,

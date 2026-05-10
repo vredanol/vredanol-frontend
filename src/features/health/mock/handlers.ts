@@ -1,6 +1,6 @@
 import { API_ENDPOINTS, createMockRoute } from '@/shared/api';
 import type { MessageResponse } from '@/shared/types';
-import type { GetWaterResponse } from '../api';
+import type { GetWaterResponse } from '../api/water';
 import { createMockWater } from './utils';
 
 export const waterMockHandlers = [

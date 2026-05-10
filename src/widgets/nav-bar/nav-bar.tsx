@@ -14,7 +14,7 @@ const NAV_ITEMS = [
   {
     title: 'Аналитика',
     icon: <Clock />,
-    href: '/register',
+    href: '/analytics',
   },
   {
     title: 'История',

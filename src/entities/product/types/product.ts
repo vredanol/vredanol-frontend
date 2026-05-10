@@ -7,6 +7,7 @@ export type Product = {
   image: string;
   unit: ProductUnit;
   calories: number;
+  hazardRate: number;
 };
 
 export type ProductFilters = { name: string; category?: string };
@@ -19,7 +20,6 @@ export type ProductScan = Product & {
 
 export type DetailedProduct = Product & {
   isExcluded: boolean;
-  hazardRate: number;
   proteins: number;
   fats: number;
   carbohydrates: number;

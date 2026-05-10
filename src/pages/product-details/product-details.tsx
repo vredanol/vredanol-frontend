@@ -14,7 +14,7 @@ import {
   ProductStats,
   ProductActionsSkeletons,
 } from '@/widgets/product';
-import { Vitamins } from '@/widgets/vitamins';
+import { Vitamins } from '@/widgets/health';
 import { Skeleton } from '@/shared/ui/kit';
 import { cn } from '@/shared/lib/utils';
 import { Loader2 } from 'lucide-react';
