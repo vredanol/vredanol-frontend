@@ -31,6 +31,7 @@ export {
   ProductsHistoryDraft,
   HistoryTabItems,
   HistoryGroupBackButton,
+  SkeletonProductsGroup,
 } from './ui';
 
 export type { HistoryProduct, HistoryProductScan } from './types';
@@ -45,4 +46,5 @@ export {
   useActiveHistoryGroup,
   useHistoryDraftSubmit,
   useFilteredHistoryGroups,
+  useProductsHistoryActions,
 } from './hooks';

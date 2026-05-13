@@ -3,6 +3,7 @@ import type { ProductsHistoryGroupProps } from './products-history-group.types';
 import type { AnyHistoryProduct } from '../../types';
 import { filterProducts } from '@/entities/product';
 import { NoData } from '@/shared/ui';
+import { cn } from '@/shared/lib/utils';
 
 export const SkeletonProductsGroup = () => {
   return (
@@ -26,6 +27,8 @@ export const ProductsHistoryGroup = <T extends AnyHistoryProduct>({
   filters,
   renderItem,
   renderGroupActions,
+  title,
+  titleCn,
   ...props
 }: ProductsHistoryGroupProps<T>) => {
   const { date, items } = group;
@@ -42,13 +45,15 @@ export const ProductsHistoryGroup = <T extends AnyHistoryProduct>({
   }
 
   if (filteredItems.length === 0) {
-    return <NoData description="Ничего не найдено." showIcon={false} />;
+    return <NoData description="В этот день вы еще ничего не ели" />;
   }
 
   return (
     <section {...props}>
       <div className="flex items-center justify-between gap-4">
-        <h3 className="text-xl font-semibold">{formattedDate}</h3>
+        <h3 className={cn('text-xl font-semibold', titleCn)}>
+          {title || formattedDate}
+        </h3>
         {renderGroupActions?.(group)}
       </div>
       {subtitle}

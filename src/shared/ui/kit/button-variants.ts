@@ -12,6 +12,7 @@ export const buttonVariants = cva(
           'border-2 border-border text-background aria-expanded:bg-muted aria-expanded:text-foreground',
         'primary-outline':
           'border-primary border-2 text-primary aria-expanded:bg-muted aria-expanded:text-foreground',
+        tab: 'text-muted hover:text-background hover:bg-primary rounded-full shadow-md bg-background',
         ghost:
           'bg-none text-primary font-normal rounded-none [text-decoration-skip-ink:auto] underline-offset-3 rounded-full',
         destructive:

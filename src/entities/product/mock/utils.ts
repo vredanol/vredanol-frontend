@@ -8,6 +8,10 @@ export const createMockProduct = (overrides?: Partial<Product>): Product => ({
   image: faker.image.url(),
   unit: faker.helpers.arrayElement(['quantity', 'gram', 'ml']),
   calories: faker.number.int({ min: 1, max: 9999 }),
+  hazardRate: faker.number.float({ min: 0, max: 1 }),
+  proteins: faker.number.int({ min: 1, max: 100 }),
+  fats: faker.number.int({ min: 1, max: 100 }),
+  carbohydrates: faker.number.int({ min: 1, max: 100 }),
   ...overrides,
 });
 
@@ -16,10 +20,7 @@ export const createMockDetailedProduct = (
 ): DetailedProduct => ({
   ...createMockProduct(),
   isExcluded: faker.datatype.boolean(),
-  hazardRate: faker.number.float({ min: 0, max: 1 }),
-  proteins: faker.number.int({ min: 1, max: 100 }),
-  fats: faker.number.int({ min: 1, max: 100 }),
-  carbohydrates: faker.number.int({ min: 1, max: 100 }),
+
   vitamins: Array.from({ length: 5 }, () => ({
     name: faker.string.alpha({ length: 2 }),
     value: faker.number.int({ min: 1, max: 100 }),

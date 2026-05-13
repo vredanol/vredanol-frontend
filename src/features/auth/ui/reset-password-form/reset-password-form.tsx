@@ -1,5 +1,4 @@
 import { FormProvider, useForm, type FieldErrors } from 'react-hook-form';
-import type { ResetPasswordFormProps } from './reset-password-form.types';
 import { Button, toast } from '@/shared/ui/kit';
 import { RHFInput } from '@/shared/ui';
 import {

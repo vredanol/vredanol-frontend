@@ -1,8 +1,6 @@
 import { Slot as SlotPrimitive } from 'radix-ui';
 import * as React from 'react';
 import { cn } from '../../lib/utils';
-import { Skeleton } from './skeleton';
-import { Loader2 } from 'lucide-react';
 
 const GAUGE_NAME = 'Gauge';
 const INDICATOR_NAME = 'GaugeIndicator';
@@ -171,6 +169,7 @@ interface GaugeProps extends DivProps {
   badThreshold?: number;
   goodThreshold?: number;
   invert?: boolean;
+  aboveBad?: boolean;
 }
 
 function Gauge(props: GaugeProps) {
@@ -186,6 +185,7 @@ function Gauge(props: GaugeProps) {
     badThreshold = 0.33,
     goodThreshold = 0.66,
     invert = false,
+    aboveBad = false,
     asChild,
     className,
     ...rootProps
@@ -222,16 +222,44 @@ function Gauge(props: GaugeProps) {
   const tier: GaugeTier = React.useMemo(() => {
     if (percentage === null) return null;
 
+    const truePercentage = getIsValidNumber(valueProp)
+      ? max === min
+        ? 1
+        : (valueProp - min) / (max - min)
+      : percentage;
+
     if (invert) {
-      if (percentage < badThreshold) return 'good';
-      if (percentage < goodThreshold) return 'medium';
+      if (truePercentage < badThreshold) return 'good';
+      if (truePercentage < goodThreshold) return 'medium';
+
+      if (aboveBad && truePercentage > 1) {
+        const overflow = truePercentage - 1;
+        if (overflow > 1 - badThreshold) return 'good';
+        if (overflow > 1 - goodThreshold) return 'medium';
+      }
       return 'bad';
     }
 
-    if (percentage < badThreshold) return 'bad';
-    if (percentage < goodThreshold) return 'medium';
+    if (truePercentage < badThreshold) return 'bad';
+    if (truePercentage < goodThreshold) return 'medium';
+
+    if (aboveBad && truePercentage > 1) {
+      const overflow = truePercentage - 1;
+      if (overflow > 1 - badThreshold) return 'bad';
+      if (overflow > 1 - goodThreshold) return 'medium';
+    }
+
     return 'good';
-  }, [percentage, badThreshold, goodThreshold, invert]);
+  }, [
+    percentage,
+    valueProp,
+    min,
+    max,
+    badThreshold,
+    goodThreshold,
+    invert,
+    aboveBad,
+  ]);
 
   const angleDiffDeg = Math.abs(endAngle - startAngle);
   const isFullCircle = angleDiffDeg >= 360;

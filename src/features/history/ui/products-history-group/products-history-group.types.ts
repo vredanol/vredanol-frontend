@@ -11,4 +11,6 @@ export type ProductsHistoryGroupProps<
   renderGroupActions?: (group: GroupedByDate<T>) => ReactNode;
   subtitle?: ReactNode;
   filters?: ProductFilters;
+  title?: string;
+  titleCn?: string;
 };

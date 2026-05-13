@@ -4,8 +4,9 @@ import { z } from 'zod';
 
 const searchSchema = z.object({
   tab: z.enum(['day', 'week', 'month', 'custom']).catch('day').optional(),
-  from: z.string().optional(),
-  to: z.string().optional(),
+  weekDayDate: z.string().optional(), // if tab === week
+  fromDate: z.string().optional(), // if tab === custom
+  toDate: z.string().optional(), // if tab === custom
 });
 
 export const Route = createFileRoute('/_protected/analytics')({

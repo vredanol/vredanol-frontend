@@ -26,8 +26,8 @@ export const HealthTipCard = ({
       <div className="z-1 flex grow flex-col">
         <h3 className="text-xl leading-none font-medium">{title}</h3>
         <ul className="mt-3 flex flex-col gap-2">
-          {description.map((item, index) => (
-            <li key={index}>
+          {description.map((item, idx) => (
+            <li key={idx}>
               <p className="text-muted text-xs leading-[0.9]">{item}</p>
             </li>
           ))}

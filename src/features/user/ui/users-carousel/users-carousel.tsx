@@ -9,6 +9,7 @@ import type { FriendStatus } from '@/entities/user';
 export const UsersCarousel = ({
   users,
   className,
+  showFriendStatus = true,
   ...props
 }: UsersCarouselProps) => {
   if (users && users.length === 0) {
@@ -43,10 +44,11 @@ export const UsersCarousel = ({
               <AvatarWithFallback
                 index={avatar}
                 className={cn('size-full', {
-                  'brightness-50': isPendingFriend(friendStatus),
+                  'brightness-50':
+                    showFriendStatus && isPendingFriend(friendStatus),
                 })}
               />
-              {isPendingFriend(friendStatus) && (
+              {showFriendStatus && isPendingFriend(friendStatus) && (
                 <Clock className="text-background absolute top-1/2 left-1/2 size-9 -translate-x-1/2 -translate-y-1/2" />
               )}
             </div>

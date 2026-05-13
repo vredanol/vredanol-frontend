@@ -1,0 +1,1 @@
+export { DayNutritionsCard } from './ui';

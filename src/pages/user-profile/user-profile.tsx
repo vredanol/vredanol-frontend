@@ -8,7 +8,6 @@ import { ProfileContent } from '@/widgets/profile';
 import { getRouteApi } from '@tanstack/react-router';
 import { Button, Skeleton, toast } from '@/shared/ui/kit';
 import { BUTTONS_CONFIG, SUCCESS_MESSAGES } from './user-profile.const';
-import { X } from 'lucide-react';
 import { NavBar } from '@/widgets/nav-bar';
 
 const routeApi = getRouteApi('/_protected/profile/$userId');

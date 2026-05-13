@@ -9,7 +9,7 @@ export const createMockHistoryProduct = (
   value: faker.number.int({ min: 1, max: 1000 }),
   consumedAt: faker.date.recent().toISOString(),
   historyId: faker.number.int(),
-  hazardRate: faker.number.int(),
+  hazardRate: faker.number.float({ min: 0, max: 1 }),
   ...overrides,
 });
 
