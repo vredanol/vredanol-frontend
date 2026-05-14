@@ -1,4 +1,6 @@
+import { faker } from '@faker-js/faker';
 import { API_ENDPOINTS, createMockRoute } from '@/shared/api';
+import { createMockMessage } from '@/shared/lib/utils';
 import type { MessageResponse } from '@/shared/types';
 import type {
   GetProductsHistoryResponse,
@@ -14,38 +16,42 @@ export const productsHistoryMockHandlers = [
     method: 'get',
     endpoint: API_ENDPOINTS.ME.HISTORY.PRODUCTS,
     dataFactory: () =>
-      Array.from({ length: 5 }, () => createMockHistoryProduct()),
+      Array.from({ length: faker.number.int({ min: 0, max: 8 }) }, () =>
+        createMockHistoryProduct()
+      ),
     forceError: false,
   }),
   createMockRoute<MessageResponse>({
     method: 'post',
     endpoint: API_ENDPOINTS.ME.HISTORY.PRODUCTS,
-    dataFactory: () => ({ message: 'Products history added successfully' }),
+    dataFactory: () => createMockMessage(),
     forceError: false,
   }),
   createMockRoute<MessageResponse>({
     method: 'post',
     endpoint: API_ENDPOINTS.ME.HISTORY.REPLACE_PRODUCT(':id'),
-    dataFactory: () => ({ message: 'Product history replaced successfully' }),
+    dataFactory: () => createMockMessage(),
     forceError: false,
   }),
   createMockRoute<MessageResponse>({
     method: 'delete',
     endpoint: API_ENDPOINTS.ME.HISTORY.PRODUCTS,
-    dataFactory: () => ({ message: 'Products history deleted successfully' }),
+    dataFactory: () => createMockMessage(),
     forceError: false,
   }),
   createMockRoute<GetScansHistoryResponse>({
     method: 'get',
     endpoint: API_ENDPOINTS.ME.HISTORY.SCANS,
     dataFactory: () =>
-      Array.from({ length: 5 }, () => createMockHistoryProductScan()),
+      Array.from({ length: faker.number.int({ min: 0, max: 8 }) }, () =>
+        createMockHistoryProductScan()
+      ),
     forceError: false,
   }),
   createMockRoute<MessageResponse>({
     method: 'delete',
     endpoint: API_ENDPOINTS.ME.HISTORY.SCANS,
-    dataFactory: () => ({ message: 'Scans history deleted successfully' }),
+    dataFactory: () => createMockMessage(),
     forceError: false,
   }),
 ];

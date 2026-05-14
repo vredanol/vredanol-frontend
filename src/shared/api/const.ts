@@ -46,6 +46,7 @@ export const API_ENDPOINTS = {
         joinPaths(API_SEGMENTS.ME_HISTORY, 'products', String(id), 'replace'),
       SCANS: joinPaths(API_SEGMENTS.ME_HISTORY, 'scans'),
     },
+    ANALYTICS: joinPaths(API_SEGMENTS.ME, 'analytics'),
   },
   USERS: {
     SEARCH: joinPaths(API_SEGMENTS.USERS, 'search'),

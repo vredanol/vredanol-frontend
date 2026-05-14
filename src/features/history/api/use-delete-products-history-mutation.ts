@@ -6,6 +6,7 @@ import type {
   DeleteProductsHistoryResponse,
 } from './history.dto';
 import { PRODUCTS_HISTORY_KEYS } from '@/entities/history';
+import { ANALYTICS_KEYS } from '@/entities/analytics';
 
 export const useDeleteProductsHistoryMutation = ({
   isOptimistic = true,
@@ -57,6 +58,7 @@ export const useDeleteProductsHistoryMutation = ({
       }
     },
     onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ANALYTICS_KEYS.ALL });
       if (!isOptimistic) {
         invalidateCache();
       }

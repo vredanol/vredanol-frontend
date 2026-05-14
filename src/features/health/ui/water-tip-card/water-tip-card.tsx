@@ -49,20 +49,18 @@ export const WaterTipCard = ({ ...props }: WaterTipCardProps) => {
         ) : (
           <Skeleton className="h-5 w-18" />
         )}
-        {displayValue !== undefined ? (
-          <div className="z-1 flex items-center justify-between gap-2">
-            <span className="text-background text-xs">Добавить 100 мл</span>
-            <Button
-              variant="white"
-              size="icon-2sm"
-              className="text-[#65AEFF]"
-              onClick={handleAddWater}>
-              <Plus className="stroke-3" />
-            </Button>
-          </div>
-        ) : (
-          <Skeleton className="h-6 w-full" />
-        )}
+
+        <div className="z-1 flex items-center justify-between gap-2">
+          <span className="text-background text-xs">Добавить 100 мл</span>
+          <Button
+            disabled={displayValue === undefined}
+            variant="white"
+            size="icon-2sm"
+            className="text-[#65AEFF]"
+            onClick={handleAddWater}>
+            <Plus className="stroke-3" />
+          </Button>
+        </div>
       </div>
     </HealthTipCard>
   );

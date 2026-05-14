@@ -21,7 +21,7 @@ export const ProductRisks = ({
         renderItem={(risk) => (
           <div className="card">
             <div className="flex items-center gap-7">
-              <CircleAlert className="text-accent-destructive size-10" />
+              <CircleAlert className="text-destructive size-10" />
               <p className="text-sm">{risk}</p>
             </div>
           </div>

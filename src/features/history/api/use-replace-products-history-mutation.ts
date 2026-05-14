@@ -7,6 +7,7 @@ import type {
 } from './history.dto';
 import { PRODUCTS_HISTORY_KEYS } from '@/entities/history';
 import type { HistoryProduct } from '../types';
+import { ANALYTICS_KEYS } from '@/entities/analytics';
 
 type ReplaceProductsMutationVars = {
   replaceWith: ReplaceProductsHistoryRequest;
@@ -65,6 +66,9 @@ export const useReplaceProductsHistoryMutation = () => {
           queryClient.setQueryData(queryKey, oldData);
         });
       }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ANALYTICS_KEYS.ALL });
     },
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: PRODUCTS_HISTORY_KEYS.ALL });

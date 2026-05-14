@@ -3,6 +3,6 @@ import type { Nutritions } from '@/shared/types';
 
 export type DayNutritionsCardProps = Omit<ButtonProps, 'children'> & {
   nutritions: Nutritions;
-  date: string;
+  dateKey: string;
   isActive?: boolean;
 };

@@ -6,14 +6,14 @@ import { NUTRITIONS_LABELS } from './day-nutritions-card.const';
 
 export const DayNutritionsCard = ({
   className,
-  date,
+  dateKey,
   nutritions,
   isActive,
   ...props
 }: DayNutritionsCardProps) => {
   const formattedDate = new Intl.DateTimeFormat('ru', {
     weekday: 'short',
-  }).format(new Date(date));
+  }).format(new Date(dateKey));
 
   return (
     <Button

@@ -30,7 +30,7 @@ export const authMockHandlers = [
   createMockRoute<LogoutResponse>({
     method: 'post',
     endpoint: API_ENDPOINTS.AUTH.LOGOUT,
-    dataFactory: () => createMockMessage('Logged out'),
+    dataFactory: () => createMockMessage(),
     forceError: false,
   }),
 
@@ -44,28 +44,28 @@ export const authMockHandlers = [
   createMockRoute<ForgotPasswordResponse>({
     method: 'post',
     endpoint: API_ENDPOINTS.PASSWORD.FORGOT,
-    dataFactory: () => createMockMessage('Password reset email sent'),
+    dataFactory: () => createMockMessage(),
     forceError: false,
   }),
 
   createMockRoute<PasswordResendVerifyCodeResponse>({
     method: 'post',
     endpoint: API_ENDPOINTS.PASSWORD.RESEND_CODE,
-    dataFactory: () => createMockMessage('Code resent'),
+    dataFactory: () => createMockMessage(),
     forceError: false,
   }),
 
   createMockRoute<PasswordVerifyCodeResponse>({
     method: 'post',
     endpoint: API_ENDPOINTS.PASSWORD.VERIFY_CODE,
-    dataFactory: () => createMockMessage('Code verified'),
+    dataFactory: () => createMockMessage(),
     forceError: false,
   }),
 
   createMockRoute<ResetPasswordResponse>({
     method: 'post',
     endpoint: API_ENDPOINTS.PASSWORD.RESET,
-    dataFactory: () => createMockMessage('Password reset success'),
+    dataFactory: () => createMockMessage(),
     forceError: false,
   }),
 ];

@@ -16,6 +16,13 @@ import { NavBar } from '@/widgets/nav-bar';
 
 export const ProductsHistoryIdleView = () => {
   const { data: productsHistory } = useProductsHistoryQuery();
+  console.log(
+    'productsHistory',
+    productsHistory?.map((item) => ({
+      consumedAt: item.consumedAt,
+      name: item.name,
+    }))
+  );
 
   const { groups, setSearchValue } = useFilteredHistoryGroups(
     productsHistory,

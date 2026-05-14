@@ -20,6 +20,11 @@ export const useProductsHistoryActions = () => {
   };
 
   const startDeleteGroupProducts = (group: GroupedByDate<HistoryProduct>) => {
+    if (group.items.length === 0) {
+      toast.error('История пуста');
+      return;
+    }
+
     navigate({
       to: '/history',
       search: (prev: any) => ({

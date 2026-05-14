@@ -44,10 +44,6 @@ export const ProductsHistoryGroup = <T extends AnyHistoryProduct>({
     filteredItems = filterProducts(items, filters);
   }
 
-  if (filteredItems.length === 0) {
-    return <NoData description="В этот день вы еще ничего не ели" />;
-  }
-
   return (
     <section {...props}>
       <div className="flex items-center justify-between gap-4">
@@ -57,13 +53,17 @@ export const ProductsHistoryGroup = <T extends AnyHistoryProduct>({
         {renderGroupActions?.(group)}
       </div>
       {subtitle}
-      <ul className="mt-4 flex flex-col gap-5">
-        {filteredItems.map((product) => {
-          const id =
-            'historyId' in product ? product.historyId : product.scanId;
-          return <li key={id}>{renderItem(product)}</li>;
-        })}
-      </ul>
+      {filteredItems.length !== 0 ? (
+        <ul className="mt-4 flex flex-col gap-5">
+          {filteredItems.map((product) => {
+            const id =
+              'historyId' in product ? product.historyId : product.scanId;
+            return <li key={id}>{renderItem(product)}</li>;
+          })}
+        </ul>
+      ) : (
+        <NoData description="В этот день вы еще ничего не ели" />
+      )}
     </section>
   );
 };

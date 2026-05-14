@@ -1,3 +1,4 @@
+import { faker } from '@faker-js/faker';
 import { createMockMessage } from '@/shared/lib/utils';
 import { API_ENDPOINTS, createMockRoute } from '@/shared/api';
 import {
@@ -24,13 +25,16 @@ export const userMockHandlers = [
   createMockRoute<MeChangeInfoResponse>({
     method: 'patch',
     endpoint: API_ENDPOINTS.ME.CHANGE_INFO,
-    dataFactory: () => createMockMessage('User info changed successfully'),
+    dataFactory: () => createMockMessage(),
     forceError: false,
   }),
   createMockRoute<SearchUsersResponse>({
     method: 'get',
     endpoint: API_ENDPOINTS.USERS.SEARCH,
-    dataFactory: () => Array.from({ length: 5 }, () => createMockUserForList()),
+    dataFactory: () =>
+      Array.from({ length: faker.number.int({ min: 0, max: 8 }) }, () =>
+        createMockUserForList()
+      ),
     forceError: false,
   }),
   createMockRoute<GetUserProfileResponse>({
@@ -57,7 +61,10 @@ export const userMockHandlers = [
   createMockRoute<GetFriendsResponse>({
     method: 'get',
     endpoint: API_ENDPOINTS.ME.FRIENDS,
-    dataFactory: () => Array.from({ length: 5 }, () => createMockUserForList()),
+    dataFactory: () =>
+      Array.from({ length: faker.number.int({ min: 0, max: 8 }) }, () =>
+        createMockUserForList()
+      ),
     forceError: false,
   }),
   createMockRoute<FriendshipResponse>({

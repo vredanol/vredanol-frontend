@@ -6,6 +6,7 @@ import type {
   GetScansHistoryResponse,
 } from './history.dto';
 import { PRODUCTS_HISTORY_KEYS, SCANS_HISTORY_KEYS } from '@/entities/history';
+import { ANALYTICS_KEYS } from '@/entities/analytics';
 
 export const useAddProductsHistoryMutation = () => {
   const queryClient = useQueryClient();
@@ -53,6 +54,7 @@ export const useAddProductsHistoryMutation = () => {
       }
     },
     onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ANALYTICS_KEYS.ALL });
       queryClient.removeQueries({ queryKey: PRODUCTS_HISTORY_KEYS.ALL });
     },
     onSettled: () => {

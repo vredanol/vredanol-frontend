@@ -7,6 +7,7 @@ export const ExpandableCard = ({
   title,
   description,
   className,
+  icon,
   ...props
 }: ExpandableCardProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -33,10 +34,13 @@ export const ExpandableCard = ({
       }}
       {...props}>
       <div className="flex items-center justify-between gap-4">
-        <h3 className="text-lg font-semibold">{title}</h3>
+        <h3 className="flex min-w-0 items-center gap-2 text-lg font-semibold">
+          <span className="shrink-0">{icon}</span>
+          <span className="truncate">{title}</span>
+        </h3>
         <ChevronDown
           className={cn(
-            'text-primary size-7 transition-transform duration-300',
+            'text-primary size-7 shrink-0 transition-transform duration-300',
             isExpanded && 'rotate-180'
           )}
         />
