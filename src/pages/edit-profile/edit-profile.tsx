@@ -166,8 +166,6 @@ export const EditProfile = () => {
               disabled={isDisabled}
             />
           </div>
-
-          {/* //! TODO: пол, активность, заболев. заболев в регистер еще */}
         </div>
       </GeneralLayout>
     </FormProvider>

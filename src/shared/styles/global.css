@@ -27,6 +27,10 @@
     transition: background-color 9999s ease-in-out 0s !important;
     -webkit-text-fill-color: hsl(var(--foreground)) !important;
   }
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    @apply appearance-none;
+  }
 }
 
 @utility title {

@@ -1,58 +1,56 @@
 @reference "@/shared/styles/index.css";
 
-@layer components {
-  .wrapper {
-    @apply relative mt-3 block w-full;
+.wrapper {
+  @apply relative mt-3 block w-full;
 
-    --current-border-gradient: var(--foreground);
+  --current-border-gradient: var(--foreground);
 
-    &.disabled {
-      @apply opacity-50;
-    }
+  &.disabled {
+    @apply opacity-50;
   }
+}
 
-  .wrapper:focus-within {
-    --current-border-gradient: var(--grad-green);
-  }
+.wrapper:focus-within {
+  --current-border-gradient: var(--grad-green);
+}
 
-  .wrapper[aria-invalid='true'] {
-    --current-border-gradient: var(--grad-red);
-
-    .eraserLabel {
-      @apply text-destructive;
-    }
-  }
-
-  .wrapper::before {
-    @apply pointer-events-none absolute inset-0 rounded-md p-0.5 content-[''];
-
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-
-    background: var(--current-border-gradient);
-  }
+.wrapper[aria-invalid='true'] {
+  --current-border-gradient: var(--grad-red);
 
   .eraserLabel {
-    @apply bg-accent-background text-primary pointer-events-none absolute -top-3 left-4 z-1 px-1 font-semibold;
+    @apply text-destructive;
   }
+}
 
-  .passwordToggleButton {
-    @apply text-primary hover:text-primary/90 absolute top-1/2 right-4 -translate-y-1/2 items-center justify-center rounded-2xl;
-    @apply focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none;
-  }
+.wrapper::before {
+  @apply pointer-events-none absolute inset-0 rounded-md p-0.5 content-[''];
 
-  .unit {
-    @apply text-muted absolute top-1/2 right-4 -translate-y-1/2;
-  }
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
 
-  .inputPassword {
-    @apply pr-12!;
+  background: var(--current-border-gradient);
+}
 
-    & > svg {
-      @apply size-6;
-    }
+.eraserLabel {
+  @apply bg-accent-background text-primary pointer-events-none absolute -top-3 left-4 z-1 px-1 font-semibold;
+}
+
+.passwordToggleButton {
+  @apply text-primary hover:text-primary/90 absolute top-1/2 right-4 -translate-y-1/2 items-center justify-center rounded-2xl;
+  @apply focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none;
+}
+
+.unit {
+  @apply text-muted absolute top-1/2 right-4 -translate-y-1/2;
+}
+
+.inputPassword {
+  @apply pr-12!;
+
+  & > svg {
+    @apply size-6;
   }
 }

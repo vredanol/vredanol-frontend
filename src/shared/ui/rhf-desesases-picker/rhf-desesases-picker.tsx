@@ -29,13 +29,13 @@ export const RHFDesesasesPicker = <T extends FieldValues>({
       name={name}
       control={control}
       render={({ field }) => {
-        const selectedDiseases = (field.value || []) as number[];
+        const selectedDiseases = (field.value ?? []) as number[];
 
         return (
           <Combobox
             items={DESEASES_FOR_SELECT}
             multiple
-            value={field.value}
+            value={selectedDiseases}
             onValueChange={field.onChange}
             disabled={disabled}
             {...props}>

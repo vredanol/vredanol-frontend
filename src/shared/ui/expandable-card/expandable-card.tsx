@@ -35,8 +35,8 @@ export const ExpandableCard = ({
       {...props}>
       <div className="flex items-center justify-between gap-4">
         <h3 className="flex min-w-0 items-center gap-2 text-lg font-semibold">
-          <span className="shrink-0">{icon}</span>
-          <span className="truncate">{title}</span>
+          {icon && <span className="shrink-0">{icon}</span>}
+          {title && <span className="truncate">{title}</span>}
         </h3>
         <ChevronDown
           className={cn(

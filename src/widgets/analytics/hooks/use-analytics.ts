@@ -64,10 +64,13 @@ export const useAnalytics = () => {
     'consumedAt'
   );
 
-  const currentHistoryGroup = activeGroup || {
-    date: historyDateKey,
-    items: [],
-  };
+  const currentHistoryGroup =
+    activeGroup || !productsHistory
+      ? activeGroup
+      : {
+          date: historyDateKey,
+          items: [],
+        };
 
   const getWeekDaysMetrics = (groupsList?: GroupedByDate<HistoryProduct>[]) => {
     if (tab !== 'week' || !groupsList) return null;

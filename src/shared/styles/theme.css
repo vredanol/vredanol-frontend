@@ -96,16 +96,3 @@
   );
   --grad-red: linear-gradient(to right, #b22424 7%, #e66b6b 46%, #e7e18b 100%);
 }
-
-@layer utilities {
-  .border-grad-green {
-    --current-border-gradient: var(--gradient-green) !important;
-  }
-  .border-grad-red {
-    --current-border-gradient: var(--gradient-red) !important;
-  }
-  input[type='number']::-webkit-inner-spin-button,
-  input[type='number']::-webkit-outer-spin-button {
-    @apply appearance-none;
-  }
-}
