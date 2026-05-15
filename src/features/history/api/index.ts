@@ -8,6 +8,7 @@ export {
   type DeleteProductsHistoryRequest,
   type DeleteProductsHistoryResponse,
   type GetScansHistoryResponse,
+  type GetScansHistoryParams,
   type DeleteScansHistoryRequest,
   type DeleteScansHistoryResponse,
 } from './history.dto';

@@ -19,7 +19,10 @@ const routeApi = getRouteApi('/_protected/history');
 export const ScansHistoryDeleteView = () => {
   const { date } = routeApi.useSearch();
   const navigate = routeApi.useNavigate();
-  const { data: scansHistory } = useScansHistoryQuery();
+  const { data: scansHistory } = useScansHistoryQuery({
+    from: '',
+    to: '',
+  });
   const [searchValue, setSearchValue] = useState('');
   const router = useRouter();
 

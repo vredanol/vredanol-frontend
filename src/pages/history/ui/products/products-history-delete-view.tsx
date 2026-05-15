@@ -18,7 +18,10 @@ const routeApi = getRouteApi('/_protected/history');
 export const ProductsHistoryDeleteView = () => {
   const { date } = routeApi.useSearch();
   const navigate = routeApi.useNavigate();
-  const { data: productsHistory } = useProductsHistoryQuery();
+  const { data: productsHistory } = useProductsHistoryQuery({
+    from: '',
+    to: '',
+  });
   const [searchValue, setSearchValue] = useState('');
   const router = useRouter();
 

@@ -41,6 +41,7 @@ export const RHFInput = <T extends FieldValues>({
             inputMode={onlyNumbers ? 'numeric' : undefined}
             pattern={onlyNumbers ? '[0-9]*' : undefined}
             onChange={(event) => {
+              console.log(event.target.value);
               if (onlyNumbers) {
                 const cleanValue = event.target.value.replace(/\D/g, '');
                 const numberValue = cleanValue === '' ? '' : Number(cleanValue);

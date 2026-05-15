@@ -24,12 +24,10 @@ export const apiClient = async <T>(
     const searchParams = new URLSearchParams();
 
     Object.entries(params).forEach(([key, value]) => {
-      if (value) {
-        if (Array.isArray(value)) {
-          value.forEach((val) => searchParams.append(key, String(val)));
-        } else {
-          searchParams.append(key, String(value));
-        }
+      if (Array.isArray(value)) {
+        value.forEach((val) => searchParams.append(key, String(val)));
+      } else {
+        searchParams.append(key, String(value));
       }
     });
 

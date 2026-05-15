@@ -5,6 +5,7 @@ import { excludedProductsMockHandlers } from '@/features/excluded-products';
 import { productsHistoryMockHandlers } from '@/features/history';
 import { waterMockHandlers } from '@/features/health';
 import { analyticsMockHandlers } from '@/features/analytics';
+import { scanMockHandlers } from '@/features/scan';
 
 export const mockHandlers = [
   ...authMockHandlers,
@@ -14,4 +15,5 @@ export const mockHandlers = [
   ...productsHistoryMockHandlers,
   ...waterMockHandlers,
   ...analyticsMockHandlers,
+  ...scanMockHandlers,
 ];

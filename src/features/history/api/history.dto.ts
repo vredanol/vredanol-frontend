@@ -6,7 +6,6 @@ export type GetProductsHistoryParams = {
   from?: string;
   to?: string;
 };
-
 export type GetProductsHistoryResponse = HistoryProduct[];
 
 // POST /me/history/products
@@ -34,6 +33,10 @@ export type DeleteProductsHistoryRequest = number[];
 export type DeleteProductsHistoryResponse = MessageResponse;
 
 // GET /me/history/scans
+export type GetScansHistoryParams = {
+  from?: string;
+  to?: string;
+};
 export type GetScansHistoryResponse = HistoryProductScan[];
 
 // DELETE /me/history/scans

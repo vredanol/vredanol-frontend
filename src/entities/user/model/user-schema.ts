@@ -1,4 +1,5 @@
 import { emailSchema } from '@/shared/lib/validation';
+import { format } from 'date-fns';
 import { z } from 'zod';
 
 export const achievementSchema = z.object({
@@ -10,7 +11,12 @@ export const userSchema = z.object({
   id: z.number(),
   nickname: z.string(),
   email: emailSchema,
-  birthdate: z.string().date(),
+  birthdate: z
+    .string()
+    .date()
+    .refine((val) => val <= format(new Date(), 'yyyy-MM-dd'), {
+      message: 'Некорректная дата рождения',
+    }),
   diseases: z.array(z.number()),
   height: z.number(),
   weight: z.number(),

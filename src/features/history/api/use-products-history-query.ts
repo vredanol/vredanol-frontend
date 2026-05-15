@@ -9,9 +9,9 @@ import {
   PRODUCTS_HISTORY_KEYS,
 } from '@/entities/history';
 
-export const useProductsHistoryQuery = (params?: GetProductsHistoryParams) => {
+export const useProductsHistoryQuery = (params: GetProductsHistoryParams) => {
   return useQuery({
-    queryKey: PRODUCTS_HISTORY_KEYS.ME(params?.from, params?.to),
+    queryKey: PRODUCTS_HISTORY_KEYS.ME(params.from, params.to),
     queryFn: async () => {
       const response = await apiClient<GetProductsHistoryResponse>(
         API_ENDPOINTS.ME.HISTORY.PRODUCTS,

@@ -15,7 +15,10 @@ import {
 import { NavBar } from '@/widgets/nav-bar';
 
 export const ProductsHistoryIdleView = () => {
-  const { data: productsHistory } = useProductsHistoryQuery();
+  const { data: productsHistory } = useProductsHistoryQuery({
+    from: '',
+    to: '',
+  });
   console.log(
     'productsHistory',
     productsHistory?.map((item) => ({

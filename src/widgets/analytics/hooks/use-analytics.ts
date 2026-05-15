@@ -29,10 +29,13 @@ export const useAnalytics = () => {
   });
 
   const { data: analyticsDetails } = useAnalyticsQuery({
-    from: start,
-    to: end,
+    from: start || '',
+    to: end || '',
   });
-  const { data: productsHistory } = useProductsHistoryQuery();
+  const { data: productsHistory } = useProductsHistoryQuery({
+    from: '',
+    to: '',
+  });
 
   useEffect(() => {
     if (tab === 'custom' && !customFromKey && !customToKey) {

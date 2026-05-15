@@ -15,7 +15,10 @@ const routeApi = getRouteApi('/_protected/history');
 export const ProductsHistoryReplaceView = () => {
   const { targetId } = routeApi.useSearch();
   const navigate = routeApi.useNavigate();
-  const { data: productsHistory } = useProductsHistoryQuery();
+  const { data: productsHistory } = useProductsHistoryQuery({
+    from: '',
+    to: '',
+  });
   const router = useRouter();
 
   const onBack = () => {

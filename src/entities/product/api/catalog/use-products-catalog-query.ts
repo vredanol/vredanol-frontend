@@ -7,6 +7,8 @@ import type {
 } from './catalog.dto';
 
 export const useProductsCatalogQuery = (params: GetProductsCatalogParams) => {
+  console.log(params);
+
   return useQuery({
     queryKey: PRODUCTS_KEYS.CATALOG(params.name),
     queryFn: async () => {

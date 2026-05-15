@@ -20,7 +20,10 @@ import { NavBar } from '@/widgets/nav-bar';
 
 export const ScansHistoryIdleView = () => {
   const navigate = useNavigate({ from: '/history' });
-  const { data: scansHistory } = useScansHistoryQuery();
+  const { data: scansHistory } = useScansHistoryQuery({
+    from: '',
+    to: '',
+  });
 
   const { groups, setSearchValue } = useFilteredHistoryGroups(
     scansHistory,

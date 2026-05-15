@@ -12,6 +12,7 @@ export {
   useReplaceProductsHistoryMutation,
   useDeleteProductsHistoryMutation,
   type GetScansHistoryResponse,
+  type GetScansHistoryParams,
   type DeleteScansHistoryRequest,
   type DeleteScansHistoryResponse,
   useScansHistoryQuery,

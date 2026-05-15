@@ -20,7 +20,10 @@ const routeApi = getRouteApi('/_protected/history');
 export const ScansHistoryAddView = () => {
   const { date } = routeApi.useSearch();
   const navigate = routeApi.useNavigate();
-  const { data: scansHistory } = useScansHistoryQuery();
+  const { data: scansHistory } = useScansHistoryQuery({
+    from: '',
+    to: '',
+  });
   const { updateDraftItem } = useProductsHistoryDraftStore();
   const router = useRouter();
   const [searchValue, setSearchValue] = useState('');
