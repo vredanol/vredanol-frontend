@@ -15,7 +15,8 @@
     "stylelint:fix": "stylelint \"./src/**/*.css\" --fix && pnpm format",
     "commit": "cz",
     "prepare": "husky",
-    "gen": "plop"
+    "gen": "plop",
+    "tunnel": "ssh -p 443 -R0:localhost:5173 a.pinggy.io"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx}": [
@@ -48,6 +49,7 @@
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "embla-carousel-react": "^8.6.0",
+    "html5-qrcode": "^2.3.8",
     "input-otp": "^1.4.2",
     "lodash-es": "^4.18.1",
     "lucide-react": "^1.8.0",

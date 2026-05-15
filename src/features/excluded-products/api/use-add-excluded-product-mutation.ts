@@ -41,7 +41,7 @@ export const useAddExcludedProductMutation = () => {
       );
       queryClient.setQueryData(
         EXCLUDED_PRODUCTS_KEYS.ME(),
-        (draft: GetExcludedProductsResponse | undefined) => {
+        (draft?: GetExcludedProductsResponse) => {
           if (!draft) return draft;
 
           return [productToAdd, ...draft];
@@ -56,7 +56,7 @@ export const useAddExcludedProductMutation = () => {
       );
       queryClient.setQueryData(
         PRODUCTS_KEYS.DETAILS(productToAdd.id),
-        (draft: GetProductsDetailsResponse | undefined) => {
+        (draft?: GetProductsDetailsResponse) => {
           if (!draft) return draft;
 
           return { ...draft, isExcluded: true };

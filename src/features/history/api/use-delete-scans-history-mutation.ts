@@ -40,7 +40,7 @@ export const useDeleteScansHistoryMutation = ({
 
       queryClient.setQueriesData(
         { queryKey: SCANS_HISTORY_KEYS.ALL },
-        (draft: GetScansHistoryResponse | undefined) => {
+        (draft?: GetScansHistoryResponse) => {
           if (!draft) return draft;
 
           return draft.filter((item) => !deletedIds.includes(item.scanId));

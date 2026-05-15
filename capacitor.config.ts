@@ -5,7 +5,7 @@ const config: CapacitorConfig = {
   appName: 'ВредаНоль',
   webDir: 'dist',
   server: {
-    url: 'http://192.168.x.x:3000', // локальный IP в Wi-Fi сети
+    url: 'http://192.168.56.1:5173', // локальный IP в Wi-Fi сети
     cleartext: true,
   },
 };

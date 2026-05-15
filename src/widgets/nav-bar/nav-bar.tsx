@@ -30,8 +30,16 @@ export const NavBar = ({ className, ...props }: NavBarProps) => {
 
   return (
     <nav {...props} className={cn('flex h-20.5 gap-3', className)}>
-      <Button asChild variant="primary" size="icon-xxl">
-        <Link to="/">
+      <Button
+        asChild
+        variant="primary"
+        size="icon-xxl"
+        aria-selected={isActive('/scan')}
+        aria-label={'Сканирование'}
+        className={cn('shadow-md', {
+          'bg-background text-primary': isActive('/scan'),
+        })}>
+        <Link to="/scan">
           <Scan className="size-11" />
         </Link>
       </Button>

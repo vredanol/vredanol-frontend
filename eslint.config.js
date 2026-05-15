@@ -99,6 +99,7 @@ const eslintConfig = [
       'src/shared/ui/kit/**/*.*',
       'node_modules/**',
       'dist/**',
+      'android/**',
       'build/**',
       'src/app/routeTree.gen.ts',
       'public/mockServiceWorker.js',

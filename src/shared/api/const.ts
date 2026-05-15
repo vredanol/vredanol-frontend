@@ -16,6 +16,7 @@ const API_SEGMENTS = {
   ME_HISTORY: 'me/history',
   WATER: 'water',
   PRODUCTS: 'products',
+  SCAN: 'scan',
 } as const;
 
 export const API_ENDPOINTS = {
@@ -59,5 +60,9 @@ export const API_ENDPOINTS = {
     CATALOG: joinPaths(API_SEGMENTS.PRODUCTS, 'catalog'),
     DETAILS: (id: string | number) =>
       joinPaths(API_SEGMENTS.PRODUCTS, 'details', String(id)),
+  },
+  SCAN: {
+    INDEX: API_SEGMENTS.SCAN,
+    RECOGNIZE: joinPaths(API_SEGMENTS.SCAN, 'recognize'),
   },
 } as const;

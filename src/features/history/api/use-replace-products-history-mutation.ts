@@ -41,7 +41,7 @@ export const useReplaceProductsHistoryMutation = () => {
 
       queryClient.setQueriesData(
         { queryKey: PRODUCTS_HISTORY_KEYS.ALL },
-        (draft: GetProductsHistoryResponse | undefined) => {
+        (draft?: GetProductsHistoryResponse) => {
           if (!draft) return draft;
 
           if (replaceWith === null) {

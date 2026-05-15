@@ -41,7 +41,7 @@ export const useDeleteProductsHistoryMutation = ({
 
       queryClient.setQueriesData(
         { queryKey: PRODUCTS_HISTORY_KEYS.ALL },
-        (draft: GetProductsHistoryResponse | undefined) => {
+        (draft?: GetProductsHistoryResponse) => {
           if (!draft) return draft;
 
           return draft.filter((item) => !deletedIds.includes(item.historyId));
