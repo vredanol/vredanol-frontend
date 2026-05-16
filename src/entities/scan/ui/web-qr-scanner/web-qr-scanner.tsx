@@ -66,7 +66,7 @@ export const WebQrScanner = ({
     <div {...props}>
       <div className="text-background relative aspect-square w-full overflow-hidden">
         <div id="food-barcode-reader" className="aspect-square w-full" />
-        <ScannerAngles />
+        <ScannerAngles /> // TODO надо всегда показывать
       </div>
     </div>
   );

@@ -10,7 +10,7 @@ import { BackButton, GeneralLayout } from '@/shared/ui';
 import { Button, toast } from '@/shared/ui/kit';
 import { NavBar } from '@/widgets/nav-bar';
 
-const routeApi = getRouteApi('/_protected/history');
+const routeApi = getRouteApi('/_protected/history/');
 
 export const ProductsHistoryReplaceView = () => {
   const { targetId } = routeApi.useSearch();

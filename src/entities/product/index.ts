@@ -16,6 +16,6 @@ export {
   type GetProductsDetailsResponse,
   useProductDetailsQuery,
 } from './api';
-export { ExcludeProductCard } from './ui';
+export { ExcludeProductCard, ProductCard } from './ui';
 export { PRODUCT_EXCLUDE_REASONS, PRODUCT_UNIT_SETTINGS } from './const';
 export { filterProducts } from './lib';

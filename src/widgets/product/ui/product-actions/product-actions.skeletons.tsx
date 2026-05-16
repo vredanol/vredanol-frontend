@@ -7,7 +7,7 @@ export const ProductActionsSkeletons = ({
 }: React.HTMLAttributes<HTMLDivElement>) => {
   return (
     <div className={cn('flex flex-col gap-2', className)} {...props}>
-      <div className="flex gap-4">
+      <div className="flex gap-2">
         <Skeleton className="h-12.5 grow-3" />
         <Skeleton className="h-12.5 grow-2" />
       </div>

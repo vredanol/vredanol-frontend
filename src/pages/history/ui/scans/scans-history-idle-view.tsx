@@ -19,7 +19,7 @@ import { toast } from '@/shared/ui/kit';
 import { NavBar } from '@/widgets/nav-bar';
 
 export const ScansHistoryIdleView = () => {
-  const navigate = useNavigate({ from: '/history' });
+  const navigate = useNavigate({ from: '/history/' });
   const { data: scansHistory } = useScansHistoryQuery({
     from: '',
     to: '',

@@ -20,3 +20,5 @@ export { ImageWithFallback } from './image-with-fallback';
 export { ExpandableCard } from './expandable-card';
 export { DraggableCarousel } from './draggable-carousel';
 export { ScannerAngles } from './scanner-angles';
+export { InputLabel } from './input-label';
+export { FeedbackDialog } from './feedback-dialog';

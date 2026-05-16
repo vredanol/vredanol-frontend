@@ -13,7 +13,7 @@ const searchSchema = z.object({
   targetId: z.number().optional(),
 });
 
-export const Route = createFileRoute('/_protected/history')({
+export const Route = createFileRoute('/_protected/history/')({
   component: History,
   validateSearch: searchSchema,
 });

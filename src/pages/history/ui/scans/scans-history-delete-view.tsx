@@ -14,7 +14,7 @@ import { BackButton, GeneralLayout, SearchInput } from '@/shared/ui';
 import { Button, toast } from '@/shared/ui/kit';
 import { NavBar } from '@/widgets/nav-bar';
 
-const routeApi = getRouteApi('/_protected/history');
+const routeApi = getRouteApi('/_protected/history/');
 
 export const ScansHistoryDeleteView = () => {
   const { date } = routeApi.useSearch();

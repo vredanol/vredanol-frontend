@@ -9,7 +9,7 @@ const searchSchema = z.object({
   customToKey: z.string().optional(), // if tab === custom
 });
 
-export const Route = createFileRoute('/_protected/analytics')({
+export const Route = createFileRoute('/_protected/analytics/')({
   component: Analytics,
   validateSearch: searchSchema,
 });

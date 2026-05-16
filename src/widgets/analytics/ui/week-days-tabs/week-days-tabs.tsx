@@ -4,7 +4,7 @@ import { DayNutritionsCard } from '@/features/analytics';
 import { useAnalytics } from '../../hooks';
 import { getRouteApi } from '@tanstack/react-router';
 
-const routeApi = getRouteApi('/_protected/analytics');
+const routeApi = getRouteApi('/_protected/analytics/');
 
 export interface WeekDaysTabsProps extends Omit<
   React.ComponentProps<typeof DraggableCarousel>,

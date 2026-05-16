@@ -60,7 +60,7 @@ export const NavBar = ({ className, ...props }: NavBarProps) => {
                   }
                 )}>
                 {icon}
-                <span className="text-sm font-semibold max-[362px]:hidden">
+                <span className="text-sm font-semibold max-[352px]:hidden">
                   {title}
                 </span>
               </Link>

@@ -9,7 +9,7 @@ import { NavBar } from '@/widgets/nav-bar';
 import { Tableware } from '@/shared/assets/svg';
 import { updateDateWithTime } from '@/shared/lib/utils';
 
-const routeApi = getRouteApi('/_protected/history');
+const routeApi = getRouteApi('/_protected/history/');
 
 export const ProductsHistoryAddView = () => {
   const { date } = routeApi.useSearch();

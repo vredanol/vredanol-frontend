@@ -51,8 +51,6 @@ export const getDateBoundaries = ({
       break;
     }
   }
-  console.log(start?.toISOString());
-  console.log(end?.toISOString());
 
   return { start: start?.toISOString(), end: end?.toISOString() };
 };

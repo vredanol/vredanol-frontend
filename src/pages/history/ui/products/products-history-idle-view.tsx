@@ -19,13 +19,6 @@ export const ProductsHistoryIdleView = () => {
     from: '',
     to: '',
   });
-  console.log(
-    'productsHistory',
-    productsHistory?.map((item) => ({
-      consumedAt: item.consumedAt,
-      name: item.name,
-    }))
-  );
 
   const { groups, setSearchValue } = useFilteredHistoryGroups(
     productsHistory,

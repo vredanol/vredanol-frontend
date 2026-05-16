@@ -66,6 +66,7 @@ export {
   InputGroupTextarea,
 } from './input-group';
 export {
+  type DialogProps,
   Dialog,
   DialogClose,
   DialogContent,

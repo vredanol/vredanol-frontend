@@ -14,7 +14,7 @@ import { getRouteApi } from '@tanstack/react-router';
 import { eachDayOfInterval, format } from 'date-fns';
 import { useEffect } from 'react';
 
-const routeApi = getRouteApi('/_protected/analytics');
+const routeApi = getRouteApi('/_protected/analytics/');
 
 export const useAnalytics = () => {
   const navigate = routeApi.useNavigate();

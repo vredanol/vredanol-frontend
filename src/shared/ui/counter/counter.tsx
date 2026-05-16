@@ -1,7 +1,7 @@
 import { Minus, Plus } from 'lucide-react';
 import { Button, type ButtonProps } from '../kit';
 import { cn } from '../../lib/utils';
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useState } from 'react';
 import type { CounterProps } from './counter.types';
 
 type CounterContextValue = {
@@ -44,10 +44,6 @@ export const Counter = ({
 }: RootCounterProps) => {
   const [localValue, setLocalValue] = useState<string | number | ''>(value);
 
-  useEffect(() => {
-    setLocalValue(value);
-  }, [value]);
-
   const validateValue = (target: number) => {
     return Math.max(Math.min(target, max), min);
   };
@@ -56,8 +52,8 @@ export const Counter = ({
     const numberValue = Number(target);
 
     if (target === '' || Number.isNaN(numberValue)) {
-      setLocalValue('');
       onValueChange(0);
+      setLocalValue('');
       return;
     }
 
@@ -141,6 +137,7 @@ const Increment = ({ className, children, ...props }: ButtonProps) => {
 const Input = ({ className, ...props }: React.ComponentProps<'input'>) => {
   const { localValue, handleChange, handleBlur, handleFocus, max, disabled } =
     useCounter();
+
   return (
     <input
       disabled={disabled}

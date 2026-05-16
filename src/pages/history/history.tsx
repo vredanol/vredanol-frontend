@@ -9,7 +9,7 @@ import {
   ScansHistoryAddView,
 } from './ui';
 
-const routeApi = getRouteApi('/_protected/history');
+const routeApi = getRouteApi('/_protected/history/');
 
 export const History = () => {
   const { tab = 'products', action } = routeApi.useSearch();

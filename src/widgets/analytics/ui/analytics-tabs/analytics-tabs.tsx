@@ -7,7 +7,7 @@ import { getRouteApi } from '@tanstack/react-router';
 import React from 'react';
 import { format } from 'date-fns';
 
-const routeApi = getRouteApi('/_protected/analytics');
+const routeApi = getRouteApi('/_protected/analytics/');
 
 export interface AnalyticsTabsProps extends Omit<
   React.ComponentProps<typeof TabItems>,

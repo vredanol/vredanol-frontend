@@ -1,10 +1,10 @@
 import { useNavigate, getRouteApi } from '@tanstack/react-router';
 import { TabItems } from '@/shared/ui';
 
-const routeApi = getRouteApi('/_protected/history');
+const routeApi = getRouteApi('/_protected/history/');
 
 export const HistoryTabItems = () => {
-  const navigate = useNavigate({ from: '/history' });
+  const navigate = useNavigate({ from: '/history/' });
   const { tab } = routeApi.useSearch();
 
   return (

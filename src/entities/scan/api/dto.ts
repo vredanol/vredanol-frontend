@@ -3,9 +3,9 @@ import type { ProductScan } from '@/entities/product';
 export type ProductScanResult = (ProductScan & { description: string }) | null;
 
 export type ScanRequest = {
-  id: string;
+  id: number;
 };
 
 export type ScanRecognizeRequest = {
-  qrCode: string;
+  image: File;
 };
