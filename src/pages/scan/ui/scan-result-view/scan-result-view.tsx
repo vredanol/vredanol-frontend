@@ -81,7 +81,7 @@ export const ScanResultView = () => {
     <GeneralLayout
       className="p-0"
       contentCn="px-0 pb-0"
-      footer={<NavBar className="my-5" />}>
+      footer={<NavBar className="mb-5" />}>
       <div>
         <ProductPreviewImage
           image={product?.image}
