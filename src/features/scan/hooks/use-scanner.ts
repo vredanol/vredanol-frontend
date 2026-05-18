@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
 import { Capacitor } from '@capacitor/core';
-import { BarcodeFormat } from '@capacitor-mlkit/barcode-scanning';
 import { toast } from '@/shared/ui/kit';
 import type { Html5Qrcode } from 'html5-qrcode';
 import type { ScanRequest } from '@/entities/scan';
@@ -36,7 +35,7 @@ export const useScanner = (options?: UseScannerOptions) => {
   };
 
   const startNativeScan = async (stopCurrentScan: () => Promise<void>) => {
-    const { BarcodeScanner } =
+    const { BarcodeScanner, BarcodeFormat } =
       await import('@capacitor-mlkit/barcode-scanning');
 
     const { camera } = await BarcodeScanner.requestPermissions();
