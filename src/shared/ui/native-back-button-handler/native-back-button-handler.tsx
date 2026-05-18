@@ -9,15 +9,11 @@ export const NativeBackButtonHandler = () => {
   const router = useRouter();
 
   useEffect(() => {
-    console.log('aaa');
-
     if (!Capacitor.isNativePlatform()) return;
 
     const backButtonListener = CapacitorApp.addListener(
       'backButton',
       ({ canGoBack }) => {
-        console.log('backButton');
-
         const currentPath = router.state.location.pathname;
         const isRootPage = ROOT_PATHS.some((path) => currentPath === path);
 

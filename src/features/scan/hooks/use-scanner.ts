@@ -116,8 +116,6 @@ export const useScanner = (options?: UseScannerOptions) => {
         await stopWebScan();
       }
     } catch (error) {
-      console.log(error);
-
       toast.error(
         error instanceof Error ? error.message : 'Ошибка при остановке сканнера'
       );
@@ -139,8 +137,6 @@ export const useScanner = (options?: UseScannerOptions) => {
       }
       setIsScanning(true);
     } catch (error) {
-      console.log(error);
-
       const message =
         error instanceof Error ? error.message : 'Ошибка при запуске сканнера';
       toast.error(message);
