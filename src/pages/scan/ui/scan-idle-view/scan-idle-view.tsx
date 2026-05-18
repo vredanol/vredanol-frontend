@@ -55,7 +55,7 @@ export const ScanIdleView = () => {
       className="py-0"
       footer={<NavBar />}
       contentCn="px-0 pb-0"
-      footerCn="bg-accent-background pb-5">
+      footerCn="bg-accent-background pb-safe-1">
       <h1 className="sr-only">Сканирование</h1>
 
       <div className={cn('text-background relative aspect-square w-full')}>

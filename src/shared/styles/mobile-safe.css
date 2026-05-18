@@ -1,0 +1,49 @@
+/* --- Положительные утилиты --- */
+
+@utility pt-safe-* {
+  padding-top: calc(var(--safe-area-top) + (var(--spacing) * --value(number)));
+}
+
+@utility pb-safe-* {
+  padding-bottom: calc(
+    var(--safe-area-bottom) + (var(--spacing) * --value(number))
+  );
+}
+
+@utility mt-safe-* {
+  margin-top: calc(var(--safe-area-top) + (var(--spacing) * --value(number)));
+}
+
+@utility mb-safe-* {
+  margin-bottom: calc(
+    var(--safe-area-bottom) + (var(--spacing) * --value(number))
+  );
+}
+
+@utility top-safe-* {
+  top: calc(var(--safe-area-top) + (var(--spacing) * --value(number)));
+}
+
+@utility bottom-safe-* {
+  bottom: calc(var(--safe-area-bottom) + (var(--spacing) * --value(number)));
+}
+
+/* --- Отрицательные утилиты (уменьшение отступа от safe-area) --- */
+
+@utility -mt-safe-* {
+  margin-top: calc(var(--safe-area-top) - (var(--spacing) * --value(number)));
+}
+
+@utility -mb-safe-* {
+  margin-bottom: calc(
+    var(--safe-area-bottom) - (var(--spacing) * --value(number))
+  );
+}
+
+@utility -top-safe-* {
+  top: calc(var(--safe-area-top) - (var(--spacing) * --value(number)));
+}
+
+@utility -bottom-safe-* {
+  bottom: calc(var(--safe-area-bottom) - (var(--spacing) * --value(number)));
+}

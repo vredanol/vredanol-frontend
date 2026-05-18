@@ -1,5 +1,22 @@
-import type { ClassValue } from 'clsx';
-import { clsx } from 'clsx';
-import { twMerge } from 'tailwind-merge';
+import { clsx, type ClassValue } from 'clsx';
+import { extendTailwindMerge } from 'tailwind-merge';
 
-export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
+const hasValue = (val: string) => /.+/.test(val);
+
+const customTwMerge = extendTailwindMerge({
+  extend: {
+    classGroups: {
+      pt: [{ 'pt-safe': [hasValue] }],
+      pb: [{ 'pb-safe': [hasValue] }],
+      mt: [{ 'mt-safe': [hasValue] }],
+      mb: [{ 'mb-safe': [hasValue] }],
+
+      top: [{ 'top-safe': [hasValue] }],
+      bottom: [{ 'bottom-safe': [hasValue] }],
+    },
+  },
+});
+
+export function cn(...inputs: ClassValue[]) {
+  return customTwMerge(clsx(inputs));
+}

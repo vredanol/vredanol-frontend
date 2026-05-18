@@ -95,4 +95,10 @@
     #ffbd60 100%
   );
   --grad-red: linear-gradient(to right, #b22424 7%, #e66b6b 46%, #e7e18b 100%);
+  --safe-area-default: 1rem;
+  --safe-area-bottom: max(
+    env(safe-area-inset-bottom, 0px),
+    var(--safe-area-default)
+  );
+  --safe-area-top: max(env(safe-area-inset-top, 0px), var(--safe-area-default));
 }

@@ -28,7 +28,7 @@ export const Toaster = ({ ...props }: ToasterProps) => {
         {
           '--normal-bg': 'var(--primary)',
           '--normal-text': 'var(--background)',
-          '--border-radius': 'calc(var(--radius) * 1.25',
+          '--border-radius': 'calc(var(--radius) * 1.25)',
         } as React.CSSProperties
       }
       toastOptions={{
@@ -79,7 +79,7 @@ const CustomToastItem = ({
   const { colorsCn, Icon } = variants[variant];
 
   return (
-    <div className="flex w-[calc(100dvw-2rem)] items-center justify-center">
+    <div className="-mt-safe-1 -mb-safe-3 flex w-[calc(100dvw-2rem)] items-center justify-center">
       <div
         className={cn(
           'flex w-[min(100%,416px)] flex-col items-center justify-center gap-2 rounded-xl px-4 py-5 shadow-lg',

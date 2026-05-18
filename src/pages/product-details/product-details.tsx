@@ -26,7 +26,7 @@ export const ProductDetails = () => {
 
   return (
     <GeneralLayout
-      className="p-0"
+      className="pt-0"
       contentCn="px-0 pb-0"
       footer={
         <>
@@ -35,7 +35,7 @@ export const ProductDetails = () => {
           ) : (
             <ProductActionsSkeletons />
           )}
-          <NavBar className="my-5" />
+          <NavBar className="mt-5" />
         </>
       }>
       <div>

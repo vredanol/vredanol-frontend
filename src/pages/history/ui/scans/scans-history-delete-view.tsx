@@ -78,7 +78,7 @@ export const ScansHistoryDeleteView = () => {
     <GeneralLayout
       header={
         <>
-          <h1 className="title mb-4">История</h1>
+          <h1 className="title">История</h1>
           <BackButton onClick={onBack} />
           <SearchInput
             onChange={(event) => setSearchValue(event.target.value)}

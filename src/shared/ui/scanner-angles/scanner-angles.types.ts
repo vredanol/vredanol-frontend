@@ -1,1 +1,3 @@
-export type ScannerAnglesProps = { highlighted?: boolean };
+export type ScannerAnglesProps = React.HTMLAttributes<HTMLDivElement> & {
+  highlighted?: boolean;
+};

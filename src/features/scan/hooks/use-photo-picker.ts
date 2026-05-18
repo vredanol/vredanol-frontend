@@ -18,7 +18,6 @@ export const usePhotoPicker = ({
 
       const result = await Camera.takePhoto({
         quality: 90,
-        editable: 'external',
         includeMetadata: true,
       });
 

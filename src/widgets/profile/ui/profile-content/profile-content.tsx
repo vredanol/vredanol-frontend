@@ -1,3 +1,4 @@
+import { cn } from '@/shared/lib/utils';
 import {
   ProfileDiseases,
   ProfileAchievements,
@@ -9,12 +10,13 @@ import type { ProfileContentProps } from './profile-content.types';
 export const ProfileContent = ({
   isOther,
   user,
+  className,
   ...props
 }: ProfileContentProps) => {
   const avatarIndexBg = user?.avatar || 0;
 
   return (
-    <div {...props}>
+    <div {...props} className={cn('pt-safe-0', className)}>
       <img
         src={`/images/avatars/image-${avatarIndexBg}.png`}
         alt={`Аватар №${avatarIndexBg}`}

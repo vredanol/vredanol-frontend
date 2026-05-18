@@ -79,7 +79,7 @@ export const ProductAddAction = ({
           showResult={showResult}
           variant="primary"
           trigger={
-            <Button className="grow">
+            <Button className="grow" disabled={isAddDisabled}>
               <Tableware className="size-6" />
               Добавить
             </Button>

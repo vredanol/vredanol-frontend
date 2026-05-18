@@ -26,9 +26,9 @@ export const BackButton = ({
       size="icon"
       onClick={handleBack}
       className={cn(
-        'absolute top-9 left-4',
+        'top-safe-3 absolute left-4',
         {
-          'text-muted top-6 right-4 left-auto': isX,
+          'text-muted top-safe-4 right-4 left-auto': isX,
         },
         className
       )}

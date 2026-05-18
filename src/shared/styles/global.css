@@ -65,7 +65,7 @@
 
 @utility title {
   @apply text-primary text-center text-4xl leading-[1.05] font-black tracking-widest uppercase;
-  @apply mt-4 mb-7;
+  @apply mt-2 mb-7;
 }
 
 @utility card {

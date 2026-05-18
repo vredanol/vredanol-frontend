@@ -47,6 +47,7 @@ export const UserProfile = () => {
   return (
     <GeneralLayout
       contentCn="px-0"
+      className="pt-0"
       footer={
         <>
           <div className="flex gap-4">
@@ -62,10 +63,9 @@ export const UserProfile = () => {
               </Button>
             ))}
           </div>
-          <NavBar className="my-5" />
+          <NavBar className="mt-5" />
         </>
-      }
-      className="p-0">
+      }>
       <BackButton isX />
       <ProfileContent user={user} isOther />
     </GeneralLayout>

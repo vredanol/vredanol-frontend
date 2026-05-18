@@ -2,14 +2,21 @@ import { CameraAngle, Scan } from '../../assets/svg';
 import type { ScannerAnglesProps } from './scanner-angles.types';
 import { cn } from '../../lib/utils';
 
-export const ScannerAngles = ({ highlighted }: ScannerAnglesProps) => {
+export const ScannerAngles = ({
+  className,
+  highlighted,
+}: ScannerAnglesProps) => {
   return (
-    <>
+    <div
+      className={cn(
+        'mt-safe-0 absolute top-0 left-0 h-[calc(100%-var(--safe-area-bottom))] w-full',
+        className
+      )}>
       {Array.from({ length: 4 }, (_, index) => (
         <CameraAngle
           key={index}
           className={cn('text-background absolute size-10 transition-colors', {
-            'top-5': index === 0 || index === 1,
+            'top-3': index === 0 || index === 1,
             'bottom-5': index === 2 || index === 3,
             'left-5': index === 0 || index === 3,
             'right-5': index === 1 || index === 2,
@@ -26,6 +33,6 @@ export const ScannerAngles = ({ highlighted }: ScannerAnglesProps) => {
         )}>
         <Scan className="size-10" />
       </div>
-    </>
+    </div>
   );
 };
