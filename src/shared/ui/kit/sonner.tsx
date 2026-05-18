@@ -10,6 +10,7 @@ import {
   Loader2Icon,
 } from 'lucide-react';
 import { Tableware } from '@/shared/assets/svg';
+import { Haptics, NotificationType } from '@capacitor/haptics';
 
 export const Toaster = ({ ...props }: ToasterProps) => {
   return (
@@ -53,6 +54,7 @@ type CustomToastProps = {
 
 type ToastOptions = Omit<CustomToastProps, 'title' | 'variant'> & {
   position?: ToastPosition;
+  noHaptics?: boolean;
 };
 
 const CustomToastItem = ({
@@ -95,8 +97,21 @@ const CustomToastItem = ({
   );
 };
 
+const hapticsByVariant = async (variant: ToastVariant) => {
+  const map = {
+    success: () => Haptics.notification({ type: NotificationType.Success }),
+    error: () => Haptics.notification({ type: NotificationType.Warning }),
+    danger: () => Haptics.notification({ type: NotificationType.Error }),
+  };
+
+  await map[variant]();
+};
+
 const createToast = (variant: ToastVariant) => {
   return (title: string, options?: ToastOptions) => {
+    if (!options?.noHaptics) {
+      hapticsByVariant(variant);
+    }
     const { position = 'top', ...restOptions } = options || {};
 
     const sonnerPosition = position === 'bottom' ? 'bottom-left' : 'top-left';

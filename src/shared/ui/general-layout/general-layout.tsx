@@ -18,7 +18,7 @@ export const GeneralLayout = <T extends ElementType = 'div'>({
     <>
       <Component
         className={cn(
-          'border-muted-foreground/15 pt-safe-0 pb-safe-1 relative flex h-dvh flex-col border-x',
+          'pt-safe-0 pb-safe-1 relative flex h-dvh flex-col',
           className
         )}
         {...props}>

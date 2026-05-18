@@ -17,7 +17,7 @@ export const ProductsHistoryList = <T extends AnyHistoryProduct>({
   if (groups && groups.length === 0) {
     return (
       <NoData
-        description="Пустая история — как чистый блокнот. Давайте запишем сюда что-нибудь вкусное и полезное."
+        description="Пустая история – как чистый блокнот. Давайте запишем сюда что-нибудь вкусное и полезное."
         showIcon={false}
         className="mb-20"
       />

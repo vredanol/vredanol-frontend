@@ -4,8 +4,9 @@ import { type ScanFormat } from '@/entities/scan';
 import { useEffect } from 'react';
 import { useScanner, useScanStore, usePhotoPicker } from '@/features/scan';
 import { getRouteApi } from '@tanstack/react-router';
-import { cn } from '@/shared/lib/utils';
 import { ManualProductSearch } from '@/widgets/scan';
+import { Haptics, NotificationType } from '@capacitor/haptics';
+import { toast } from '@/shared/ui/kit';
 
 const routeApi = getRouteApi('/_protected/scan/');
 
@@ -25,8 +26,12 @@ export const ScanIdleView = () => {
     });
   };
 
-  const onSuccessScan = (result: { payload: string; type: ScanFormat }) => {
+  const onSuccessScan = async (result: {
+    payload: string;
+    type: ScanFormat;
+  }) => {
     if (fileLoading) return;
+    await Haptics.notification({ type: NotificationType.Success });
 
     setScanResult(result);
     navigateToResult();
@@ -34,7 +39,7 @@ export const ScanIdleView = () => {
 
   const { startPickFile, fileLoading } = usePhotoPicker({
     onBeforeStart: () => stopScan(),
-    onSuccess: (file) => {
+    onSuccess: async (file) => {
       setFile(file);
       navigateToResult();
     },
@@ -44,7 +49,9 @@ export const ScanIdleView = () => {
   });
 
   const { scannerId, stopScan, startScan } = useScanner({
-    onError: (err) => console.error(err),
+    onError: async ({ message }) => {
+      toast.error(message, { noHaptics: true });
+    },
     onSuccess: onSuccessScan,
     scannerId: 'html5-barcode-reader',
   });
@@ -60,8 +67,7 @@ export const ScanIdleView = () => {
       contentCn="px-0 pb-0"
       footerCn="bg-accent-background pb-safe-1">
       <h1 className="sr-only">Сканирование</h1>
-
-      <div className={cn('text-background relative aspect-square w-full')}>
+      <div className="text-background relative aspect-square w-full">
         <div id={scannerId} className="size-full" />
         <ScannerAngles />
       </div>

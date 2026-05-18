@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import babel from '@rolldown/plugin-babel';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
@@ -10,44 +10,72 @@ import { VitePWA } from 'vite-plugin-pwa';
 import Sitemap from 'vite-plugin-sitemap';
 
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [
-    devtools(),
-    tailwindcss(),
-    tanstackRouter({
-      target: 'react',
-      autoCodeSplitting: true,
-      routesDirectory: './src/app/routes',
-      generatedRouteTree: './src/app/routeTree.gen.ts',
-    }),
-    react(),
-    svgr(),
-    babel({ presets: [reactCompilerPreset()] }),
-    VitePWA({
-      registerType: 'autoUpdate',
-      manifest: {
-        name: 'ВредаНоль',
-        short_name: 'ВН',
-        theme_color: '#24b23e',
-        background_color: '#f4f6f6',
-        display: 'standalone',
-        orientation: 'portrait',
-        icons: [
-          /* ... */
-        ],
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd());
+
+  return {
+    plugins: [
+      mode === 'development' && devtools(),
+      tailwindcss(),
+      tanstackRouter({
+        target: 'react',
+        autoCodeSplitting: true,
+        routesDirectory: './src/app/routes',
+        generatedRouteTree: './src/app/routeTree.gen.ts',
+      }),
+      react(),
+      svgr(),
+      babel({ presets: [reactCompilerPreset()] }),
+      VitePWA({
+        registerType: 'autoUpdate',
+        manifest: {
+          start_url: '/',
+          name: 'ВредаНоль',
+          short_name: 'ВН',
+          description:
+            'Приложение для контроля питания, подсчёта калорий и анализа состава продуктов. Учитывайте особенности здоровья и питайтесь осознанно.',
+          theme_color: '#24b23e',
+          background_color: '#f4f6f6',
+          display: 'standalone',
+          orientation: 'portrait',
+          icons: [
+            {
+              src: 'pwa-64x64.png',
+              sizes: '64x64',
+              type: 'image/png',
+            },
+            {
+              src: 'pwa-192x192.png',
+              sizes: '192x192',
+              type: 'image/png',
+            },
+            {
+              src: 'pwa-512x512.png',
+              sizes: '512x512',
+              type: 'image/png',
+            },
+            {
+              src: 'maskable-icon-512x512.png',
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'maskable',
+            },
+          ],
+        },
+        workbox: {
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,webp}'],
+          navigateFallback: 'index.html',
+        },
+      }),
+      Sitemap({ hostname: 'https://' + env.VITE_DOMAIN_NAME }),
+    ],
+    resolve: {
+      alias: {
+        '@': path.resolve(__dirname, './src'),
       },
-      workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
-      },
-    }),
-    Sitemap({ hostname: 'https://vredanol.ru' }),
-  ],
-  resolve: {
-    alias: {
-      '@': path.resolve(__dirname, './src'),
     },
-  },
-  server: {
-    allowedHosts: [],
-  },
+    server: {
+      allowedHosts: [],
+    },
+  };
 });

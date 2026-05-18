@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+// eslint-disable-next-line @conarti/feature-sliced/layers-slices
 import { App as CapacitorApp } from '@capacitor/app';
 import { useRouter } from '@tanstack/react-router';
 import { Capacitor } from '@capacitor/core';

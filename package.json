@@ -16,11 +16,13 @@
     "commit": "cz",
     "prepare": "husky",
     "gen": "plop",
-    "android:sync": "cap sync android",
-    "android:copy": "cap copy android",
-    "android:open": "cap open android",
-    "android:build": "pnpm build && cap sync android",
-    "android:dev": "cap sync android && cap open android"
+    "cap:sync": "cap sync android",
+    "cap:copy": "cap copy android",
+    "cap:open": "cap open android",
+    "cap:build": "pnpm build && NODE_ENV=production cap sync android",
+    "cap:dev": "cap sync android && cap open android",
+    "pwa:gen-assets": "pwa-assets-generator",
+    "cap:gen-assets": "capacitor-assets generate"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx}": [
@@ -43,6 +45,8 @@
     "@capacitor/app": "^8.1.0",
     "@capacitor/camera": "^8.2.0",
     "@capacitor/core": "^8.3.4",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/splash-screen": "^8.0.1",
     "@fontsource-variable/roboto": "^5.2.10",
     "@hookform/resolvers": "^5.2.2",
     "@ionic/pwa-elements": "^3.4.0",
@@ -95,6 +99,7 @@
     "@types/node": "^24.12.2",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
+    "@vite-pwa/assets-generator": "^1.0.2",
     "@vitejs/plugin-react": "^6.0.1",
     "babel-plugin-react-compiler": "^1.0.0",
     "commitizen": "^4.3.1",

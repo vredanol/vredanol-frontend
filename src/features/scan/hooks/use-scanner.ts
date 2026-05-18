@@ -139,7 +139,6 @@ export const useScanner = (options?: UseScannerOptions) => {
     } catch (error) {
       const message =
         error instanceof Error ? error.message : 'Ошибка при запуске сканнера';
-      toast.error(message);
       options?.onError?.(new Error(message));
       await stopScan();
     }

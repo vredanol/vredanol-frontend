@@ -1,13 +1,27 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
+const isDev = process.env.NODE_ENV !== 'production';
+
 const config: CapacitorConfig = {
   appId: 'com.vredanol.app',
   appName: 'ВредаНоль',
   webDir: 'dist',
-  server: {
-    // TODO убрать в production
-    url: 'http://127.0.0.1:5173',
-    cleartext: true,
+  ...(isDev && {
+    server: {
+      url: 'http://127.0.0.1:5173',
+      cleartext: true,
+    },
+  }),
+  plugins: {
+    SplashScreen: {
+      launchShowDuration: 500,
+      backgroundColor: '#f4f6f6',
+      showSpinner: false,
+      androidScaleType: 'CENTER_CROP',
+    },
+    ScreenOrientation: {
+      default: 'portrait',
+    },
   },
 };
 
