@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { Camera } from '@capacitor/camera';
-import { toast } from '@/shared/ui/kit';
 
 export const usePhotoPicker = ({
   onSuccess,
   onBeforeStart,
+  onError,
 }: {
   onSuccess: (file: File) => void;
   onBeforeStart?: () => void;
+  onError?: () => void;
 }) => {
   const [fileLoading, setFileLoading] = useState(false);
 
@@ -34,12 +35,8 @@ export const usePhotoPicker = ({
       });
 
       onSuccess(file);
-    } catch (error) {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : 'Выбор отменен или произошла ошибка'
-      );
+    } catch {
+      onError?.();
     } finally {
       setFileLoading(false);
     }

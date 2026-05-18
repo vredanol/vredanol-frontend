@@ -38,6 +38,9 @@ export const ScanIdleView = () => {
       setFile(file);
       navigateToResult();
     },
+    onError: () => {
+      startScan();
+    },
   });
 
   const { scannerId, stopScan, startScan } = useScanner({
