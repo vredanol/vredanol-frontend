@@ -6,6 +6,7 @@ export const GeneralLayout = <T extends ElementType = 'div'>({
   as,
   className,
   contentCn,
+  footerCn,
   children,
   header,
   footer,
@@ -17,7 +18,7 @@ export const GeneralLayout = <T extends ElementType = 'div'>({
     <>
       <Component
         className={cn(
-          'border-muted-foreground/15 relative flex h-dvh flex-col gap-5 border-x py-5',
+          'border-muted-foreground/15 relative flex h-dvh flex-col border-x py-5',
           className
         )}
         {...props}>
@@ -31,7 +32,11 @@ export const GeneralLayout = <T extends ElementType = 'div'>({
             {children}
           </div>
         </main>
-        {footer && <footer className="shrink-0 px-4">{footer}</footer>}
+        {footer && (
+          <footer className={cn(footerCn, 'shrink-0 px-4 pt-5')}>
+            {footer}
+          </footer>
+        )}
       </Component>
     </>
   );

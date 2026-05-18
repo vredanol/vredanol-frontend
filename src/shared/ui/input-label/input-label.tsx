@@ -1,6 +1,6 @@
 import styles from './input-label.module.css';
 import type { InputLabelProps } from './input-label.types';
-import { Eye, EyeOff } from 'lucide-react';
+import { Calendar, Eye, EyeOff } from 'lucide-react';
 import { useState } from 'react';
 import { Input } from '../kit';
 import { cn } from '../../lib/utils';
@@ -16,6 +16,7 @@ export const InputLabel = ({
 }: InputLabelProps) => {
   const [showPassword, setShowPassword] = useState(false);
 
+  const isDateType = type === 'date';
   const isPasswordType = type === 'password';
   let currentType = type;
   if (isPasswordType) {
@@ -43,6 +44,7 @@ export const InputLabel = ({
           {showPassword ? <EyeOff /> : <Eye />}
         </button>
       )}
+      {isDateType && <Calendar className={styles.calendar} />}
     </label>
   );
 };

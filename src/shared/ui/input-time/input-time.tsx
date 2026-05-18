@@ -29,16 +29,16 @@ export const InputTime = ({
   };
 
   return (
-    <div className={cn('relative', className)}>
+    <div className={cn('relative w-15', className)}>
       <input
         {...props}
-        className="text-primary [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0"
+        className="text-primary block w-full appearance-none bg-transparent text-sm"
         type="time"
         value={localValue}
         onChange={handleChange}
         onBlur={handleBlur}
       />
-      <Clock className="text-primary pointer-events-none absolute top-[3px] right-1 size-3.5" />
+      <Clock className="text-primary pointer-events-none absolute top-[calc(50%-0.5px)] right-0 size-3 -translate-1/2" />
     </div>
   );
 };

@@ -1,65 +1,32 @@
 import { NavBar } from '@/widgets/nav-bar';
 import { ExpandableCard, GeneralLayout } from '@/shared/ui';
-import { Button, Skeleton, toast } from '@/shared/ui/kit';
+import { Button, Skeleton } from '@/shared/ui/kit';
 import { getRouteApi } from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
-import type { ProductScanResult } from '@/entities/scan';
 import {
   ProductMainInfo,
   ProductPreviewImage,
   ProductAddAction,
 } from '@/widgets/product';
-import {
-  useRecognizeMutation,
-  useScanMutation,
-  useScanStore,
-} from '@/features/scan';
+import { useScanStore, useProcessScan } from '@/features/scan';
 
 const routeApi = getRouteApi('/_protected/scan/');
 
 export const ScanResultView = () => {
-  const currentId = useScanStore((s) => s.currentId);
-  const setCurrentId = useScanStore((s) => s.setCurrentId);
+  const setScanResult = useScanStore((s) => s.setScanResult);
   const setFile = useScanStore((s) => s.setFile);
-  const file = useScanStore((s) => s.file);
   const navigate = routeApi.useNavigate();
-  const [product, setProduct] = useState<ProductScanResult>(null);
-  const { mutateAsync: recognizeMutateAsync } = useRecognizeMutation();
-  const { mutateAsync: scanMutateAsync } = useScanMutation();
-
-  useEffect(() => {
-    const scanProduct = async () => {
-      try {
-        let response;
-        if (currentId !== null) {
-          response = await scanMutateAsync({ id: currentId });
-        } else if (file) {
-          response = await recognizeMutateAsync({ image: file });
-        } else {
-          onBack();
-          return;
-        }
-        setProduct(response);
-      } catch (error) {
-        onBack();
-        toast.error(
-          error instanceof Error ? error.message : 'Ошибка сканирования'
-        );
-      }
-    };
-    scanProduct();
-  }, []);
 
   const onBack = () => {
     navigate({
       search: { showResult: false },
     });
-    setProduct(null);
-    setCurrentId(null);
+    setScanResult(null);
     setFile(null);
   };
 
-  const productId = currentId ?? product?.id;
+  const { product, isLoading } = useProcessScan({ onBack });
+
+  const productId = product?.id;
 
   const navigateDetails = () => {
     if (!productId) {
@@ -72,7 +39,7 @@ export const ScanResultView = () => {
         productId: productId.toString(),
       },
       search: {
-        scanId: product?.scanId,
+        scanId: product.scanId,
       },
     });
   };
@@ -115,7 +82,7 @@ export const ScanResultView = () => {
 
           <Button
             variant="black"
-            disabled={!productId}
+            disabled={!productId || isLoading}
             onClick={navigateDetails}>
             Подробнее
           </Button>

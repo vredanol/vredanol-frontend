@@ -82,6 +82,7 @@ export const ScansHistoryDeleteView = () => {
           <BackButton onClick={onBack} />
           <SearchInput
             onChange={(event) => setSearchValue(event.target.value)}
+            className="mb-5"
           />
         </>
       }

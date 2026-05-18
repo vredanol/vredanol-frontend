@@ -53,6 +53,7 @@ export const ExcludedProducts = () => {
           <SearchInput
             onChange={(event) => setSearchValue(event.target.value)}
             value={searchValue}
+            className="mb-5"
           />
         </>
       }

@@ -4,4 +4,4 @@ export {
   type ScanRequest,
   type ScanRecognizeRequest,
 } from './api';
-export { WebQrScanner } from './ui';
+export type { ScanFormat } from './types';

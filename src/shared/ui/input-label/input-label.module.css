@@ -43,6 +43,10 @@
   @apply focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none;
 }
 
+.calendar {
+  @apply hover:text-primary pointer-events-none absolute top-1/2 right-4 size-5 -translate-y-1/2 cursor-pointer items-center justify-center transition-colors;
+}
+
 .unit {
   @apply text-muted absolute top-1/2 right-4 -translate-y-1/2;
 }

@@ -65,6 +65,7 @@ export const ScansHistoryAddView = () => {
           <BackButton onClick={onBack} />
           <SearchInput
             onChange={(event) => setSearchValue(event.target.value)}
+            className="mb-5"
           />
         </>
       }

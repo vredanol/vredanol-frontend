@@ -9,7 +9,7 @@ export const HistoryTabItems = () => {
 
   return (
     <TabItems
-      className="mt-5"
+      className="my-5"
       items={[
         { key: 'products', label: 'Продукты' },
         { key: 'scans', label: 'Сканирования' },

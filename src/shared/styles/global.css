@@ -11,6 +11,12 @@
     @apply bg-accent-background text-foreground;
   }
 
+  .hide-bg,
+  .hide-bg body,
+  .hide-bg #root {
+    @apply bg-transparent!;
+  }
+
   #root {
     @apply mx-auto max-w-md min-w-xs;
   }
@@ -30,6 +36,30 @@
   input[type='number']::-webkit-inner-spin-button,
   input[type='number']::-webkit-outer-spin-button {
     @apply appearance-none;
+  }
+
+  input[type='time'],
+  input[type='date'],
+  input[type='datetime-local'] {
+    @apply relative appearance-none bg-transparent p-0 outline-none;
+  }
+  input[type='time']::-webkit-inner-spin-button,
+  input[type='time']::-webkit-outer-spin-button,
+  input[type='time']::-webkit-clear-button,
+  input[type='date']::-webkit-inner-spin-button,
+  input[type='date']::-webkit-clear-button {
+    @apply hidden;
+    appearance: none;
+    margin: 0;
+  }
+  input[type='time']::-webkit-calendar-picker-indicator,
+  input[type='datetime-local']::-webkit-calendar-picker-indicator {
+    @apply absolute inset-0 m-0 h-full w-full cursor-pointer opacity-0;
+    appearance: none;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator {
+    @apply absolute top-0 right-0 m-0 h-full w-10 cursor-pointer opacity-0;
+    appearance: none;
   }
 }
 

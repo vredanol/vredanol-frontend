@@ -5,6 +5,7 @@ type BaseGeneralLayoutProps = {
   header?: ReactNode;
   className?: string;
   contentCn?: string;
+  footerCn?: string;
   children?: ReactNode;
 };
 

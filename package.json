@@ -16,7 +16,11 @@
     "commit": "cz",
     "prepare": "husky",
     "gen": "plop",
-    "tunnel": "ssh -p 443 -R0:localhost:5173 a.pinggy.io"
+    "android:sync": "cap sync android",
+    "android:copy": "cap copy android",
+    "android:open": "cap open android",
+    "android:build": "pnpm build && cap sync android",
+    "android:dev": "cap sync android && cap open android"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx}": [
@@ -34,6 +38,7 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",
+    "@capacitor-mlkit/barcode-scanning": "^8.1.0",
     "@capacitor/android": "^8.3.4",
     "@capacitor/camera": "^8.2.0",
     "@capacitor/core": "^8.3.4",
