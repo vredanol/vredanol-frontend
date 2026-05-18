@@ -15,7 +15,7 @@ export const HistoryTabItems = () => {
         { key: 'scans', label: 'Сканирования' },
       ]}
       activeTabKey={tab}
-      onTabChange={(key) => navigate({ search: { tab: key } })}
+      onTabChange={(key) => navigate({ search: { tab: key }, replace: true })}
     />
   );
 };

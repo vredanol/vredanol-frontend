@@ -57,6 +57,7 @@ export const AnalyticsTabs = ({ className, ...props }: AnalyticsTabsProps) => {
           search: (prev) => ({
             tab: prev.tab === key ? undefined : key,
           }),
+          replace: true,
         })
       }
       {...props}>
@@ -70,6 +71,7 @@ export const AnalyticsTabs = ({ className, ...props }: AnalyticsTabsProps) => {
                   customToKey: range.to && format(range.to, 'yyyy-MM-dd'),
                 }
               : {},
+            replace: true,
           })
         }>
         <TabItem isActive={tab === 'custom'}>
@@ -77,12 +79,12 @@ export const AnalyticsTabs = ({ className, ...props }: AnalyticsTabsProps) => {
         </TabItem>
       </DatePickerWithRange>
       {tab === 'custom' && (customFromKey || customToKey) && (
-        <TabItem isActive onClick={() => navigate({})}>
+        <TabItem isActive onClick={() => navigate({ replace: true })}>
           {rangeLabel()}
         </TabItem>
       )}
       {tab === 'month' && (
-        <TabItem isActive onClick={() => navigate({})}>
+        <TabItem isActive onClick={() => navigate({ replace: true })}>
           {currentMonthLabel}
         </TabItem>
       )}

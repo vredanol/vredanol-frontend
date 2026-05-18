@@ -11,7 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ProtectedRouteRouteImport } from './routes/_protected/route'
 import { Route as AuthRouteRouteImport } from './routes/_auth/route'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthIndexRouteImport } from './routes/_auth/index'
 import { Route as AuthRegisterRouteImport } from './routes/_auth/register'
 import { Route as ProtectedScanIndexRouteImport } from './routes/_protected/scan/index'
 import { Route as ProtectedProfileIndexRouteImport } from './routes/_protected/profile/index'
@@ -34,10 +34,10 @@ const AuthRouteRoute = AuthRouteRouteImport.update({
   id: '/_auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
+const AuthIndexRoute = AuthIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthRouteRoute,
 } as any)
 const AuthRegisterRoute = AuthRegisterRouteImport.update({
   id: '/register',
@@ -110,7 +110,7 @@ const ProtectedProfileExcludedProductsAddRoute =
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof AuthIndexRoute
   '/register': typeof AuthRegisterRoute
   '/login/forgot-password': typeof AuthLoginForgotPasswordRoute
   '/products/$productId': typeof ProtectedProductsProductIdRoute
@@ -126,7 +126,7 @@ export interface FileRoutesByFullPath {
   '/profile/excluded-products/': typeof ProtectedProfileExcludedProductsIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/': typeof AuthIndexRoute
   '/register': typeof AuthRegisterRoute
   '/login/forgot-password': typeof AuthLoginForgotPasswordRoute
   '/products/$productId': typeof ProtectedProductsProductIdRoute
@@ -143,10 +143,10 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
   '/_auth': typeof AuthRouteRouteWithChildren
   '/_protected': typeof ProtectedRouteRouteWithChildren
   '/_auth/register': typeof AuthRegisterRoute
+  '/_auth/': typeof AuthIndexRoute
   '/_auth/login/forgot-password': typeof AuthLoginForgotPasswordRoute
   '/_protected/products/$productId': typeof ProtectedProductsProductIdRoute
   '/_protected/profile/$userId': typeof ProtectedProfileUserIdRoute
@@ -195,10 +195,10 @@ export interface FileRouteTypes {
     | '/profile/excluded-products'
   id:
     | '__root__'
-    | '/'
     | '/_auth'
     | '/_protected'
     | '/_auth/register'
+    | '/_auth/'
     | '/_auth/login/forgot-password'
     | '/_protected/products/$productId'
     | '/_protected/profile/$userId'
@@ -214,7 +214,6 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
   AuthRouteRoute: typeof AuthRouteRouteWithChildren
   ProtectedRouteRoute: typeof ProtectedRouteRouteWithChildren
 }
@@ -235,12 +234,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
+    '/_auth/': {
+      id: '/_auth/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthIndexRouteImport
+      parentRoute: typeof AuthRouteRoute
     }
     '/_auth/register': {
       id: '/_auth/register'
@@ -338,12 +337,14 @@ declare module '@tanstack/react-router' {
 
 interface AuthRouteRouteChildren {
   AuthRegisterRoute: typeof AuthRegisterRoute
+  AuthIndexRoute: typeof AuthIndexRoute
   AuthLoginForgotPasswordRoute: typeof AuthLoginForgotPasswordRoute
   AuthLoginIndexRoute: typeof AuthLoginIndexRoute
 }
 
 const AuthRouteRouteChildren: AuthRouteRouteChildren = {
   AuthRegisterRoute: AuthRegisterRoute,
+  AuthIndexRoute: AuthIndexRoute,
   AuthLoginForgotPasswordRoute: AuthLoginForgotPasswordRoute,
   AuthLoginIndexRoute: AuthLoginIndexRoute,
 }
@@ -385,7 +386,6 @@ const ProtectedRouteRouteWithChildren = ProtectedRouteRoute._addFileChildren(
 )
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
   AuthRouteRoute: AuthRouteRouteWithChildren,
   ProtectedRouteRoute: ProtectedRouteRouteWithChildren,
 }

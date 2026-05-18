@@ -37,6 +37,7 @@ export const WeekDaysTabs = ({
                     ? undefined
                     : item.dateKey,
               }),
+              replace: true,
             })
           }
         />

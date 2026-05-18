@@ -8,7 +8,7 @@ export const Route = createFileRoute('/_protected')({
     const isAuthenticated = await checkAuthWithRefresh();
 
     if (!isAuthenticated) {
-      throw redirect({ to: '/login' });
+      throw redirect({ to: '/login', replace: true });
     }
   },
   component: () => <Outlet />,

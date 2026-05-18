@@ -1,3 +1,4 @@
+import { NativeBackButtonHandler } from '@/shared/ui';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { createRootRoute, Outlet } from '@tanstack/react-router';
 import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
@@ -5,6 +6,7 @@ import { TanStackRouterDevtools } from '@tanstack/react-router-devtools';
 const RootLayout = () => (
   <>
     <Outlet />
+    <NativeBackButtonHandler />
     <TanStackRouterDevtools position="bottom-left" />
     <ReactQueryDevtools buttonPosition="bottom-right" />
   </>

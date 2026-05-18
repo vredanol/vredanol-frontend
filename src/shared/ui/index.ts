@@ -22,3 +22,4 @@ export { DraggableCarousel } from './draggable-carousel';
 export { ScannerAngles } from './scanner-angles';
 export { InputLabel } from './input-label';
 export { FeedbackDialog } from './feedback-dialog';
+export { NativeBackButtonHandler } from './native-back-button-handler';
