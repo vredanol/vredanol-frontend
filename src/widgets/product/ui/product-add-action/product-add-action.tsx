@@ -25,7 +25,6 @@ export const ProductAddAction = ({
   ...props
 }: ProductAddActionProps) => {
   const { unit, id } = product;
-  console.log(product);
 
   const unitSettings = PRODUCT_UNIT_SETTINGS[unit];
   const [count, setCount] = useState<number>(unitSettings.COUNTER_STEP);
