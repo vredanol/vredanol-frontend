@@ -7,12 +7,12 @@ export const useAddWaterMutation = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ payload }: AddWaterRequest) => {
+    mutationFn: async (request: AddWaterRequest) => {
       const response = await apiClient<AddWaterResponse>(
         API_ENDPOINTS.ME.WATER.ADD,
         {
           method: 'POST',
-          body: JSON.stringify(payload),
+          body: JSON.stringify(request),
         }
       );
       return response;

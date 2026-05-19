@@ -59,9 +59,7 @@ export const AddExcludedProducts = () => {
           <SearchInput
             onChange={(event) => setSearchValue(event.target.value)}
             value={searchValue}
-            filtersSlot={
-              isCatalogFetching && <Loader2 className="size-6 animate-spin" />
-            }
+            loading={isCatalogFetching}
           />
         </>
       }

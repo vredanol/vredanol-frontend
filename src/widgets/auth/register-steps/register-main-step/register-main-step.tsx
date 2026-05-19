@@ -12,7 +12,11 @@ export const RegisterMainStep = () => {
   return (
     <>
       <div className="flex justify-center">
-        <RHFAvatarPicker<RegisterInput> name="avatar" label="Выбрать аватар" />
+        <RHFAvatarPicker<RegisterInput>
+          name="avatar"
+          label="Выбрать аватар"
+          className="size-32"
+        />
       </div>
       <div className="mt-7 flex flex-col gap-4.5">
         <RHFInput<RegisterInput>

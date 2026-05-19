@@ -26,17 +26,15 @@ export const ScanResultView = () => {
 
   const { product, isLoading } = useProcessScan({ onBack });
 
-  const productId = product?.id;
-
   const navigateDetails = () => {
-    if (!productId) {
+    if (!product) {
       return;
     }
 
     navigate({
       to: '/products/$productId',
       params: {
-        productId: productId.toString(),
+        productId: product.id.toString(),
       },
       search: {
         scanId: product.scanId,
@@ -83,7 +81,7 @@ export const ScanResultView = () => {
 
           <Button
             variant="black"
-            disabled={!productId || isLoading}
+            disabled={!product || isLoading}
             onClick={navigateDetails}>
             Подробнее
           </Button>

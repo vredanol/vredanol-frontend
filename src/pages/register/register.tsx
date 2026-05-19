@@ -39,7 +39,7 @@ export const Register = () => {
         onSubmit={handleSubmit(onSubmit, onError)}
         className="overflow-hidden"
         header={
-          <div>
+          <div className="mb-5">
             <h1 className="title">{title}</h1>
             {description && (
               <p className="mt-2 text-xl leading-tight">{description}</p>
@@ -48,11 +48,7 @@ export const Register = () => {
             {step.key === 'EXCLUDE_PRODUCTS' && (
               <SearchInput
                 onChange={onProductsSearch}
-                filtersSlot={
-                  isProductsFetching && (
-                    <Loader2 className="size-6 animate-spin" />
-                  )
-                }
+                loading={isProductsFetching}
               />
             )}
           </div>

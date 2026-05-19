@@ -46,9 +46,7 @@ export const UsersSearchDialog = () => {
           <SearchInput
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            filtersSlot={
-              isFetching && <Loader2 className="size-6 animate-spin" />
-            }
+            loading={isFetching}
           />
         </DialogHeader>
         <DialogDescription className="sr-only">

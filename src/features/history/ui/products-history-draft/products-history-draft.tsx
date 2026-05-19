@@ -18,13 +18,16 @@ export const ProductsHistoryDraft = ({
 
   const debouncedSearchValue = useDebounce(searchValue, 500);
 
-  const { data: catalog } = useProductsCatalogQuery({
+  const { data: catalog, isFetching } = useProductsCatalogQuery({
     name: debouncedSearchValue,
   });
 
   return (
     <div {...props} className={cn('flex flex-col gap-5', className)}>
-      <SearchInput onChange={(event) => setSearchValue(event.target.value)} />
+      <SearchInput
+        onChange={(event) => setSearchValue(event.target.value)}
+        loading={isFetching}
+      />
       {children}
       <List
         items={catalog}

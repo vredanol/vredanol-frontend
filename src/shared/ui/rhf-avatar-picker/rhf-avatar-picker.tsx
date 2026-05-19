@@ -16,13 +16,9 @@ const AvatarPicker = ({
 }: AvatarPickerProps) => {
   return (
     <Popover>
-      <PopoverTrigger disabled={disabled}>
+      <PopoverTrigger disabled={disabled} className={className}>
         <AvatarWithFallback
-          className={cn(
-            'mb-1 size-full',
-            { 'opacity-50': disabled },
-            className
-          )}
+          className={cn('mb-1 size-full', { 'opacity-50': disabled })}
           index={value}
         />
         {label}

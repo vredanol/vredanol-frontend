@@ -103,7 +103,7 @@ export const EditProfile = () => {
           <div className="flex items-center gap-3">
             <RHFAvatarPicker<MeChangeInfoRequest>
               name="avatar"
-              className="size-30"
+              className="size-30 shrink-0"
               disabled={isDisabled}
             />
             <RHFInput<MeChangeInfoRequest>

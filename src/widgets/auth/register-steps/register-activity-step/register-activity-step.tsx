@@ -31,7 +31,7 @@ export const RegisterActivityStep = () => {
         render={({ field }) => (
           <div className="mx-2">
             <Slider
-              className="mt-8"
+              className="mt-2"
               min={0}
               max={3}
               withMarks

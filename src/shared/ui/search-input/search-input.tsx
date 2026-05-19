@@ -1,6 +1,6 @@
 import { cn } from '../../lib/utils';
 import type { SearchInputProps } from './search-input.types';
-import { Search } from 'lucide-react';
+import { Loader2, Search } from 'lucide-react';
 
 export const SearchInput = ({
   className,
@@ -8,6 +8,7 @@ export const SearchInput = ({
   wrapperClassName,
   filtersSlot,
   placeholder,
+  loading,
   ...props
 }: SearchInputProps) => {
   return (
@@ -28,11 +29,10 @@ export const SearchInput = ({
         type="button">
         <Search className="size-full" />
       </button>
-      {filtersSlot && (
-        <div className="text-primary absolute top-0 right-0 flex h-full w-14 items-center justify-center">
-          {filtersSlot}
-        </div>
-      )}
+      <div className="text-primary absolute top-0 right-0 flex h-full w-14 items-center justify-center">
+        {filtersSlot ||
+          (loading && <Loader2 className="size-6 animate-spin" />)}
+      </div>
     </div>
   );
 };
