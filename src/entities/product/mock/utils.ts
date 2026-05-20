@@ -23,7 +23,7 @@ export const createMockDetailedProduct = (
 
   vitamins: Array.from({ length: 5 }, () => ({
     name: faker.string.alpha({ length: 2 }),
-    value: faker.number.int({ min: 1, max: 100 }),
+    value: faker.number.float({ min: 0, max: 1 }),
   })),
   description: faker.lorem.paragraph(),
   ingridients: Array.from({ length: 5 }, () => faker.lorem.word()),

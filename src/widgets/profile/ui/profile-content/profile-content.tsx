@@ -16,13 +16,13 @@ export const ProfileContent = ({
   const avatarIndexBg = user?.avatar || 0;
 
   return (
-    <div {...props} className={cn('pt-safe-0', className)}>
+    <div {...props} className={cn('pt-safe-0 flex h-full flex-col', className)}>
       <img
         src={`/images/avatars/image-${avatarIndexBg}.png`}
         alt={`Аватар №${avatarIndexBg}`}
         className="absolute -top-25 left-0 -z-1 h-auto w-full opacity-50 blur-2xl"
       />
-      <div className="bg-accent-background relative mt-18 flex flex-1 flex-col gap-5 rounded-t-[30px] px-4 pt-8">
+      <div className="bg-accent-background relative mt-18 flex flex-1 flex-col gap-5 rounded-t-[30px] px-4 pt-8 pb-2">
         <ProfileHeader
           isOther={isOther}
           avatar={user?.avatar}
@@ -33,7 +33,7 @@ export const ProfileContent = ({
           birthdate={user?.birthdate}
         />
         <ProfileDiseases diseases={user?.diseases} />
-        <ProfileAchievements achievements={user?.achievements} />
+        {!isOther && <ProfileAchievements achievements={user?.achievements} />}
         {!isOther && <ProfileFriends />}
       </div>
     </div>

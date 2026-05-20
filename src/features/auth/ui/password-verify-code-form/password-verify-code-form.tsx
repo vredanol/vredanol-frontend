@@ -17,6 +17,7 @@ export const PasswordVerifyCodeForm = ({
   onSubmit,
   isSendCodeError,
   onResend,
+  email,
 }: PasswordVerifyCodeFormProps) => {
   const { mutateAsync: resendAsyncMutation } =
     usePasswordResendVerifyCodeMutation();
@@ -66,7 +67,7 @@ export const PasswordVerifyCodeForm = ({
       <form onSubmit={handleSubmit(onFormSubmit, onError)}>
         <p className="text-muted mb-3 text-center font-semibold">
           Код подтверждения был отправлен
-          <br /> на Вашу почту {user?.email}
+          <br /> на Вашу почту {email || user?.email}
         </p>
         <RHFInputOTP<PasswordVerifyCodeRequest>
           name="otp"

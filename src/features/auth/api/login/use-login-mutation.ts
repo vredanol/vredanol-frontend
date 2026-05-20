@@ -19,6 +19,8 @@ export const useLoginMutation = () => {
     },
 
     onSuccess: (user) => {
+      console.log('setUser(user) login;', user);
+
       setUser(user);
       navigate({ to: '/profile' });
     },

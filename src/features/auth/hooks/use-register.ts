@@ -17,10 +17,10 @@ export const useRegister = () => {
   const methods = useForm<RegisterInput>({
     defaultValues: {
       nickname: 'asdsada',
-      email: 'asdasda@ads.das',
+      email: 'egregr381@gmail.com',
       diseases: [],
       excludedProducts: [],
-      password: 'sdadasdsdsaasdsad',
+      password: '12341234',
       activityLevel: 1,
       gender: 0,
       avatar: 0,

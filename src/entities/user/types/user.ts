@@ -24,5 +24,4 @@ export type OtherUser = Pick<
   | 'weight'
   | 'gender'
   | 'activityLevel'
-  | 'achievements'
 > & { friendStatus: FriendStatus };

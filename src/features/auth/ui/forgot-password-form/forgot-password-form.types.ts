@@ -1,3 +1,3 @@
 export type ForgotPasswordFormProps = {
-  onSubmit: () => void;
+  onSubmit: (email: string) => void;
 };

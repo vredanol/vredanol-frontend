@@ -24,12 +24,14 @@ export const UserCard = ({ user, className, ...props }: UserCardProps) => {
         <AvatarWithFallback index={avatar} className="size-15.5 shrink-0" />
         <div className="flex min-w-0 flex-col">
           <span className="truncate text-base font-semibold text-[#007aff]">
-            {nickname}asdasdasdasadasdasdads
+            {nickname}
           </span>
           <span className="text-sm">
             {age} {ageWord}
           </span>
-          <span className="text-muted text-xs">id: {id}</span>
+          <span className="text-muted text-xs">
+            id: {String(id).padStart(6, '0')}
+          </span>
         </div>
       </div>
       <Button

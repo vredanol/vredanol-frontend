@@ -18,10 +18,16 @@ export const Vitamins = ({ items, className, ...props }: VitaminsProps) => {
         items={items}
         carouselItemClassName="basis-15.5"
         renderItem={({ name, value }, index) => (
-          <Gauge key={index} value={value} size={62} thickness={5}>
+          <Gauge
+            key={index}
+            value={value}
+            size={62}
+            thickness={5}
+            min={0}
+            max={1}>
             <GaugeIndicator>
               <GaugeTrack />
-              <GaugeRange min={0} max={100} />
+              <GaugeRange />
             </GaugeIndicator>
             <GaugeValueText className="text-xl">{name}</GaugeValueText>
           </Gauge>

@@ -27,7 +27,7 @@ export const ForgotPasswordForm = ({ onSubmit }: ForgotPasswordFormProps) => {
   const onFormSubmit = async (data: ForgotPasswordRequest) => {
     try {
       await mutateAsync(data);
-      onSubmit();
+      onSubmit(data.email);
     } catch (error) {
       toast.error(
         error instanceof Error ? error.message : 'Ошибка при отправке кода'

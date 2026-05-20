@@ -11,7 +11,7 @@ export const analyticsMockHandlers = [
         { length: faker.number.int({ min: 0, max: 8 }) },
         () => ({
           name: faker.string.alpha({ length: 2 }),
-          value: faker.number.int({ min: 1, max: 100 }),
+          value: faker.number.float({ min: 0, max: 1 }),
         })
       ),
       summary: Array.from(
