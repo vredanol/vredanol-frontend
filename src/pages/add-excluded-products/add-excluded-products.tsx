@@ -10,7 +10,6 @@ import { useDebounce } from '@/shared/hooks';
 import { GeneralLayout, SearchInput } from '@/shared/ui';
 import { Button, toast } from '@/shared/ui/kit';
 import { useRouter } from '@tanstack/react-router';
-import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
 
 export const AddExcludedProducts = () => {
@@ -60,6 +59,7 @@ export const AddExcludedProducts = () => {
             onChange={(event) => setSearchValue(event.target.value)}
             value={searchValue}
             loading={isCatalogFetching}
+            className="mb-5"
           />
         </>
       }

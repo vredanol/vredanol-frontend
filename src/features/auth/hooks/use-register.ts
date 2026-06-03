@@ -16,11 +16,11 @@ import { useNavigate, useSearch } from '@tanstack/react-router';
 export const useRegister = () => {
   const methods = useForm<RegisterInput>({
     defaultValues: {
-      nickname: 'asdsada',
-      email: 'egregr381@gmail.com',
+      nickname: '',
+      email: '',
       diseases: [],
       excludedProducts: [],
-      password: '12341234',
+      password: '',
       activityLevel: 1,
       gender: 0,
       avatar: 0,

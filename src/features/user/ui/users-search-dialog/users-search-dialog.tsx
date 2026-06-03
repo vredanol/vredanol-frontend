@@ -11,7 +11,7 @@ import {
   DialogDescription,
   Skeleton,
 } from '@/shared/ui/kit';
-import { Loader2, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { useState } from 'react';
 
 export const UsersSearchDialog = () => {

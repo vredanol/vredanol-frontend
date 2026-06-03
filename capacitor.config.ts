@@ -14,13 +14,16 @@ const config: CapacitorConfig = {
   }),
   plugins: {
     SplashScreen: {
-      launchShowDuration: 500,
+      launchShowDuration: 200,
       backgroundColor: '#f4f6f6',
       showSpinner: false,
       androidScaleType: 'CENTER_CROP',
     },
     ScreenOrientation: {
       default: 'portrait',
+    },
+    CapacitorHttp: {
+      enabled: true,
     },
   },
 };

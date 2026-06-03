@@ -14,6 +14,10 @@ export const useProcessScan = ({ onBack }: { onBack: () => void }) => {
     useScanMutation();
 
   useEffect(() => {
+    if (product) {
+      return;
+    }
+
     const scanProduct = async () => {
       try {
         let response;

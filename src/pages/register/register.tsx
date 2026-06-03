@@ -8,7 +8,6 @@ import {
 import { FormProvider } from 'react-hook-form';
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/shared/ui/kit';
-import { Loader2 } from 'lucide-react';
 
 export const Register = () => {
   const {
