@@ -6,11 +6,14 @@ export {
   useLoginMutation,
   useLogoutMutation,
   useRegisterMutation,
+  useOauthLoginMutation,
   loginSchema,
   registerSchema,
   forgotPasswordSchema,
   resetPasswordSchema,
   passwordVerifyCodeSchema,
+  type OauthLoginRequest,
+  type OauthLoginResponse,
   type LoginRequest,
   type LoginResponse,
   type LoginSchema,
@@ -30,7 +33,7 @@ export {
   type PasswordResendVerifyCodeResponse,
 } from './api';
 
-export { useAuthState, useRegister } from './hooks';
+export { useAuthState, useRegister, useOauthLogin } from './hooks';
 
 export {
   AuthView,
@@ -47,3 +50,5 @@ export {
 export { authMockHandlers } from './mock';
 
 export { REGISTER_STEPS, OTP_LENGTH, OTP_RESEND_FREQUENCY } from './const';
+
+export type { OauthCode } from './types';

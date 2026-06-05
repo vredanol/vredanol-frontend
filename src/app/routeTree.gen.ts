@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root';
 import { Route as ProtectedRouteRouteImport } from './routes/_protected/route';
 import { Route as AuthRouteRouteImport } from './routes/_auth/route';
 import { Route as AuthIndexRouteImport } from './routes/_auth/index';
+import { Route as AuthYaOauthRouteImport } from './routes/_auth/ya-oauth';
 import { Route as AuthRegisterRouteImport } from './routes/_auth/register';
 import { Route as ProtectedScanIndexRouteImport } from './routes/_protected/scan/index';
 import { Route as ProtectedProfileIndexRouteImport } from './routes/_protected/profile/index';
@@ -37,6 +38,11 @@ const AuthRouteRoute = AuthRouteRouteImport.update({
 const AuthIndexRoute = AuthIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AuthRouteRoute,
+} as any);
+const AuthYaOauthRoute = AuthYaOauthRouteImport.update({
+  id: '/ya-oauth',
+  path: '/ya-oauth',
   getParentRoute: () => AuthRouteRoute,
 } as any);
 const AuthRegisterRoute = AuthRegisterRouteImport.update({
@@ -112,6 +118,7 @@ const ProtectedProfileExcludedProductsAddRoute =
 export interface FileRoutesByFullPath {
   '/': typeof AuthIndexRoute;
   '/register': typeof AuthRegisterRoute;
+  '/ya-oauth': typeof AuthYaOauthRoute;
   '/login/forgot-password': typeof AuthLoginForgotPasswordRoute;
   '/products/$productId': typeof ProtectedProductsProductIdRoute;
   '/profile/$userId': typeof ProtectedProfileUserIdRoute;
@@ -128,6 +135,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof AuthIndexRoute;
   '/register': typeof AuthRegisterRoute;
+  '/ya-oauth': typeof AuthYaOauthRoute;
   '/login/forgot-password': typeof AuthLoginForgotPasswordRoute;
   '/products/$productId': typeof ProtectedProductsProductIdRoute;
   '/profile/$userId': typeof ProtectedProfileUserIdRoute;
@@ -146,6 +154,7 @@ export interface FileRoutesById {
   '/_auth': typeof AuthRouteRouteWithChildren;
   '/_protected': typeof ProtectedRouteRouteWithChildren;
   '/_auth/register': typeof AuthRegisterRoute;
+  '/_auth/ya-oauth': typeof AuthYaOauthRoute;
   '/_auth/': typeof AuthIndexRoute;
   '/_auth/login/forgot-password': typeof AuthLoginForgotPasswordRoute;
   '/_protected/products/$productId': typeof ProtectedProductsProductIdRoute;
@@ -165,6 +174,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/register'
+    | '/ya-oauth'
     | '/login/forgot-password'
     | '/products/$productId'
     | '/profile/$userId'
@@ -181,6 +191,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/register'
+    | '/ya-oauth'
     | '/login/forgot-password'
     | '/products/$productId'
     | '/profile/$userId'
@@ -198,6 +209,7 @@ export interface FileRouteTypes {
     | '/_auth'
     | '/_protected'
     | '/_auth/register'
+    | '/_auth/ya-oauth'
     | '/_auth/'
     | '/_auth/login/forgot-password'
     | '/_protected/products/$productId'
@@ -239,6 +251,13 @@ declare module '@tanstack/react-router' {
       path: '/';
       fullPath: '/';
       preLoaderRoute: typeof AuthIndexRouteImport;
+      parentRoute: typeof AuthRouteRoute;
+    };
+    '/_auth/ya-oauth': {
+      id: '/_auth/ya-oauth';
+      path: '/ya-oauth';
+      fullPath: '/ya-oauth';
+      preLoaderRoute: typeof AuthYaOauthRouteImport;
       parentRoute: typeof AuthRouteRoute;
     };
     '/_auth/register': {
@@ -337,6 +356,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthRouteRouteChildren {
   AuthRegisterRoute: typeof AuthRegisterRoute;
+  AuthYaOauthRoute: typeof AuthYaOauthRoute;
   AuthIndexRoute: typeof AuthIndexRoute;
   AuthLoginForgotPasswordRoute: typeof AuthLoginForgotPasswordRoute;
   AuthLoginIndexRoute: typeof AuthLoginIndexRoute;
@@ -344,6 +364,7 @@ interface AuthRouteRouteChildren {
 
 const AuthRouteRouteChildren: AuthRouteRouteChildren = {
   AuthRegisterRoute: AuthRegisterRoute,
+  AuthYaOauthRoute: AuthYaOauthRoute,
   AuthIndexRoute: AuthIndexRoute,
   AuthLoginForgotPasswordRoute: AuthLoginForgotPasswordRoute,
   AuthLoginIndexRoute: AuthLoginIndexRoute,

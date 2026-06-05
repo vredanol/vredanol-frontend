@@ -21,6 +21,7 @@ const API_SEGMENTS = {
 
 export const API_ENDPOINTS = {
   AUTH: {
+    OAUTH_LOGIN: joinPaths(API_SEGMENTS.AUTH, 'oauth-login'),
     LOGIN: joinPaths(API_SEGMENTS.AUTH, 'login'),
     REGISTER: joinPaths(API_SEGMENTS.AUTH, 'register'),
     LOGOUT: joinPaths(API_SEGMENTS.AUTH, 'logout'),

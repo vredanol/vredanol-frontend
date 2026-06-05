@@ -36,3 +36,9 @@ export {
   usePasswordResetMutation,
   usePasswordResendVerifyCodeMutation,
 } from './password';
+
+export {
+  type OauthLoginRequest,
+  type OauthLoginResponse,
+  useOauthLoginMutation,
+} from './oauth-login';

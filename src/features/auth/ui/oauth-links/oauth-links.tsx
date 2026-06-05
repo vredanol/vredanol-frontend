@@ -27,15 +27,15 @@ export const OauthLinks = ({ inverseTextColor, ...props }: OauthLinksProps) => {
         {textSeparator}
       </div>
       <ul className="mt-3 flex justify-center gap-2">
-        {OAUTH_LINKS.map(({ label, iconSrc }) => (
+        {OAUTH_LINKS.map(({ label, iconSrc, href }) => (
           <li key={label}>
-            <button
-              type="button"
+            <a
+              href={href}
               className="size-10 rounded-full"
               aria-label={label}
               onClick={() => {}}>
               <img src={iconSrc} alt={label} className="size-full" />
-            </button>
+            </a>
           </li>
         ))}
       </ul>

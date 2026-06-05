@@ -10,9 +10,17 @@ import type {
   PasswordResendVerifyCodeResponse,
   PasswordVerifyCodeResponse,
   ResetPasswordResponse,
+  OauthLoginResponse,
 } from '../api';
 
 export const authMockHandlers = [
+  createMockRoute<OauthLoginResponse>({
+    method: 'post',
+    endpoint: API_ENDPOINTS.AUTH.OAUTH_LOGIN,
+    dataFactory: () => createMockUser(),
+    forceError: false,
+  }),
+
   createMockRoute<LoginResponse>({
     method: 'post',
     endpoint: API_ENDPOINTS.AUTH.LOGIN,
