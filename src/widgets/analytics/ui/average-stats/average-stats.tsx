@@ -20,7 +20,7 @@ export const AverageStats = ({
   const { data: me } = useMeQuery();
 
   const caloriesRate =
-    me?.caloriesNorm && calories && calories / me.caloriesNorm;
+    me?.caloriesNorm && calories !== null && calories / me.caloriesNorm;
 
   const formattedDate =
     date &&
@@ -72,7 +72,9 @@ export const AverageStats = ({
               <GaugeTrack />
               <GaugeRange />
             </GaugeIndicator>
-            <GaugeValueText>{caloriesRate?.toFixed(2)}</GaugeValueText>
+            <GaugeValueText>
+              {caloriesRate && caloriesRate.toFixed(2)}
+            </GaugeValueText>
             <GaugeLabel className="text-sm">
               Средний&nbsp;каллораж питания
             </GaugeLabel>

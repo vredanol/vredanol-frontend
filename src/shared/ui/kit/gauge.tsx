@@ -158,7 +158,7 @@ function useGaugeContext(consumerName: string) {
 }
 
 interface GaugeProps extends DivProps {
-  value?: number | null | undefined;
+  value?: number | null | undefined | false;
   getValueText?(value: number, min: number, max: number): string;
   min?: number;
   max?: number;

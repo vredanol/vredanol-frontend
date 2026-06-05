@@ -1,15 +1,16 @@
 import { useAnalyticsQuery } from '@/features/analytics';
 import {
   getDateBoundaries,
-  calculateAverageMetrics,
   calculateNutritionSum,
+  calculateAverageHazardRate,
+  calculateAverageCalories,
 } from '../lib';
 import {
   useActiveHistoryGroup,
   useProductsHistoryQuery,
   type HistoryProduct,
 } from '@/features/history';
-import { type GroupedByDate } from '@/shared/lib/utils';
+import { groupByDate, type GroupedByDate } from '@/shared/lib/utils';
 import { getRouteApi } from '@tanstack/react-router';
 import { eachDayOfInterval, format } from 'date-fns';
 import { useEffect } from 'react';
@@ -44,7 +45,7 @@ export const useAnalytics = () => {
   }, [tab, customFromKey, customToKey, navigate]);
 
   const getCurrentHistory = (history?: HistoryProduct[]) => {
-    if (!history) return [];
+    if (!history) return history;
 
     const startTime = start ? new Date(start).getTime() : null;
     const endTime = end ? new Date(end).getTime() : null;
@@ -59,6 +60,10 @@ export const useAnalytics = () => {
 
   const currentHistory = getCurrentHistory(productsHistory);
 
+  const currentGroups = currentHistory
+    ? groupByDate(currentHistory, (item) => item.consumedAt)
+    : undefined;
+
   const historyDateKey = weekDayDateKey || format(new Date(), 'yyyy-MM-dd');
 
   const { activeGroup, groups } = useActiveHistoryGroup(
@@ -67,13 +72,22 @@ export const useAnalytics = () => {
     'consumedAt'
   );
 
-  const currentHistoryGroup =
-    activeGroup || !productsHistory
-      ? activeGroup
-      : {
-          date: historyDateKey,
-          items: [],
-        };
+  let currentHistoryGroup;
+  if (activeGroup || !productsHistory) {
+    currentHistoryGroup = activeGroup;
+  } else {
+    currentHistoryGroup = {
+      date: historyDateKey,
+      items: [],
+    };
+  }
+
+  console.log('==========================');
+  console.log('==========================');
+  console.log('==========================');
+  console.log('groups', groups);
+  console.log('activeGroup', activeGroup);
+  console.log('currentHistoryGroup', currentHistoryGroup);
 
   const getWeekDaysMetrics = (groupsList?: GroupedByDate<HistoryProduct>[]) => {
     if (tab !== 'week' || !groupsList) return null;
@@ -109,7 +123,8 @@ export const useAnalytics = () => {
     weekDayDateKey,
     customFromKey,
     weekDaysMetrics: getWeekDaysMetrics(groups),
-    averageMetrics: calculateAverageMetrics(currentHistory),
+    averageHazardRate: calculateAverageHazardRate(currentHistory),
+    averageCalories: calculateAverageCalories(currentGroups),
     customToKey,
     analyticsDetails,
   };

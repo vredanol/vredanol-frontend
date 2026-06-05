@@ -1,2 +1,6 @@
 export { getDateBoundaries } from './get-date-boundaries';
-export { calculateNutritionSum, calculateAverageMetrics } from './metrics';
+export {
+  calculateNutritionSum,
+  calculateAverageHazardRate,
+  calculateAverageCalories,
+} from './metrics';

@@ -36,7 +36,7 @@ export const REGISTER_STEPS: Step[] = [
   },
   {
     key: 'EXCLUDE_PRODUCTS',
-    title: 'Какие продукты вы исключили?',
+    title: 'Какие продукты вы бы исключили?',
     description: '',
     order: 2,
     fields: ['excludedProducts'],

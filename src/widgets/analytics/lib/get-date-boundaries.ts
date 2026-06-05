@@ -37,7 +37,7 @@ export const getDateBoundaries = ({
     }
     case 'month': {
       start = startOfMonth(now);
-      end = now;
+      end = endOfDay(now);
       break;
     }
     case 'custom': {

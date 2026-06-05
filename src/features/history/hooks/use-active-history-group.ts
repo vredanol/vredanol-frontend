@@ -2,7 +2,7 @@ import { groupByDate } from '@/shared/lib/utils';
 import type { AnyHistoryProduct } from '../types';
 
 export const useActiveHistoryGroup = <T extends AnyHistoryProduct>(
-  dateKey: string | undefined,
+  activeDateKey: string | undefined,
   history: T[] | undefined,
   datePropKey: keyof T & string
 ) => {
@@ -10,7 +10,7 @@ export const useActiveHistoryGroup = <T extends AnyHistoryProduct>(
     ? groupByDate(history, (item) => item[datePropKey] as string)
     : undefined;
 
-  const activeGroup = groups?.find((g) => g.date === dateKey);
+  const activeGroup = groups?.find((g) => g.date === activeDateKey);
 
   return { groups, activeGroup };
 };

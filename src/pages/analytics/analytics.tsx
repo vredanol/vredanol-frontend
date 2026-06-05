@@ -13,8 +13,13 @@ import {
 import { format } from 'date-fns';
 
 export const Analytics = () => {
-  const { tab, weekDayDateKey, averageMetrics, analyticsDetails } =
-    useAnalytics();
+  const {
+    tab,
+    weekDayDateKey,
+    averageHazardRate,
+    averageCalories,
+    analyticsDetails,
+  } = useAnalytics();
 
   const showHistory = tab === 'day' || (tab === 'week' && weekDayDateKey);
 
@@ -31,8 +36,8 @@ export const Analytics = () => {
           date={
             tab === 'day' ? format(new Date(), 'yyyy-MM-dd') : weekDayDateKey
           }
-          hazardRate={averageMetrics?.hazardRate}
-          calories={averageMetrics?.calories}
+          hazardRate={averageHazardRate}
+          calories={averageCalories}
         />
         {showHistory && <AnalyticsProductsHistory />}
         <Vitamins items={analyticsDetails?.vitamins} />

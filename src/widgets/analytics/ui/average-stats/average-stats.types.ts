@@ -1,5 +1,5 @@
 export type AverageStatsProps = React.HTMLAttributes<HTMLDivElement> & {
   date?: string;
-  hazardRate?: number;
-  calories?: number;
+  hazardRate: number | null;
+  calories: number | null;
 };
