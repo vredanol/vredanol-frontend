@@ -3,6 +3,8 @@
 
 interface ImportMetaEnv {
   readonly VITE_DOMAIN_NAME: string;
+  readonly VITE_YA_OAUTH_URL: string;
+  readonly VITE_YA_OAUTH_CLIENT_ID: string;
 }
 
 interface ImportMeta {

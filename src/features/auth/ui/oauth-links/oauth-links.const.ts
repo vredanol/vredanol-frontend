@@ -6,6 +6,6 @@ export const OAUTH_LINKS = [
   {
     label: 'Войти через Яндекс',
     iconSrc: '/images/yandex.png',
-    href: import.meta.env.VITE_YA_OAUTH_URL,
+    type: 'yandex',
   },
 ] as const;

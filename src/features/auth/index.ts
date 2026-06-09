@@ -51,4 +51,4 @@ export { authMockHandlers } from './mock';
 
 export { REGISTER_STEPS, OTP_LENGTH, OTP_RESEND_FREQUENCY } from './const';
 
-export type { OauthCode } from './types';
+export type { OauthCode, OauthType } from './types';
