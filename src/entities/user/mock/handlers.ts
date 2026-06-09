@@ -20,7 +20,7 @@ export const userMockHandlers = [
     method: 'get',
     endpoint: API_ENDPOINTS.ME.INDEX,
     dataFactory: () => createMockUser(),
-    forceError: false, // true to check auth
+    forceError: true, // true to check auth
   }),
   createMockRoute<MeChangeInfoResponse>({
     method: 'patch',

@@ -8,6 +8,8 @@ import { Browser } from '@capacitor/browser';
 import { SITE_URL } from '@/shared/const';
 
 export const OauthLinks = ({ inverseTextColor, ...props }: OauthLinksProps) => {
+  console.log('ENV', import.meta.env.VITE_YA_OAUTH_URL);
+
   const oauthLogin = async (_type: OauthType) => {
     const baseOauthURL = import.meta.env.VITE_YA_OAUTH_URL;
 
