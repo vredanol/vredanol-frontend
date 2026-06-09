@@ -4,6 +4,7 @@ import { Pencil } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import type { ProfileHeaderProps } from './profile-header.types';
 import { calculateAge } from '@/shared/lib/utils';
+import pluralize from 'plural-ru';
 
 const Metric = ({
   title,
@@ -26,10 +27,13 @@ export const ProfileHeader = ({
   id,
   height,
   weight,
+  caloriesNorm,
   birthdate,
   isOther,
   className,
 }: ProfileHeaderProps) => {
+  const age = birthdate ? calculateAge(new Date(birthdate)) : undefined;
+
   return (
     <section className={className}>
       <header className="relative flex gap-4">
@@ -70,15 +74,26 @@ export const ProfileHeader = ({
           </span>
         </div>
       </header>
-      <div className="bg-background mt-5 flex items-center justify-between rounded-3xl p-4 shadow-md">
-        <Metric
-          title="лет"
-          value={birthdate ? calculateAge(new Date(birthdate)) : undefined}
-        />
-        <Separator orientation="vertical" className="bg-muted my-2" />
-        <Metric title="рост" value={height} />
-        <Separator orientation="vertical" className="bg-muted my-2" />
-        <Metric title="вес" value={weight} />
+      <div className="bg-background mt-5 rounded-3xl p-4 shadow-md">
+        <div className="flex items-center justify-between">
+          <Metric
+            title={age ? pluralize(age, 'год', 'года', 'лет') : 'лет'}
+            value={age}
+          />
+          {!isOther && (
+            <>
+              <Separator orientation="vertical" className="bg-muted my-2" />
+              <Metric title="рост" value={height} />
+              <Separator orientation="vertical" className="bg-muted my-2" />
+              <Metric title="вес" value={weight} />
+            </>
+          )}
+        </div>
+        {!isOther && (
+          <div className="mt-2">
+            <Metric title="Норма калорий" value={caloriesNorm} />
+          </div>
+        )}
       </div>
     </section>
   );

@@ -9,6 +9,8 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root';
+import { Route as PolicyRouteImport } from './routes/policy';
+import { Route as ConsentRouteImport } from './routes/consent';
 import { Route as ProtectedRouteRouteImport } from './routes/_protected/route';
 import { Route as AuthRouteRouteImport } from './routes/_auth/route';
 import { Route as AuthIndexRouteImport } from './routes/_auth/index';
@@ -27,6 +29,16 @@ import { Route as AuthLoginForgotPasswordRouteImport } from './routes/_auth/logi
 import { Route as ProtectedProfileExcludedProductsIndexRouteImport } from './routes/_protected/profile/excluded-products/index';
 import { Route as ProtectedProfileExcludedProductsAddRouteImport } from './routes/_protected/profile/excluded-products/add';
 
+const PolicyRoute = PolicyRouteImport.update({
+  id: '/policy',
+  path: '/policy',
+  getParentRoute: () => rootRouteImport,
+} as any);
+const ConsentRoute = ConsentRouteImport.update({
+  id: '/consent',
+  path: '/consent',
+  getParentRoute: () => rootRouteImport,
+} as any);
 const ProtectedRouteRoute = ProtectedRouteRouteImport.update({
   id: '/_protected',
   getParentRoute: () => rootRouteImport,
@@ -117,6 +129,8 @@ const ProtectedProfileExcludedProductsAddRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthIndexRoute;
+  '/consent': typeof ConsentRoute;
+  '/policy': typeof PolicyRoute;
   '/register': typeof AuthRegisterRoute;
   '/ya-oauth': typeof AuthYaOauthRoute;
   '/login/forgot-password': typeof AuthLoginForgotPasswordRoute;
@@ -134,6 +148,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof AuthIndexRoute;
+  '/consent': typeof ConsentRoute;
+  '/policy': typeof PolicyRoute;
   '/register': typeof AuthRegisterRoute;
   '/ya-oauth': typeof AuthYaOauthRoute;
   '/login/forgot-password': typeof AuthLoginForgotPasswordRoute;
@@ -153,6 +169,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport;
   '/_auth': typeof AuthRouteRouteWithChildren;
   '/_protected': typeof ProtectedRouteRouteWithChildren;
+  '/consent': typeof ConsentRoute;
+  '/policy': typeof PolicyRoute;
   '/_auth/register': typeof AuthRegisterRoute;
   '/_auth/ya-oauth': typeof AuthYaOauthRoute;
   '/_auth/': typeof AuthIndexRoute;
@@ -173,6 +191,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
     | '/'
+    | '/consent'
+    | '/policy'
     | '/register'
     | '/ya-oauth'
     | '/login/forgot-password'
@@ -190,6 +210,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo;
   to:
     | '/'
+    | '/consent'
+    | '/policy'
     | '/register'
     | '/ya-oauth'
     | '/login/forgot-password'
@@ -208,6 +230,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_auth'
     | '/_protected'
+    | '/consent'
+    | '/policy'
     | '/_auth/register'
     | '/_auth/ya-oauth'
     | '/_auth/'
@@ -228,10 +252,26 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   AuthRouteRoute: typeof AuthRouteRouteWithChildren;
   ProtectedRouteRoute: typeof ProtectedRouteRouteWithChildren;
+  ConsentRoute: typeof ConsentRoute;
+  PolicyRoute: typeof PolicyRoute;
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/policy': {
+      id: '/policy';
+      path: '/policy';
+      fullPath: '/policy';
+      preLoaderRoute: typeof PolicyRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    '/consent': {
+      id: '/consent';
+      path: '/consent';
+      fullPath: '/consent';
+      preLoaderRoute: typeof ConsentRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
     '/_protected': {
       id: '/_protected';
       path: '';
@@ -409,6 +449,8 @@ const ProtectedRouteRouteWithChildren = ProtectedRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   AuthRouteRoute: AuthRouteRouteWithChildren,
   ProtectedRouteRoute: ProtectedRouteRouteWithChildren,
+  ConsentRoute: ConsentRoute,
+  PolicyRoute: PolicyRoute,
 };
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

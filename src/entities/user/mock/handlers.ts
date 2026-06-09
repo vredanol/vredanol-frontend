@@ -20,7 +20,7 @@ export const userMockHandlers = [
     method: 'get',
     endpoint: API_ENDPOINTS.ME.INDEX,
     dataFactory: () => createMockUser(),
-    forceError: true, // true to check auth
+    forceError: false, // true to check auth
   }),
   createMockRoute<MeChangeInfoResponse>({
     method: 'patch',
@@ -47,12 +47,8 @@ export const userMockHandlers = [
         nickname: user.nickname,
         avatar: user.avatar,
         birthdate: user.birthdate,
-        diseases: user.diseases,
-        height: user.height,
-        weight: user.weight,
         gender: user.gender,
         activityLevel: user.activityLevel,
-        achievements: user.achievements,
         friendStatus: createMockFriendStatus(),
       };
     },

@@ -28,11 +28,12 @@ export const ProfileContent = ({
           avatar={user?.avatar}
           nickname={user?.nickname}
           id={user?.id}
-          height={user?.height}
-          weight={user?.weight}
+          height={isOther ? undefined : user?.height}
+          weight={isOther ? undefined : user?.weight}
+          caloriesNorm={isOther ? undefined : user?.caloriesNorm}
           birthdate={user?.birthdate}
         />
-        <ProfileDiseases diseases={user?.diseases} />
+        {!isOther && <ProfileDiseases diseases={user?.diseases} />}
         {!isOther && <ProfileAchievements achievements={user?.achievements} />}
         {!isOther && <ProfileFriends />}
       </div>

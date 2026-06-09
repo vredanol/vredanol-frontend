@@ -23,3 +23,4 @@ export { ScannerAngles } from './scanner-angles';
 export { InputLabel } from './input-label';
 export { FeedbackDialog } from './feedback-dialog';
 export { NativeBackButtonHandler } from './native-back-button-handler';
+export { PolicyDocument } from './policy-document';

@@ -15,13 +15,5 @@ export type UserForList = Pick<
 
 export type OtherUser = Pick<
   User,
-  | 'id'
-  | 'nickname'
-  | 'avatar'
-  | 'birthdate'
-  | 'diseases'
-  | 'height'
-  | 'weight'
-  | 'gender'
-  | 'activityLevel'
+  'id' | 'nickname' | 'avatar' | 'birthdate' | 'gender' | 'activityLevel'
 > & { friendStatus: FriendStatus };

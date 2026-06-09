@@ -63,13 +63,19 @@ export const RegisterMainStep = () => {
       <label className="mt-4 flex cursor-pointer items-center gap-2.5">
         <RHFCheckbox<RegisterInput> name="policy" />
         <span className="text-sm">
-          Я согласен с&nbsp;условиями{' '}
+          Я&nbsp;даю{' '}
           <Link
-            to="/"
+            to="/consent"
             className="text-primary underline-offset-2 transition-colors hover:underline">
-            политики&nbsp;конфиденциальности
+            согласие на&nbsp;обработку моих персональных&nbsp;данных
           </Link>{' '}
-          и&nbsp;даю согласие на&nbsp;обрабоку персональных&nbsp;данных
+          в&nbsp;целях регистрации и&nbsp;обеспечения работы сервиса
+          и&nbsp;подтверждаю, что ознакомлен(а) с&nbsp;
+          <Link
+            to="/policy"
+            className="text-primary underline-offset-2 transition-colors hover:underline">
+            политикой&nbsp;конфиденциальности
+          </Link>
         </span>
       </label>
     </>
