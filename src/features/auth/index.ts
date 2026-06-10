@@ -45,10 +45,19 @@ export {
   PasswordVerifyCodeForm,
   ResetPasswordForm,
   OTPTimer,
+  OauthBridge,
 } from './ui';
 
 export { authMockHandlers } from './mock';
 
-export { REGISTER_STEPS, OTP_LENGTH, OTP_RESEND_FREQUENCY } from './const';
+export {
+  REGISTER_STEPS,
+  OTP_LENGTH,
+  OTP_RESEND_FREQUENCY,
+  NATIVE_OAUTH_STATE,
+  OAUTH_SCHEME,
+} from './const';
 
 export type { OauthCode, OauthType } from './types';
+
+export { openOauthUrl } from './lib';

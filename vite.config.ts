@@ -64,6 +64,7 @@ export default defineConfig(({ mode }) => {
           ],
         },
         workbox: {
+          navigateFallbackDenylist: [/^\/\.well-known\//],
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,webp}'],
           globIgnores: ['stats.html'],
           navigateFallback: 'index.html',

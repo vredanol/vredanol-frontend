@@ -1,27 +1,12 @@
 import { cn } from '@/shared/lib/utils';
-import { OAUTH_LINKS } from './oauth-links.const';
+import { OAUTH_LINKS, OAUTH_URLS } from './oauth-links.const';
 import type { OauthLinksProps } from './oauth-links.types';
 import { Separator } from '@/shared/ui/kit';
 import type { OauthType } from '../../types';
-import { Capacitor } from '@capacitor/core';
-import { Browser } from '@capacitor/browser';
-import { SITE_URL } from '@/shared/const';
+import { openOauthUrl } from '../../lib';
 
 export const OauthLinks = ({ inverseTextColor, ...props }: OauthLinksProps) => {
-  console.log('ENV', import.meta.env.VITE_YA_OAUTH_URL);
-
-  const oauthLogin = async (_type: OauthType) => {
-    const baseOauthURL = import.meta.env.VITE_YA_OAUTH_URL;
-
-    const redirectUri = encodeURIComponent(`${SITE_URL}/ya-oauth`);
-    const oauthUrl = `${baseOauthURL}&redirect_uri=${redirectUri}`;
-
-    if (Capacitor.isNativePlatform()) {
-      await Browser.open({ url: oauthUrl });
-    } else {
-      window.location.href = oauthUrl;
-    }
-  };
+  const oauthLogin = (type: OauthType) => openOauthUrl(OAUTH_URLS[type]);
 
   const textSeparator = (
     <Separator

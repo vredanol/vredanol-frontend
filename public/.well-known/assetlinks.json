@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.vredanol.app",
+      "sha256_cert_fingerprints": [
+        "B1:79:9F:5B:AB:BF:45:B2:84:42:3E:52:95:EA:06:F8:C4:CF:4D:D2:B9:39:CE:FC:2D:65:4E:48:8F:D8:09:5D"
+      ]
+    }
+  }
+]

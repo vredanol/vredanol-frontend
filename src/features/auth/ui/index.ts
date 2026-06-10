@@ -7,3 +7,4 @@ export { ForgotPasswordForm } from './forgot-password-form';
 export { PasswordVerifyCodeForm } from './password-verify-code-form';
 export { ResetPasswordForm } from './reset-password-form';
 export { OTPTimer } from './otp-timer';
+export { OauthBridge } from './oauth-bridge';

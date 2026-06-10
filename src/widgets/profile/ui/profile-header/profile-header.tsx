@@ -15,7 +15,11 @@ const Metric = ({
 }) => {
   return (
     <div className="flex flex-1 flex-col items-center justify-center">
-      {value ? <span>{value}</span> : <Skeleton className="h-6 w-10" />}
+      {value !== undefined ? (
+        <span>{value}</span>
+      ) : (
+        <Skeleton className="h-6 w-10" />
+      )}
       <span className="text-muted">{title}</span>
     </div>
   );
