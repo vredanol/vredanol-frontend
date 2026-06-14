@@ -33,7 +33,7 @@ export const RegisterActivityStep = () => {
             <Slider
               className="mt-2"
               min={0}
-              max={3}
+              max={4}
               withMarks
               name={field.name}
               disabled={field.disabled}
