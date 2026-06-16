@@ -48,6 +48,7 @@ export const useScanner = (options?: UseScannerOptions) => {
         const targetCode =
           res.barcodes.find((c) => c.format === BarcodeFormat.DataMatrix) ||
           res.barcodes.find((c) => c.format === BarcodeFormat.Ean13) ||
+          res.barcodes.find((c) => c.format === BarcodeFormat.Ean8) ||
           res.barcodes[0];
 
         options?.onSuccess?.({
@@ -97,7 +98,7 @@ export const useScanner = (options?: UseScannerOptions) => {
       (payload, details) => {
         options?.onSuccess?.({
           payload,
-          type: normalizeScanFormat(details.result.format),
+          type: normalizeScanFormat(details.result.format?.format),
         });
         stopCurrentScan();
       },

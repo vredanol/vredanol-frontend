@@ -18,10 +18,6 @@ const MOCK_CARDS = [
     title: 'Лучше всего есть:',
     items: ['на завтрак', 'после тренировки'],
   },
-  {
-    title: 'Не содержит:',
-    items: ['?', '?'],
-  },
 ];
 
 export const ProductStats = ({
@@ -63,7 +59,7 @@ export const ProductStats = ({
             size={130}
             thickness={10}
             min={0}
-            max={1}>
+            max={5}>
             <GaugeIndicator>
               <GaugeTrack />
               <GaugeRange />

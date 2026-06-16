@@ -47,7 +47,7 @@ export const AverageStats = ({
             invert
             thickness={8}
             min={0}
-            max={1}>
+            max={5}>
             <GaugeIndicator>
               <GaugeTrack />
               <GaugeRange />
