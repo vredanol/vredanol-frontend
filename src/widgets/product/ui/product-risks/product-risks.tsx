@@ -1,4 +1,3 @@
-// import styles from './product-risks.module.css';
 import { cn } from '@/shared/lib/utils';
 import type { ProductRisksProps } from './product-risks.types';
 import { Skeleton } from '@/shared/ui/kit';
@@ -21,7 +20,7 @@ export const ProductRisks = ({
         renderItem={(risk) => (
           <div className="card">
             <div className="flex items-center gap-7">
-              <CircleAlert className="text-destructive size-10" />
+              <CircleAlert className="text-destructive size-10 shrink-0" />
               <p className="text-sm">{risk}</p>
             </div>
           </div>

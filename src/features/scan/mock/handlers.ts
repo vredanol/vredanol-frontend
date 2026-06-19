@@ -8,9 +8,10 @@ export const scanMockHandlers = [
     method: 'post',
     dataFactory: createMockHistoryProductScanResult,
   }),
-  createMockRoute<ProductScanResult>({
+  createMockRoute<ProductScanResult[]>({
     endpoint: API_ENDPOINTS.SCAN.RECOGNIZE,
     method: 'post',
-    dataFactory: createMockHistoryProductScanResult,
+    dataFactory: () =>
+      Array.from({ length: 3 }, () => createMockHistoryProductScanResult()),
   }),
 ];

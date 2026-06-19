@@ -1,4 +1,3 @@
-// import styles from './history-product-card.module.css';
 import { useState } from 'react';
 import type { HistoryProductCardProps } from './history-product-card.types';
 import type { AnyHistoryProduct } from '../../types';

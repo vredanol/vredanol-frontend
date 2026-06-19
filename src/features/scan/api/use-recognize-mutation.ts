@@ -11,10 +11,13 @@ export const useRecognizeMutation = () => {
       const formData = new FormData();
       formData.append('image', data.image);
 
-      return await apiClient<ProductScanResult>(API_ENDPOINTS.SCAN.RECOGNIZE, {
-        method: 'POST',
-        body: formData,
-      });
+      return await apiClient<ProductScanResult[]>(
+        API_ENDPOINTS.SCAN.RECOGNIZE,
+        {
+          method: 'POST',
+          body: formData,
+        }
+      );
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: SCANS_HISTORY_KEYS.ALL });

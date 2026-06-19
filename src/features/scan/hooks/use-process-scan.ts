@@ -1,15 +1,12 @@
 import { useEffect, useState } from 'react';
 import { toast } from '@/shared/ui/kit';
 import type { ProductScanResult } from '@/entities/scan';
-import { useRecognizeMutation, useScanMutation } from '../api';
+import { useScanMutation } from '../api';
 import { useScanStore } from '../model';
 
 export const useProcessScan = ({ onBack }: { onBack: () => void }) => {
   const scanResult = useScanStore((s) => s.scanResult);
-  const file = useScanStore((s) => s.file);
   const [product, setProduct] = useState<ProductScanResult>(null);
-  const { mutateAsync: recognizeMutateAsync, isPending: isRecognizing } =
-    useRecognizeMutation();
   const { mutateAsync: scanMutateAsync, isPending: isScanning } =
     useScanMutation();
 
@@ -20,15 +17,11 @@ export const useProcessScan = ({ onBack }: { onBack: () => void }) => {
 
     const scanProduct = async () => {
       try {
-        let response;
-        if (scanResult !== null) {
-          response = await scanMutateAsync(scanResult);
-        } else if (file) {
-          response = await recognizeMutateAsync({ image: file });
-        } else {
+        if (scanResult === null) {
           onBack();
           return;
         }
+        const response = await scanMutateAsync(scanResult);
         setProduct(response);
       } catch (error) {
         onBack();
@@ -40,5 +33,5 @@ export const useProcessScan = ({ onBack }: { onBack: () => void }) => {
     scanProduct();
   }, []);
 
-  return { product, isLoading: isRecognizing || isScanning };
+  return { product, isLoading: isScanning };
 };

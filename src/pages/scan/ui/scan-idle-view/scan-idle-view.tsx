@@ -1,8 +1,14 @@
 import { NavBar } from '@/widgets/nav-bar';
 import { GeneralLayout, ScannerAngles } from '@/shared/ui';
-import { type ScanFormat } from '@/entities/scan';
-import { useEffect } from 'react';
-import { useScanner, useScanStore, usePhotoPicker } from '@/features/scan';
+import type { ProductScanResult, ScanFormat } from '@/entities/scan';
+import { useEffect, useState } from 'react';
+import {
+  useScanner,
+  useScanStore,
+  usePhotoPicker,
+  useRecognizeMutation,
+  SimilarProductsDialog,
+} from '@/features/scan';
 import { getRouteApi } from '@tanstack/react-router';
 import { ManualProductSearch } from '@/widgets/scan';
 import { Haptics, NotificationType } from '@capacitor/haptics';
@@ -14,6 +20,11 @@ export const ScanIdleView = () => {
   const navigate = routeApi.useNavigate();
   const setScanResult = useScanStore((s) => s.setScanResult);
   const setFile = useScanStore((s) => s.setFile);
+  const [similarProducts, setSimilarProducts] = useState<
+    ProductScanResult[] | null
+  >(null);
+
+  const { mutateAsync: recognizeMutateAsync } = useRecognizeMutation();
 
   useEffect(() => {
     setScanResult(null);
@@ -40,8 +51,15 @@ export const ScanIdleView = () => {
   const { startPickFile, fileLoading } = usePhotoPicker({
     onBeforeStart: () => stopScan(),
     onSuccess: async (file) => {
-      setFile(file);
-      navigateToResult();
+      try {
+        const results = await recognizeMutateAsync({ image: file });
+        setSimilarProducts(results);
+      } catch (error) {
+        toast.error(
+          error instanceof Error ? error.message : 'Ошибка распознавания'
+        );
+        startScan();
+      }
     },
     onError: () => {
       startScan();
@@ -59,6 +77,11 @@ export const ScanIdleView = () => {
   useEffect(() => {
     startScan();
   }, []);
+
+  const handleCloseSimilar = () => {
+    setSimilarProducts(null);
+    startScan();
+  };
 
   return (
     <GeneralLayout
@@ -79,6 +102,15 @@ export const ScanIdleView = () => {
           disabled={fileLoading}
         />
       </div>
+
+      <SimilarProductsDialog
+        products={similarProducts}
+        onClose={handleCloseSimilar}
+        onRetry={() => {
+          setSimilarProducts(null);
+          startPickFile();
+        }}
+      />
     </GeneralLayout>
   );
 };
