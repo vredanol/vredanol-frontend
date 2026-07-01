@@ -1,9 +1,9 @@
 import { z } from 'zod';
-import { passwordSchema } from '@/shared/lib/validation';
-import type { User } from '@/entities/user/types';
+import { passwordSchema, emailSchema } from '@/shared/lib/validation';
+import type { User } from '@/entities/user';
 
 export const loginSchema = z.object({
-  email: z.string().email('Неверный формат электронной почты'),
+  email: emailSchema,
   password: passwordSchema,
 });
 

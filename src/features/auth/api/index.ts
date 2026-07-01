@@ -10,6 +10,7 @@ export {
 export {
   useRegisterMutation,
   type RegisterSchema,
+  type RegisterInput,
   type RegisterRequest,
   type RegisterResponse,
   registerSchema,
@@ -22,17 +23,22 @@ export { type RefreshResponse } from './refresh';
 export {
   type ForgotPasswordRequest,
   type ForgotPasswordResponse,
-  type VerifyCodeRequest,
-  type VerifyCodeResponse,
+  type PasswordVerifyCodeRequest,
+  type PasswordVerifyCodeResponse,
   type ResetPasswordRequest,
   type ResetPasswordResponse,
+  type PasswordResendVerifyCodeResponse,
   forgotPasswordSchema,
-  verifyCodeSchema,
+  passwordVerifyCodeSchema,
   resetPasswordSchema,
+  useForgotPasswordMutation,
+  usePasswordVerifyCodeMutation,
+  usePasswordResetMutation,
+  usePasswordResendVerifyCodeMutation,
 } from './password';
 
 export {
-  type ConfirmEmailRequest,
-  type ConfirmEmailResponse,
-  confirmEmailSchema,
-} from './confirm-email';
+  type OauthLoginRequest,
+  type OauthLoginResponse,
+  useOauthLoginMutation,
+} from './oauth-login';

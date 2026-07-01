@@ -11,7 +11,7 @@ export const AuthFooter = ({ className, ...props }: AuthFooterProps) => {
         variant="ghost"
         size="link"
         className="text-muted mt-2 text-center leading-normal underline">
-        <Link to="/"> Политика обработки данных</Link>
+        <Link to="/policy">Политика обработки персональных данных</Link>
       </Button>
       <span className="text-muted text-center text-sm leading-normal">
         ООО «Вреда ноль»

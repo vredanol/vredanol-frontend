@@ -19,6 +19,7 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-accent-destructive: var(--accent-destructive);
   --color-mistake: var(--mistake);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
@@ -34,6 +35,7 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
+  --color-accent-background: var(--accent-background);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -45,6 +47,7 @@
 
 :root {
   --background: oklch(1 0 0);
+  --accent-background: #f4f6f6;
   --foreground: oklch(0.145 0 0);
   --black: #232323;
   --card: oklch(1 0 0);
@@ -60,6 +63,7 @@
   --accent: #8d8d8d;
   --accent-foreground: #f4f6f6;
   --destructive: #b22424;
+  --accent-destructive: #e92828;
   --mistake: #ed8712;
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
@@ -84,14 +88,17 @@
     #88e66b 46%,
     #c1e169 100%
   );
+  --grad-yellow: linear-gradient(
+    to right,
+    #c1e169 7%,
+    #e1df69 46%,
+    #ffbd60 100%
+  );
   --grad-red: linear-gradient(to right, #b22424 7%, #e66b6b 46%, #e7e18b 100%);
-}
-
-@layer utilities {
-  .border-grad-green {
-    --current-border-gradient: var(--gradient-green) !important;
-  }
-  .border-grad-red {
-    --current-border-gradient: var(--gradient-red) !important;
-  }
+  --safe-area-default: 1rem;
+  --safe-area-bottom: max(
+    env(safe-area-inset-bottom, 0px),
+    var(--safe-area-default)
+  );
+  --safe-area-top: max(env(safe-area-inset-top, 0px), var(--safe-area-default));
 }

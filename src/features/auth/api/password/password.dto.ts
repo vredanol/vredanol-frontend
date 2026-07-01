@@ -1,24 +1,38 @@
 import { z } from 'zod';
-import type { User } from '@/entities/user/types';
 import type { MessageResponse } from '@/shared/types';
+import { emailSchema, passwordSchema } from '@/shared/lib/validation';
+import { OTP_LENGTH } from '../../const';
 
 export const forgotPasswordSchema = z.object({
-  email: z.string().email('Неверный формат электронной почты'),
+  email: emailSchema,
 });
 
 export type ForgotPasswordRequest = z.infer<typeof forgotPasswordSchema>;
 export type ForgotPasswordResponse = MessageResponse;
 
-export const verifyCodeSchema = z.object({
-  otp: z.number(),
+export const passwordVerifyCodeSchema = z.object({
+  otp: z
+    .string()
+    .length(OTP_LENGTH, `Код должен состоять из ${OTP_LENGTH} символов`),
 });
 
-export type VerifyCodeRequest = z.infer<typeof verifyCodeSchema>;
-export type VerifyCodeResponse = User;
+export type PasswordVerifyCodeRequest = z.infer<
+  typeof passwordVerifyCodeSchema
+>;
+export type PasswordVerifyCodeResponse = MessageResponse;
 
-export const resetPasswordSchema = z.object({
-  otp: z.number(),
-});
+export const resetPasswordSchema = z
+  .object({
+    newPassword: passwordSchema,
+    confirmNewPassword: passwordSchema,
+  })
+  .refine((data) => data.newPassword === data.confirmNewPassword, {
+    message: 'Пароли не совпадают',
+    path: ['confirmNewPassword'],
+  });
 
 export type ResetPasswordRequest = z.infer<typeof resetPasswordSchema>;
-export type ResetPasswordResponse = User;
+export type ResetPasswordResponse = MessageResponse;
+
+// null request
+export type PasswordResendVerifyCodeResponse = MessageResponse;

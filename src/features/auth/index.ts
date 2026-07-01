@@ -1,17 +1,19 @@
 export {
+  useForgotPasswordMutation,
+  usePasswordResendVerifyCodeMutation,
+  usePasswordResetMutation,
+  usePasswordVerifyCodeMutation,
   useLoginMutation,
   useLogoutMutation,
   useRegisterMutation,
+  useOauthLoginMutation,
   loginSchema,
   registerSchema,
-  confirmEmailSchema,
   forgotPasswordSchema,
   resetPasswordSchema,
-  verifyCodeSchema,
-  type ConfirmEmailRequest,
-  type ConfirmEmailResponse,
-  type ForgotPasswordRequest,
-  type ForgotPasswordResponse,
+  passwordVerifyCodeSchema,
+  type OauthLoginRequest,
+  type OauthLoginResponse,
   type LoginRequest,
   type LoginResponse,
   type LoginSchema,
@@ -20,22 +22,42 @@ export {
   type RefreshResponse,
   type RegisterRequest,
   type RegisterResponse,
+  type ForgotPasswordRequest,
+  type ForgotPasswordResponse,
+  type PasswordVerifyCodeRequest,
+  type PasswordVerifyCodeResponse,
   type ResetPasswordRequest,
   type ResetPasswordResponse,
-  type VerifyCodeRequest,
-  type VerifyCodeResponse,
   type RegisterSchema,
+  type RegisterInput,
+  type PasswordResendVerifyCodeResponse,
 } from './api';
 
-export { useAuthState } from './hooks';
+export { useAuthState, useRegister, useOauthLogin } from './hooks';
 
 export {
   AuthView,
   LoginForm,
-  RegisterForm,
   LogoutButton,
   OauthLinks,
   AuthFooter,
+  ForgotPasswordForm,
+  PasswordVerifyCodeForm,
+  ResetPasswordForm,
+  OTPTimer,
+  OauthBridge,
 } from './ui';
 
 export { authMockHandlers } from './mock';
+
+export {
+  REGISTER_STEPS,
+  OTP_LENGTH,
+  OTP_RESEND_FREQUENCY,
+  NATIVE_OAUTH_STATE,
+  OAUTH_SCHEME,
+} from './const';
+
+export type { OauthCode, OauthType } from './types';
+
+export { openOauthUrl } from './lib';

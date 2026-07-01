@@ -1,8 +1,8 @@
-import type {
-  RequestHandler,
+import {
   delay,
   http,
   HttpResponse,
+  type RequestHandler,
   type JsonBodyType,
 } from 'msw';
 import { API_URL } from './const';

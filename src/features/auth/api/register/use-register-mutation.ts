@@ -1,20 +1,22 @@
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
-import { type User, useUserStore } from '@/entities/user';
+import { useUserStore } from '@/entities/user';
 import { API_ENDPOINTS, apiClient } from '@/shared/api';
-import type { RegisterSchema } from './register.dto';
+import type { RegisterResponse, RegisterRequest } from './register.dto';
 
 export const useRegisterMutation = () => {
   const setUser = useUserStore((state) => state.setUser);
   const navigate = useNavigate();
 
   return useMutation({
-    mutationFn: async (data: RegisterSchema) => {
-      const user = await apiClient<User>(API_ENDPOINTS.AUTH.REGISTER, {
-        method: 'POST',
-        body: JSON.stringify(data),
-      });
-
+    mutationFn: async (data: RegisterRequest) => {
+      const user = await apiClient<RegisterResponse>(
+        API_ENDPOINTS.AUTH.REGISTER,
+        {
+          method: 'POST',
+          body: JSON.stringify(data),
+        }
+      );
       return user;
     },
     onSuccess: (user) => {

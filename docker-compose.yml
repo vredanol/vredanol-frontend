@@ -1,0 +1,22 @@
+services:
+  vredanol_frontend:
+    image: ${REGISTRY}/${COMPOSE_PROJECT_NAME}:${TAG}
+    build:
+      context: .
+      args:
+        VITE_DOMAIN_NAME: ${VITE_DOMAIN_NAME}
+        VITE_YA_OAUTH_URL: ${VITE_YA_OAUTH_URL}
+    container_name: vredanol_frontend
+    restart: unless-stopped
+    ports:
+      - '${HOST_PORT}:${HOST_PORT}'
+    env_file: .env.production
+    environment:
+      VITE_DOMAIN_NAME: ${VITE_DOMAIN_NAME}
+      VITE_YA_OAUTH_URL: ${VITE_YA_OAUTH_URL}
+    networks:
+      - vredanol_net
+
+networks:
+  vredanol_net:
+    external: true

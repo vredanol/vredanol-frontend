@@ -1,3 +1,3 @@
-export { createMockUser } from './utils';
+export { createMockUser, createMockFriendStatus } from './utils';
 
 export { userMockHandlers } from './handlers';

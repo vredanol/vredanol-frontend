@@ -13,17 +13,41 @@ const processQueue = (error?: Error) => {
 
 export const apiClient = async <T>(
   endpoint: string,
-  options: RequestInit & { method: HTTPMethod }
+  {
+    params,
+    ...options
+  }: RequestInit & { method: HTTPMethod; params?: Record<string, string> }
 ): Promise<T> => {
-  const url = joinPaths(API_URL, endpoint);
+  let url = joinPaths(API_URL, endpoint);
+
+  if (params) {
+    const searchParams = new URLSearchParams();
+
+    Object.entries(params).forEach(([key, value]) => {
+      if (Array.isArray(value)) {
+        value.forEach((val) => searchParams.append(key, String(val)));
+      } else {
+        searchParams.append(key, String(value));
+      }
+    });
+
+    const queryString = searchParams.toString();
+    if (queryString) {
+      url += (url.includes('?') ? '&' : '?') + queryString;
+    }
+  }
+
+  const headers = new Headers(options.headers);
+  const isFormData = options.body instanceof FormData;
+  if (!isFormData && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json');
+  }
 
   const targetFetch = async () =>
     fetch(url, {
       ...options,
-      headers: {
-        'Content-Type': 'application/json',
-        ...options.headers,
-      },
+      credentials: 'include',
+      headers,
     });
 
   let response = await targetFetch();
@@ -38,6 +62,10 @@ export const apiClient = async <T>(
           joinPaths(API_URL, API_ENDPOINTS.AUTH.REFRESH),
           {
             method: 'POST',
+            credentials: 'include',
+            headers: {
+              'Content-Type': 'application/json',
+            },
           }
         );
 
@@ -70,10 +98,11 @@ export const apiClient = async <T>(
 
   const result = (await response.json()) as ApiResponse<T>;
 
-  const hasError = 'error' in result;
+  const hasError =
+    result !== null && typeof result === 'object' && 'error' in result;
   if (hasError || !response.ok) {
-    throw new Error(hasError ? result.error : 'Ошибка при входе');
+    throw new Error(hasError ? result.error : 'Ошибка при выполнении запроса');
   }
 
-  return result.data;
+  return result;
 };

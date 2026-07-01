@@ -1,0 +1,1 @@
+export { ManualProductSearch } from './ui';

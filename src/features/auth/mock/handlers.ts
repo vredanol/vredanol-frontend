@@ -1,61 +1,79 @@
 import { API_ENDPOINTS, createMockRoute } from '@/shared/api';
 import { createMockMessage } from '@/shared/lib/utils/mock';
 import { createMockUser } from '@/entities/user';
+import type {
+  LoginResponse,
+  RegisterResponse,
+  LogoutResponse,
+  RefreshResponse,
+  ForgotPasswordResponse,
+  PasswordResendVerifyCodeResponse,
+  PasswordVerifyCodeResponse,
+  ResetPasswordResponse,
+  OauthLoginResponse,
+} from '../api';
 
 export const authMockHandlers = [
-  createMockRoute({
+  createMockRoute<OauthLoginResponse>({
+    method: 'post',
+    endpoint: API_ENDPOINTS.AUTH.OAUTH_LOGIN,
+    dataFactory: () => createMockUser(),
+    forceError: false,
+  }),
+
+  createMockRoute<LoginResponse>({
     method: 'post',
     endpoint: API_ENDPOINTS.AUTH.LOGIN,
     dataFactory: () => createMockUser(),
     forceError: false,
   }),
 
-  createMockRoute({
+  createMockRoute<RegisterResponse>({
     method: 'post',
     endpoint: API_ENDPOINTS.AUTH.REGISTER,
-    dataFactory: () => createMockMessage('Registered'),
-    forceError: false,
-  }),
-
-  createMockRoute({
-    method: 'post',
-    endpoint: API_ENDPOINTS.AUTH.CONFIRM_EMAIL,
     dataFactory: () => createMockUser(),
     forceError: false,
   }),
 
-  createMockRoute({
+  createMockRoute<LogoutResponse>({
     method: 'post',
     endpoint: API_ENDPOINTS.AUTH.LOGOUT,
-    dataFactory: () => createMockMessage('Logged out'),
+    dataFactory: () => createMockMessage(),
     forceError: false,
   }),
 
-  createMockRoute({
+  createMockRoute<RefreshResponse>({
     method: 'post',
     endpoint: API_ENDPOINTS.AUTH.REFRESH,
     dataFactory: () => createMockUser(),
     forceError: false,
   }),
 
-  createMockRoute({
+  createMockRoute<ForgotPasswordResponse>({
     method: 'post',
     endpoint: API_ENDPOINTS.PASSWORD.FORGOT,
-    dataFactory: () => createMockMessage('Password reset email sent'),
+    dataFactory: () => createMockMessage(),
     forceError: false,
   }),
 
-  createMockRoute({
+  createMockRoute<PasswordResendVerifyCodeResponse>({
+    method: 'post',
+    endpoint: API_ENDPOINTS.PASSWORD.RESEND_CODE,
+    dataFactory: () => createMockMessage(),
+    forceError: false,
+  }),
+
+  createMockRoute<PasswordVerifyCodeResponse>({
     method: 'post',
     endpoint: API_ENDPOINTS.PASSWORD.VERIFY_CODE,
-    dataFactory: () => createMockUser(),
+    dataFactory: () => createMockMessage(),
     forceError: false,
   }),
 
-  createMockRoute({
+  createMockRoute<ResetPasswordResponse>({
     method: 'post',
     endpoint: API_ENDPOINTS.PASSWORD.RESET,
-    dataFactory: () => createMockUser(),
+    dataFactory: () => createMockMessage(),
     forceError: false,
   }),
 ];

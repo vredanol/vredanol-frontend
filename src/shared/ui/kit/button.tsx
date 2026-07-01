@@ -5,6 +5,7 @@ import { motion } from 'motion/react';
 import { cn } from '../../lib/utils';
 import { buttonVariants } from './button-variants';
 import { Loader2 } from 'lucide-react';
+import { Haptics, ImpactStyle } from '@capacitor/haptics';
 
 type Ripple = {
   x: number;
@@ -17,10 +18,12 @@ export type ButtonProps = React.ComponentProps<'button'> &
     asChild?: boolean;
     rippleColor?: string;
     loading?: boolean;
+    withHaptics?: boolean;
   };
 
 function Button({
   className,
+  type = 'button',
   variant = 'primary',
   size = 'default',
   asChild = false,
@@ -28,12 +31,18 @@ function Button({
   children,
   onClick,
   loading,
+  disabled,
+  withHaptics,
   ...props
 }: ButtonProps) {
   const [ripples, setRipples] = React.useState<Ripple[]>([]);
   const isRippleEnabled = variant !== 'ghost';
 
-  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleClick = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (withHaptics) {
+      await Haptics.impact({ style: ImpactStyle.Light });
+    }
+
     onClick?.(e);
 
     if (!isRippleEnabled) return;
@@ -83,6 +92,7 @@ function Button({
 
   return (
     <Comp
+      type={type}
       data-slot="button"
       data-variant={variant}
       data-size={size}
@@ -91,7 +101,7 @@ function Button({
         isRippleEnabled && 'relative overflow-hidden'
       )}
       onClick={handleClick}
-      disabled={loading || props.disabled}
+      disabled={loading || disabled}
       {...props}>
       {loading ? (
         <Loader2 className="size-6 animate-spin" />

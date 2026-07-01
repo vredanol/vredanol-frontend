@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ВредаНоль</string>
+    <string name="title_activity_main">ВредаНоль</string>
+    <string name="package_name">com.vredanol.app</string>
+    <string name="custom_url_scheme">com.vredanol.app</string>
+</resources>

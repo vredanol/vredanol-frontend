@@ -1,13 +1,19 @@
-export type User = {
-  id: number;
-  nickname: string;
-  email: string;
-  birthdate: string;
-  diseases: string[];
-  height: number;
-  weight: number;
-  caloriesNorm: number;
-  gender: 'male' | 'female';
-  activityLevel: number;
-  achievements: number[];
+import type { z } from 'zod';
+import type { achievementSchema, userSchema } from '../model';
+import type { FriendStatus } from './friends';
+
+export type UserAchievement = z.infer<typeof achievementSchema>;
+
+export type User = z.infer<typeof userSchema>;
+
+export type UserForList = Pick<
+  User,
+  'id' | 'avatar' | 'nickname' | 'birthdate'
+> & {
+  friendStatus: FriendStatus;
 };
+
+export type OtherUser = Pick<
+  User,
+  'id' | 'nickname' | 'avatar' | 'birthdate' | 'gender' | 'activityLevel'
+> & { friendStatus: FriendStatus };
