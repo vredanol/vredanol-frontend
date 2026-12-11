@@ -22,49 +22,49 @@
 
 ## Стэк
 
-**Клиент** – TypeScript · React 19 · Vite · TanStack Router · Tailwind CSS · shadcn/ui · FSD
+**Клиент**: TypeScript · React 19 · Vite · TanStack Router · Tailwind CSS · shadcn/ui · FSD
 
-**Данные и формы** – TanStack Query · Zustand · React Hook Form · Zod · REST API
+**Данные и формы**: TanStack Query · Zustand · React Hook Form · Zod · REST API
 
-**Веб и Android** – html5-qrcode · Vite PWA · Capacitor · ML Kit
+**Веб и Android**: html5-qrcode · Vite PWA · Capacitor · ML Kit
 
-**Разработка и инфраструктура** – pnpm · MSW · ESLint · Stylelint · Prettier · Husky · Commitlint · Docker · nginx
+**Разработка и инфраструктура**: pnpm · MSW · ESLint · Stylelint · Prettier · Husky · Commitlint · Docker · nginx
 
 ## Локальный запуск
 
 ### Веб
 
-Понадобятся **Node.js LTS** и **pnpm**. Проверь, что версия Node.js подходит для Vite и Capacitor. Версия из [`.nvmrc`](./.nvmrc) устарела.
+Понадобятся **Node.js LTS** и **pnpm**. Проверьте, что версия Node.js подходит для Vite и Capacitor. Версия из [`.nvmrc`](./.nvmrc) устарела.
 
-1. Создай файл `.env.local` в корне проекта.
+1. Создайте файл `.env.local` в корне проекта.
 
    ```dotenv
    VITE_DOMAIN_NAME=localhost:5173
    ```
 
-2. Установи зависимости и запусти Vite.
+2. Установите зависимости и запустите Vite.
 
    ```bash
    pnpm install --frozen-lockfile
    pnpm dev
    ```
 
-3. Открой [http://localhost:5173](http://localhost:5173) и разреши доступ к камере для проверки сканера.
+3. Откройте [http://localhost:5173](http://localhost:5173) и разрешите доступ к камере для проверки сканера.
 
 В режиме разработки MSW возвращает тестовые данные для входа, поиска продуктов, сканирования, дневника и аналитики. Запросы без обработчиков идут в API. `VITE_DOMAIN_NAME` задаётся без протокола. Для работы с реальными данными нужен сервер с маршрутом `/api/v1`. Для входа через Яндекс дополнительно нужен `VITE_YA_OAUTH_URL` и настроенный OAuth на сервере.
 
 ### Android
 
-Для сборки понадобится Android Studio с SDK, указанным в [`android/variables.gradle`](./android/variables.gradle). Чтобы Android-клиент мог обращаться к серверу, задай `VITE_DOMAIN_NAME` в `.env.production.local`. Укажи домен API без протокола. Android-сборка обращается к API по HTTPS.
+Для сборки понадобится Android Studio с SDK, указанным в [`android/variables.gradle`](./android/variables.gradle). Чтобы Android-клиент мог обращаться к серверу, задайте `VITE_DOMAIN_NAME` в `.env.production.local`. Укажите домен API без протокола. Android-сборка обращается к API по HTTPS.
 
-Запусти команды из Bash. На Windows подойдёт Git Bash.
+Запустите команды из Bash. На Windows подойдёт Git Bash.
 
 ```bash
 pnpm cap:build
 pnpm cap:open
 ```
 
-Первая команда собирает веб-клиент в `dist` и синхронизирует его с Android-проектом. Вторая открывает проект в Android Studio. Запусти приложение на устройстве через **Run** и разреши доступ к камере для проверки сканера.
+Первая команда собирает веб-клиент в `dist` и синхронизирует его с Android-проектом. Вторая открывает проект в Android Studio. Запустите приложение на устройстве через **Run** и разрешите доступ к камере для проверки сканера.
 
 ## Команды разработки
 
